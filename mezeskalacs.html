@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puszedli mézeskalácsot süt – Manó Tanoda</title>
+<link rel="stylesheet" href="tanoda.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:clamp(19px,2.4vw,23px)/1.6 system-ui}
+main{width:min(96%,780px);margin:0 auto 30px}
+nav{display:flex;align-items:center;justify-content:space-between;font-size:16px;margin:12px 4px;gap:6px}
+nav a,.home{padding:10px 13px;text-decoration:none}
+#score{font-weight:bold;background:#ffe5a4;border-radius:20px;padding:7px 12px}
+h1,h2{line-height:1.2;margin:10px 0 16px}
+h1{text-align:center;font-size:clamp(26px,4vw,38px);text-wrap:balance}
+h2{font-size:1.2em}
+img.scene{display:block;width:100%;border-radius:14px}
+p{margin:.65em 0}
+button,.home{font:700 18px/1.35 system-ui;cursor:pointer;border:none;padding:12px 15px;min-height:46px;margin:6px 0}
+.home{background:#804123;color:white;display:inline-block;border-radius:16px}
+#answers button{display:block;width:100%;text-align:left;font-size:1em;font-weight:500;white-space:normal;margin:12px 0}
+button.light{background:#ffdf99;color:#542e1b;box-shadow:0 3px #be783c}
+#answers button.good{background:#dceeca;color:#235124;opacity:1}
+#answers button.bad{background:#f9dbcc;color:#692d19;opacity:1}
+#feedback{font-weight:600}
+#end{text-align:center}
+#end .gift{max-width:380px;margin:auto}
+#end .home{margin:10px}
+h2:focus,h1:focus{outline:none}
+small{display:block}
+</style></head>
+<body><main>
+<nav><a href="index.html#szovegertes">← Játéktár</a><span id="score">⭐ 0 / 5</span></nav>
+<article id="story">
+<h1 tabindex="-1">Puszedli mézeskalácsot süt</h1>
+<img class="scene" src="konyha.webp" width="1200" style="height:auto" alt="Puszedli a lisztezett asztalon nyújtja a mézeskalácstésztát.">
+<p>Szombat reggel Puszedli manó mézeskalácsot sütött a nagymamájával. A konyhát hamarosan betöltötte a fahéj illata.</p>
+<p>Puszedli kinyújtotta a tésztát. Három csillagot és egy nagy szívet szúrt ki belőle. Nagymama betette a tepsit a sütőbe.</p>
+<p>Amikor a sütemények kihűltek, Puszedli fehér cukormázzal pöttyöket rajzolt a csillagokra. A szívre ezt írta: „A barátomnak”.</p>
+<p>Csingiling! Az ajtóban Csiling manó állt. A sapkája hegyén apró ezüstcsengő himbálózott.</p>
+<p>– Ezt neked sütöttem! – nyújtotta át Puszedli a szívet.</p>
+<p>Csiling kettétörte a mézeskalácsot, és az egyik felét visszaadta Puszedlinek.</p>
+<p>Abban a pillanatban mindkét fél szívből egy-egy egész szív kerekedett!</p>
+<p>– Hát ez meg hogy lehet? – ámult Csiling.</p>
+<p>– Törjünk le egy darabot nagymamának is! – kacsintott Puszedli.</p>
+<p>És képzeljétek, mire a kakaó elkészült, már három egész mézeskalácsszív illatozott az asztalon.</p>
+<button id="back">Jöhetnek a kérdések! →</button>
+</article>
+<article id="quiz" hidden>
+<button class="light" id="read">📖 Újraolvasom</button>
+<p id="step"></p>
+<h2 id="question" tabindex="-1"></h2>
+<div id="answers"></div>
+<p role="status" id="feedback"></p>
+<button id="next" hidden>Következő →</button>
+</article>
+<article id="end" hidden></article>
+</main>
+<script src="ajandek.js"></script>
+<script>
+const questions=[
+ ['Kivel sütött Puszedli mézeskalácsot?', ['Csiling manóval','A nagymamájával','A nagyapjával'],1,'Nézd meg, hogyan kezdődik a mese!','Puszedli és nagymama együtt sütöttek.'],
+ ['Milyen illat töltötte be a konyhát?', ['A fahéj illata','A citrom illata','A vanília illata'],0,'Olvasd el újra a második mondatot!','A konyhában fahéjillat volt.'],
+ ['Melyik süteményekre kerültek fehér pöttyök?', ['Csak a szívre','Mindegyikre','Csak a csillagokra'],2,'Keresd meg a cukormázról szóló mondatot!','A csillagokra pöttyök, a szívre sapkák kerültek.'],
+ ['Mi történt közvetlenül azután, hogy Puszedli kiszúrta a formákat?', ['Megérkezett Csiling manó.','Nagymama betette a tepsit a sütőbe.','Puszedli pöttyöket rajzolt a sütikre.'],1,'Keresd meg a formákat, és olvasd el a következő mondatot!','Előbb megsütötték a mézeskalácsot, és csak utána díszítették.'],
+ ['Mitől lett egyre több mézeskalácsszív?', ['Attól, hogy a manók másnak is adtak a sütiből.','Az ezüstcsengő hangjától.','A sütő melegétől.'],0,'Mit tett Csiling a sütivel? Mit javasolt később Puszedli?','Valahányszor megosztották a sütit, eggyel több szívük lett!']
+];
+const el=id=>document.getElementById(id);
+let index=0,score=0,miss=false,solved=false;
+function screenFor(id){
+ for(const name of ['story','quiz','end']) el(name).hidden=name!==id;
+ el(id).querySelector('h1,h2').focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+function render(){
+ const [question,options,right,hint,why]=questions[index];
+ miss=solved=false;
+ el('step').textContent=(index+1)+'. kérdés az 5-ből';
+ el('question').textContent=question;
+ el('answers').replaceChildren();
+ el('feedback').textContent='';
+ el('next').hidden=true;
+ options.forEach((text,n)=>{
+  const b=document.createElement('button');
+  b.textContent=text;
+  b.onclick=()=>{
+   if(solved)return;
+   if(n!==right){
+    miss=true;b.disabled=true;b.className='bad';
+    el('feedback').textContent='Próbáld újra! '+hint;
+    return;
+   }
+   solved=true;
+   if(!miss)score++;
+   el('score').textContent='⭐ '+score+' / 5';
+   b.className='good';
+   for(const option of el('answers').children)option.disabled=true;
+   el('feedback').textContent=(miss?'Ügyesen javítottál! ':'⭐ Ügyes vagy! ')+why;
+   if(index===questions.length-1){
+    el('end').innerHTML=ajandek('🍪','A mézeskalácsos mese mestere','Mind az öt kérdést megoldottad! Köszönöm, hogy velem olvastál.','⭐ '+score+' / 5 elsőre helyes válasz')+
+    '<p>'+why+'</p><button onclick="location.reload()">Újraolvasom a mesét</button><a class="home" href="index.html#szovegertes">Játéktár</a>';
+    screenFor('end');
+   }else el('next').hidden=false;
+  };
+  el('answers').append(b);
+ });
+}
+el('read').onclick=()=>{el('back').textContent='Vissza a kérdéshez →';screenFor('story')};
+el('back').onclick=()=>screenFor('quiz');
+el('next').onclick=()=>{index++;render();screenFor('quiz')};
+render();
+</script></body></html>

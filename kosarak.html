@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puszedli kosarai – Manó Tanoda</title>
+<link rel="stylesheet" href="tanoda.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;text-align:center;font:18px system-ui}
+main{width:min(100%,850px);padding:12px;margin:auto}
+.top,.targets,.guide{display:flex;align-items:center;justify-content:space-between}
+.top{margin-bottom:12px;font-weight:bold}
+a{color:#703611;padding:10px 4px}
+#score{background:#ffdf8d;border-radius:22px;padding:8px 14px}
+.field{background:#fff6d5 url(erdo.webp) center/100% 100% no-repeat;border:2px solid #d59b50;border-radius:28px;padding:clamp(16px,4vh,42px) 2% 5%;box-shadow:0 6px #b17234}
+h1{font-size:clamp(27px,6vw,46px);margin:0;text-shadow:0 2px 6px white}
+.guide{margin:12px auto;width:92%;max-width:510px;gap:7px;justify-content:center}
+.guide img{width:30%;max-width:134px;align-self:end}
+.guide p{max-width:340px;padding:12px;background:#fffaf0;border:2px solid #d8a053;border-radius:20px;margin:0;font-size:clamp(16px,3vw,21px);line-height:1.35}
+#cookie{
+ --size:clamp(128px,min(46vw,23svh),210px);
+ width:var(--size);aspect-ratio:1;border-radius:50%;margin:8px auto 0;
+ position:relative;z-index:2;display:grid;place-items:center;
+ touch-action:none;user-select:none;cursor:grab;
+ background:url(suti.webp) center/contain no-repeat;
+ filter:drop-shadow(0 5px 3px #69320655);
+ color:#411b09;font:bold calc(var(--size)*.225) Georgia,serif;
+ letter-spacing:1px;text-shadow:0 1px 2px #ffe4a0
+}
+#cookie:active{cursor:grabbing}
+#feedback{height:48px;display:grid;place-items:center;font-weight:bold;font-size:clamp(16px,3vw,22px);text-shadow:0 0 6px white}
+.targets{margin:auto;max-width:610px}
+button.basket,button.basket:enabled:hover{position:relative;width:49%;aspect-ratio:1.5;border:none;background:transparent url(kosar.webp) center/contain no-repeat;box-shadow:none;padding:0;color:#522308;filter:drop-shadow(0 6px 3px #4e320947)}
+.basket span{position:absolute;inset:43% 0 0;display:grid;place-items:center;font:bold clamp(34px,10vw,76px) Georgia}
+button.basket.over,button.basket:focus-visible{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 6px #236548);transform:translateY(-5px)}
+.hit:after{content:"✦ ⭐ ✦";position:absolute;top:10%;left:0;width:100%;font-size:26px;color:#bd5201;animation:fly 1.2s forwards}
+@keyframes fly{to{transform:translateY(-60px);opacity:0}}
+#reset{margin:20px auto;padding:10px 22px;font-size:16px;border:0}
+@media(max-height:680px){main{padding:6px}.guide{margin:6px auto}.guide img{max-width:90px}.field{padding-top:10px}.targets{max-width:400px}#feedback{height:48px}.guide{margin:4px auto}.guide p{padding:6px}.top{margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.hit:after{animation:none}}
+</style></head>
+<body><main>
+<div class="top"><a href="index.html#nyelvtan">← Játéktár</a><span id="score"></span></div>
+<div class="field">
+<h1>Puszedli kosarai</h1>
+<div class="guide"><img src="puszedli.png" alt="Puszedli manó"><p><b>i vagy í hiányzik?</b><br>Húzd a sütit a jó kosárba, vagy koppints a kosárra!</p></div>
+<div id="cookie" aria-live="polite"></div>
+<div id="feedback" role="status"></div>
+<div class="targets">
+<button class="basket" data-letter="i" aria-label="Rövid i"><span>i</span></button>
+<button class="basket" data-letter="í" aria-label="Hosszú í"><span>í</span></button>
+</div></div>
+<button id="reset">↻ Új szavakat kérek</button>
+<dialog aria-labelledby="prize"></dialog>
+</main><script src="kosar-szavak.js"></script><script src="ajandek.js"></script>
+<script>
+let words;
+const cookie=document.querySelector('#cookie'), feedback=document.querySelector('#feedback');
+const baskets=[...document.querySelectorAll('.basket')],dialog=document.querySelector('dialog');
+let index,locked,drag,timer;
+function score(){
+ document.querySelector('#score').textContent='⭐ '+index+' / '+words.length;
+}
+function show(){
+ locked=false;
+ baskets.forEach(b=>b.classList.remove('hit'));
+ cookie.style.fontSize='calc(var(--size) * '+Math.min(.225,1.15/words[index].length)+')';
+ cookie.textContent=words[index].replace(/[ií]/,'_');
+ feedback.textContent='';
+}
+function reset(){
+ clearTimeout(timer);
+ cancelDrag();
+ dialog.close();
+ words=kovetkezoKor();
+ index=0;
+ score();
+ show();
+}
+function finish(){
+ dialog.innerHTML=ajandek('🧺','A kosarak mestere','Minden süti a helyére került. Ügyesen figyeltél a rövid és a hosszú magánhangzókra!','⭐ 12 / 12 csillag')+
+ '<button id="again">Újabb 12 szó</button><a href="index.html#nyelvtan">Játéktár</a>';
+ dialog.querySelector('button').onclick=reset;
+ dialog.showModal();
+}
+function choose(b){
+ if(locked||drag)return;
+ const word=words[index];
+ if(word.match(/[ií]/)[0]!==b.dataset.letter){
+  feedback.textContent='Mondd ki lassan! Próbáld újra!';
+  return;
+ }
+ locked=true;
+ cookie.textContent=word;
+ feedback.textContent='Ügyes vagy! +1 ⭐';
+ b.classList.add('hit');
+ index++;
+ score();
+ timer=setTimeout(index===words.length?finish:show,1450);
+}
+function target(e){
+ return baskets.find(b=>{
+  const r=b.getBoundingClientRect();
+  return e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom;
+ });
+}
+function cancelDrag(){
+ drag=null;
+ cookie.style.transform='';
+ baskets.forEach(b=>b.classList.remove('over'));
+}
+cookie.onpointerdown=e=>{
+ if(locked||drag||e.button!==0)return;
+ cookie.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+};
+cookie.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return;
+ cookie.style.transform='translate('+(e.clientX-drag.x)+'px,'+(e.clientY-drag.y)+'px) scale(.74)';
+ const over=target(e);
+ baskets.forEach(b=>b.classList.toggle('over',b===over));
+};
+cookie.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const b=target(e);
+ cancelDrag();
+ if(b)choose(b);
+};
+cookie.onlostpointercapture=cookie.onpointercancel=cancelDrag;
+baskets.forEach(b=>b.onclick=()=>choose(b));
+document.querySelector('#reset').onclick=reset;
+reset();
+</script></body></html>

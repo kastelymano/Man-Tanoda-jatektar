@@ -1,5 +1,109 @@
-<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Az eltűnt karácsonyi csillag</title><style>*{box-sizing:border-box}body{margin:0;background:#f8eddb;color:#603921;font:20px/1.6 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:16px}header{text-align:center}h1{font-size:clamp(28px,5vw,46px);line-height:1.2}article{background:#fffaf2;border:2px solid #d5aa7d;border-radius:22px;padding:clamp(16px,4vw,32px);margin:16px 0}button,a.home{font:inherit;border:0;border-radius:12px;padding:12px 18px;background:#82482b;color:white;cursor:pointer;text-decoration:none}button:disabled{opacity:.5;cursor:default}.choice{display:block;width:100%;text-align:left;background:#f1ddc2;color:#603921;border:2px solid #d5aa7d;margin:10px 0}.choice.good{background:#d9ebd3;border-color:#528447}.choice.bad{background:#f9d9ce;border-color:#b9563c}#feedback{min-height:2em;font-weight:bold}#progress{font-weight:bold}button:focus-visible,a:focus-visible{outline:3px solid #b77933;outline-offset:3px}summary{cursor:pointer;font-weight:bold}#story{white-space:pre-line}#question{font-size:1.15em;line-height:1.4}a.home{display:inline-block}summary{min-height:44px}#part{scroll-margin:12px}#question{scroll-margin:16px}</style><link rel="stylesheet" href="tanoda.css"></head><body><main><a class="home" href="index.html#szovegertes">← Játéktár</a><header><h1>🎄 Az eltűnt karácsonyi csillag</h1><p>Az elsőre jó válaszért jár csillag. Találd meg a csillagot, és szerezd meg a nyomozójelvényt!</p><p id="progress"></p></header><button onclick="restart()">Újrakezdés</button><article id="panel"><details open id="reading"><summary id="part"></summary><p id="story"></p></details><hr><button id="again">📖 Újraolvasom</button><h2 id="question"></h2><div id="choices"></div><p id="feedback" role="status" aria-live="polite"></p><button id="next" disabled>Következő →</button></article></main><link rel="preload" as="image" href="puszedli.png"><script src="ajandek.js"></script><script>const data=[{"story":"Szenteste előtt egy nappal a manók feldíszítették az erdei iskola karácsonyfáját. Lili az ablak mellé állította a fát, Misi pedig egy aranyszínű papírcsillagot tett a tetejére. Amikor délután visszatértek a mézeskalácssütésből, a csillag eltűnt. Az ablak résnyire nyitva volt, a fa alatt pedig egy rövid, piros fonaldarab hevert.","qs":[["Mikor tűnt fel a manóknak a csillag hiánya?",["Reggel, díszítés előtt.","A mézeskalácssütés után.","Szenteste éjfélkor."],1,"Délután, a sütésből visszatérve vették észre."],["Igaz vagy hamis? A csillag fémből készült.",["Igaz","Hamis"],1,"Aranyszínű papírból készült."],["Melyik két nyomot találták?",["Nyitott ablak és piros fonal.","Törött ablak és aranypor.","Lábnyom és kék szalag."],0,"Mindkét nyom szerepel a történetben."]]},{"story":"Misi rögtön a szélre gyanakodott, de Lili észrevette, hogy az ablakpárkányon egyetlen hópehely sem olvadt el. Odakint ugyanis már órák óta nem havazott. A szomszéd szobából halk csilingelés hallatszott. Ott Panni manó ajándékokat csomagolt. A kosarában piros fonalgombolyag és egy apró csengő lapult. Panni elmondta, hogy a csillagot nem látta, viszont a kismókus nemrég beszaladt hozzá egy fényes papírdarabbal.","qs":[["Mi adta az ötletet, hogy átmenjenek a szomszéd szobába?",["A mézeskalács illata.","A halk csilingelés.","Panni kiáltása."],1,"A csilingelés a szomszéd szobából hallatszott."],["Mit tudtak meg Pannitól?",["A kismókus fényes papírdarabot vitt.","Panni elrejtette a csillagot.","A szél elfújta a fát."],0,"Panni a kismókusról mesélt."],["Biztosan Panni vitte el a csillagot, mert piros fonala volt?",["Igen, ez bizonyíték.","Nem, a fonal önmagában nem bizonyítja."],1,"Egy nyom még nem bizonyítja, hogy valaki elvitt valamit."]]},{"story":"A manók a folyosó végén találták meg a kismókust. Egy cipősdobozban apró fészket készített a megfázott barátjának. A doboz fölé piros fonállal erősítette az aranycsillagot, hogy a beteg mókusnak is legyen karácsonyi dísze. Elmagyarázta, hogy a csillagot a padlón találta, és nem tudta, honnan került oda. Lili visszavitte a csillagot a fára, Misi pedig új csillagot hajtogatott a mókusoknak. Estére mindkét helyen ragyogott egy-egy csillag.","qs":[["Miért tette a kismókus a csillagot a doboz fölé?",["Hogy elrejtse a manók elől.","Hogy megörvendeztesse beteg barátját.","Hogy megjavítsa a dobozt."],1,"A barátjának szeretett volna karácsonyi díszt."],["Melyik sorrend helyes?",["Megtalálták a mókust → feldíszítették a fát → sütöttek.","Sütöttek → új csillagot hajtogattak → észrevették a hiányt.","Feldíszítették a fát → észrevették a hiányt → megtalálták a mókust."],2,"Először díszítettek, aztán nyomoztak."],["Mit tanulhatunk a történetből?",["Csak egyetlen csillag lehet karácsonykor.","Érdemes megismerni mások szándékát, és segíteni nekik.","Mindig az a hibás, akinél piros fonal van."],1,"A manók megértették a mókust, és segítettek neki."]]}];let p=0,q=0,score=0,miss=false;const el=id=>document.getElementById(id);
-const key='mano.mese.kor';
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Puszedli és az eltűnt karácsonyi csillag</title><style>*{box-sizing:border-box}body{margin:0;background:#f8eddb;color:#603921;font:20px/1.6 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:16px}header{text-align:center}h1{font-size:clamp(28px,5vw,46px);line-height:1.2}article{background:#fffaf2;border:2px solid #d5aa7d;border-radius:22px;padding:clamp(16px,4vw,32px);margin:16px 0}button,a.home{font:inherit;border:0;border-radius:12px;padding:12px 18px;background:#82482b;color:white;cursor:pointer;text-decoration:none}button:disabled{opacity:.5;cursor:default}.choice{display:block;width:100%;text-align:left;background:#f1ddc2;color:#603921;border:2px solid #d5aa7d;margin:10px 0}.choice.good{background:#d9ebd3;border-color:#528447}.choice.bad{background:#f9d9ce;border-color:#b9563c}#feedback{min-height:2em;font-weight:bold}#progress{font-weight:bold}button:focus-visible,a:focus-visible{outline:3px solid #b77933;outline-offset:3px}summary{cursor:pointer;font-weight:bold}#story{white-space:pre-line}#question{font-size:1.15em;line-height:1.4}a.home{display:inline-block}summary{min-height:44px}#part{scroll-margin:12px}#question{scroll-margin:16px}</style><link rel="stylesheet" href="tanoda.css"></head><body><main><a class="home" href="index.html#szovegertes">← Játéktár</a><header><h1>🎄 Puszedli és az eltűnt karácsonyi csillag</h1><p>Az elsőre jó válaszért jár csillag. Találd meg a csillagot, és szerezd meg a nyomozójelvényt!</p><p id="progress"></p></header><button onclick="restart()">Újrakezdés</button><article id="panel"><details open id="reading"><summary id="part"></summary><img id="scene" width="1200" height="600" style="display:block;width:100%;height:auto;border-radius:14px;margin-top:12px" alt=""><p id="story"></p></details><hr><button id="again">📖 Újraolvasom</button><h2 id="question"></h2><div id="choices"></div><p id="feedback" role="status" aria-live="polite"></p><button id="next" disabled>Következő →</button></article></main><link rel="preload" as="image" href="puszedli.png"><script src="ajandek.js"></script><script>const data=[
+  {
+    "story": "Szenteste előtt egy nappal Puszedli manó aranypapírból csillagot hajtogatott. Az egyik csücskére apró szívet rajzolt. Csiling manó létrát hozott, Puszedli pedig feltette a csillagot a Manó Tanoda karácsonyfájára.\nDélután, amikor visszatértek a mézeskalácssütésből, Puszedli megtorpant.\n– Csiling, hová lett a csillagunk?\nAz ablak résnyire nyitva volt. Puszedli lehajolt. A fa alatt egy szál piros fonalat talált.",
+    "qs": [
+      [
+        "Mikor tűnt fel a manóknak a csillag hiánya?",
+        [
+          "Reggel, díszítés előtt.",
+          "A mézeskalácssütés után.",
+          "Szenteste éjfélkor."
+        ],
+        1,
+        "Délután, a sütésből visszatérve vették észre."
+      ],
+      [
+        "Igaz vagy hamis? A csillag fémből készült.",
+        [
+          "Igaz",
+          "Hamis"
+        ],
+        1,
+        "Aranyszínű papírból készült."
+      ],
+      [
+        "Melyik két nyomra figyelt fel Puszedli?",
+        [
+          "Nyitott ablak és piros fonal.",
+          "Törött ablak és aranypor.",
+          "Lábnyom és kék szalag."
+        ],
+        0,
+        "Mindkét nyom szerepel a történetben."
+      ]
+    ]
+  },
+  {
+    "story": "– Talán a szél fújta le a csillagot – töprengett Csiling.\nEkkor halk csilingelés hallatszott. Csiling megfogta a sapkáján az ezüstcsengőt. A hang mégsem szűnt meg.\n– A varrószobából jön! – suttogta Puszedli.\nOdabent Öltögető manó apró rézcsengőket varrt a sapkákra. Az asztalán piros fonal hevert.\n– Láttad a csillagunkat? – kérdezte Puszedli.\n– Azt nem. De az előbb adtam egy darab fonalat Pihe manónak. Az ablaknál talált valami fényeset.",
+    "qs": [
+      [
+        "Honnan tudta Csiling, hogy másik csengőt hallanak?",
+        [
+          "Látta a rézcsengőket a fán.",
+          "Akkor is hallotta a hangot, amikor megfogta a saját csengőjét.",
+          "Otthon hagyta a sapkáját."
+        ],
+        1,
+        "Csiling elnémította a saját csengőjét, de a hang folytatódott."
+      ],
+      [
+        "Kinek adott fonalat Öltögető manó?",
+        [
+          "Pihe manónak.",
+          "Puszedli manónak.",
+          "Csiling manónak."
+        ],
+        0,
+        "Pihe kapott egy darabot a piros fonalból."
+      ],
+      [
+        "Biztosan Öltögető vitte el a csillagot, mert piros fonal volt az asztalán?",
+        [
+          "Igen, csak neki volt ilyen fonala.",
+          "Nem, másnak is adott a fonalból."
+        ],
+        1,
+        "Pihénél is volt piros fonal. Egyetlen nyom még nem elég."
+      ]
+    ]
+  },
+  {
+    "story": "Puszedli bekopogott Pihe manóhoz. Az ágyban Pihe náthás kisöccse feküdt. A párnája fölött piros fonalon aranycsillag ringott.\n– Ott a kis szív! Ez a mi csillagunk! – kiáltotta Puszedli.\n– A földön találtam az ablak alatt – mondta Pihe. – Az öcsém nem jöhet el az ünnepségre. Gondoltam, idehozok neki egy kis karácsonyt.\nPuszedli elővett egy darab aranypapírt.\n– Akkor hajtogassunk még egyet!\nEstére a fán új csillag ragyogott. A szívecskés ott maradt a kisöcs ágya fölött.",
+    "qs": [
+      [
+        "Miért akasztotta Pihe a csillagot az ágy fölé?",
+        [
+          "El akarta rejteni.",
+          "Örömet akart szerezni a beteg öccsének.",
+          "Meg akarta szárítani."
+        ],
+        1,
+        "Pihe azt szerette volna, hogy az öccsének is ünnepi hangulata legyen."
+      ],
+      [
+        "Miről ismerte fel Puszedli a saját csillagát?",
+        [
+          "A piros fonalról.",
+          "A rézcsengőről.",
+          "Az apró szívről."
+        ],
+        2,
+        "Puszedli maga rajzolta a szívet a csillag egyik csücskére."
+      ],
+      [
+        "Hogyan oldotta meg Puszedli, hogy mindkét helyen legyen csillag?",
+        [
+          "Elkérte Csiling sapkáját.",
+          "Új csillagot hajtogatott a többiekkel a fára.",
+          "Átvitte a fát Pihe szobájába."
+        ],
+        1,
+        "A szívecskés csillag a kisöcsnél maradt, a fára pedig új került."
+      ]
+    ]
+  }
+];let p=0,q=0,score=0,miss=false;const el=id=>document.getElementById(id);
+const key='mano.mese.puszedli';
 let answered=false;
 function save(){
  try{
@@ -10,7 +114,15 @@ el('again').onclick=()=>{
  el('reading').open=true;
  el('part').scrollIntoView();
 };
-function render(){el('progress').textContent='⭐ '+score+' / 9 csillag • '+(p*3+q+1)+'. feladat / 9';el('part').textContent=(p+1)+'. rész – Olvasd el a mesét!';el('story').textContent=data[p].story;el('reading').open=true;let [question,answers,right,why]=data[p].qs[q];el('question').textContent=question;el('choices').replaceChildren();el('feedback').textContent='';el('next').disabled=true;answers.forEach((a,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=a;b.onclick=()=>{if(i===right){b.classList.add('good');if(!miss&&!answered)score++;answered=true;save();el('progress').textContent='⭐ '+score+' / 9 csillag • '+(p*3+q+1)+'. feladat / 9';el('feedback').textContent='Ügyes vagy! '+why;el('choices').querySelectorAll('button').forEach(x=>x.disabled=true);el('next').disabled=false;if(p===2&&q===2){finish();return}}else{miss=true;save();b.classList.add('bad');b.disabled=true;el('feedback').textContent='Olvasd el újra a mesét, és próbálkozz még!';}};el('choices').append(b)});el('next').textContent=p===2&&q===2?'Eredményem ⭐':'Következő →';
+const scenes=[
+ 'Puszedli piros fonalat talál a karácsonyfa alatt. Csiling mellette térdel.',
+ 'Puszedli és Csiling Öltögető manó varrószobájában járnak.',
+ 'Pihe kisöccse fölött ott ragyog a szívecskés csillag. Puszedli aranypapírt tart.'
+];
+function render(){
+ el('scene').alt=scenes[p];
+ el('scene').src='csillag-'+(p+1)+'.webp';
+ el('progress').textContent='⭐ '+score+' / 9 csillag • '+(p*3+q+1)+'. feladat / 9';el('part').textContent=(p+1)+'. rész – Olvasd el a mesét!';el('story').textContent=data[p].story;el('reading').open=true;let [question,answers,right,why]=data[p].qs[q];el('question').textContent=question;el('choices').replaceChildren();el('feedback').textContent='';el('next').disabled=true;answers.forEach((a,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=a;b.onclick=()=>{if(i===right){b.classList.add('good');if(!miss&&!answered)score++;answered=true;save();el('progress').textContent='⭐ '+score+' / 9 csillag • '+(p*3+q+1)+'. feladat / 9';el('feedback').textContent='Ügyes vagy! '+why;el('choices').querySelectorAll('button').forEach(x=>x.disabled=true);el('next').disabled=false;if(p===2&&q===2){finish();return}}else{miss=true;save();b.classList.add('bad');b.disabled=true;el('feedback').textContent='Olvasd el újra a mesét, és próbálkozz még!';el('feedback').dispatchEvent(new Event('retry'));}};el('choices').append(b)});el('next').textContent=p===2&&q===2?'Eredményem ⭐':'Következő →';
  if(answered)el('choices').children[right].click();
 }
 el('next').onclick=()=>{
@@ -18,7 +130,7 @@ el('next').onclick=()=>{
 function finish(){
  p=3;q=0;save();
  el('progress').textContent='Mind a 9 kérdést megoldottad!';
- el('panel').innerHTML=ajandek('🔎','Karácsonyi nyomozó','Figyelmesen olvastál, és végig követted a nyomokat. A csillag újra a fán ragyog!','⭐ '+score+' / 9 elsőre helyes válasz')+
+ el('panel').innerHTML=ajandek('🔎','Karácsonyi nyomozó','Figyelmesen olvastál, és végig követted a nyomokat. Most már két csillag ragyog!','⭐ '+score+' / 9 elsőre helyes válasz')+
  '<p><button onclick="restart()">Újrajátszom</button></p><a class="home" href="index.html#szovegertes">Játéktár</a>';
  el('panel').scrollIntoView();
 }

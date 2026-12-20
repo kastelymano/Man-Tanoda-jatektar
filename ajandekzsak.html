@@ -1,0 +1,78 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A két ajándékzsák – Manó Tanoda</title><style>*{box-sizing:border-box}body{margin:0;background:#153e32;color:#fff9e8;font:clamp(20px,3vw,42px) Arial;text-align:center}header{padding:1vh;background:#09291f;font-size:.65em}main{padding:3vh 5vw}button{font:inherit;font-size:.65em;padding:.6em 1em;margin:.25em;border:0;border-radius:12px;background:#ffe0a0;color:#153e32;cursor:pointer}h1{font-size:1.15em}#task{font-size:1.65em;min-height:22vh;display:grid;place-items:center}#solution{min-height:12vh;color:#ffdf91;font-size:1.4em;font-weight:bold}.cols{display:flex;justify-content:center;gap:12vw;line-height:1.4}.cols div{min-width:25vw}small{font-size:.6em}button:disabled{opacity:.4}
+header{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:8px}
+header a{color:#ffe4a0;display:inline-flex;align-items:center;font-size:18px}
+button,header a{min-height:46px}
+header button,nav button,#controls button{font-size:clamp(17px,2vw,28px)}
+#task,#solution,#sentence{overflow-wrap:anywhere}
+@media(max-width:600px){
+ main{padding:12px}
+ .columns{grid-template-columns:1fr}
+ .cols{flex-direction:column;gap:16px}
+ #solution{font-size:26px}
+ #sentence{font-size:26px}
+ small{font-size:17px}
+ #task{font-size:26px!important;min-height:14vh}
+}
+</style><link rel="stylesheet" href="tanoda.css"><header><a href="index.html#nyelvtan">← Játéktár</a>🍪 Manó Tanoda <button onclick="document.documentElement.requestFullscreen?.()">Teljes képernyő</button></header><div id="stars" role="status"></div><main><h1 id="title"></h1><small id="count"></small><section id="task"></section><div id="answers"><button></button><button></button></div><div id="solution" role="status"></div><button id="back" hidden onclick="show()">Vissza a feladathoz</button><div id="controls">
+<button onclick="prev()">◀ Előző</button>
+<button id="next" onclick="next()">Következő ▶</button>
+<details id="extras"><summary>Segítség és egyéb lehetőségek</summary>
+<button onclick="reveal()">Megoldás</button>
+<button onclick="list()">Szógyűjtemény</button>
+<button onclick="begin()">Újrakezdés</button>
+</details></div></main><link rel="preload" as="image" href="puszedli.png"><script src="ajandek.js"></script><script src="tanoda.js"></script><script>
+const g=1;
+const game=[
+  "A két ajándékzsák",
+  "Melyik zsákba kerül a szó: j vagy ly?",
+  [
+    [
+      "szánkó he_e",
+      "helye"
+    ],
+    [
+      "_égcsap",
+      "jégcsap"
+    ],
+    [
+      "pe_hes hó",
+      "pelyhes"
+    ],
+    [
+      "_égvirág",
+      "jégvirág"
+    ],
+    [
+      "meleg ká_ha",
+      "kályha"
+    ],
+    [
+      "ünnepi _ókívánság",
+      "jókívánság"
+    ],
+    [
+      "havas tá_",
+      "táj"
+    ],
+    [
+      "karácsonyi gömbök sú_a",
+      "súlya"
+    ],
+    [
+      "hosszú é_szaka",
+      "éjszaka"
+    ],
+    [
+      "mesebeli kirá_",
+      "király"
+    ],
+    [
+      "puha gombo_ag",
+      "gombolyag"
+    ],
+    [
+      "ünnepi _elmez",
+      "jelmez"
+    ]
+  ]
+];</script><script src="betujatek.js"></script></html>

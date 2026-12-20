@@ -1,13 +1,41 @@
 <!doctype html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manó Tanoda – Játéktár</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f8eddb;color:#603921;font:18px/1.55 system-ui,sans-serif}main{max-width:950px;margin:auto;padding:24px}header{text-align:center;padding:35px 15px 28px;border:3px dashed #c58b54;border-radius:28px;background:#fff9ed}h1{font-size:clamp(36px,7vw,64px);line-height:1.1;margin:10px 0;color:#82482b}h2{font-size:25px;margin:0 0 14px}p{margin:8px 0}.cookie{font-size:60px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0}nav a{background:#865034;color:white;border-radius:24px;padding:10px 18px;text-decoration:none;font-weight:bold}section{background:#fffaf2;border:1px solid #e4c9a8;border-radius:22px;padding:22px;margin:18px 0;scroll-margin-top:12px}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.game{display:flex;flex-direction:column;align-items:flex-start;background:#f5e2c8;border:2px solid #d5aa7d;border-radius:18px;padding:18px}.game h3{margin:5px 0;font-size:23px}.game a{margin-top:auto;background:#82482b;color:white;padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:bold}.game p{margin-bottom:18px}.symbol{font-size:38px}footer{text-align:center;padding:24px;color:#754b32}a:focus-visible{outline:3px solid #a34a24;outline-offset:4px}@media(max-width:480px){main{padding:12px}section{padding:16px}nav a{font-size:15px}}
+#listen{background:#ffedc5;color:#613416;border:1px solid #c18b49;box-shadow:0 2px #c18b49;border-radius:26px;font:700 17px system-ui;padding:10px 16px;min-height:46px;cursor:pointer;margin:10px}
+#listen:focus-visible{outline:3px solid #854121}
 </style><link rel="stylesheet" href="tanoda.css"></head><body><main><header class="welcome">
   <h1>Manó Tanoda</h1>
   <strong>Játékos tanulás • 2. osztály</strong>
   <div class="hello">
     <img src="puszedli.png" width="440" height="440" alt="Puszedli manó aranycsillaggal a kezében integet.">
-    <p><b>Szia! Puszedli manó vagyok.</b> De jó, hogy itt vagy!<br>Mit játsszunk ma együtt?</p>
+    <p><b>Szia, Puszedli manó vagyok.</b> De jó, hogy itt vagy.<br>Mit játsszunk ma együtt?</p>
   </div>
+  <audio id="greeting" preload="none" src="puszedli-koszonto.mp3"></audio>
+  <button type="button" id="listen">🔊 Köszöntő</button>
+  <div role="status" id="notice"></div>
+  <script>
+  const clip = document.getElementById('greeting');
+  const button = document.getElementById('listen');
+  const notice = document.getElementById('notice');
+  function stopGreeting(){
+    clip.pause();
+    clip.currentTime = 0;
+    button.textContent = '🔊 Köszöntő';
+  }
+  button.onclick = () => {
+    if (!clip.paused) return stopGreeting();
+    notice.textContent = '';
+    button.textContent = '⏹ Leállítás';
+    clip.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      button.textContent = '🔊 Köszöntő';
+      notice.textContent = 'A köszöntő most nem indult el. Próbáld újra!';
+    });
+  };
+  clip.onended = stopGreeting;
+  window.addEventListener('pagehide', stopGreeting);
+  document.addEventListener('visibilitychange', () => { if(document.hidden) stopGreeting(); });
+  </script>
 </header><nav aria-label="Feladatok kategóriái"><a href="#nyelvtan">🔤 Nyelvtan</a><a href="#szovegertes">📚 Szövegértés</a><a href="#nyomtathato">✏️ Nyomtatható feladatok</a></nav><section id="nyelvtan"><h2>🔤 Nyelvtani játékok</h2><div class="games"><article class="game"><span class="symbol">🍪</span><h3>Karácsonyi hibavadászat</h3><p>Helyes vagy hibás? Vizsgálj meg 12 szót!</p><a href="hibavadaszat.html">Megkeresem a hibákat</a></article>
 <article class="game"><span class="symbol">🎁</span><h3>A két ajándékzsák</h3><p>Melyik zsákba kerül a szó? Válassz a j és az ly közül!</p><a href="ajandekzsak.html">Megtöltöm a zsákokat</a></article>
 <article class="game"><span class="symbol">🔎</span><h3>Téli szónyomozó</h3><p>Fejts meg 12 találós kérdést! J vagy ly van a megfejtésben?</p><a href="szonyomozo.html">Nyomozni kezdek</a></article>

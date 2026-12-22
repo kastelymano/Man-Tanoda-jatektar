@@ -19,6 +19,23 @@
 #levels output{display:block;font-weight:600;font-size:16px;margin-top:12px}
 .game[hidden],#levels[hidden],section[hidden],nav a[hidden]{display:none}
 @media(max-width:540px){#levels div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#levels button{padding:6px 2px}.games{grid-template-columns:1fr}}
+</style><style>
+.winter h3,.sheet h4{font:bold 23px/1.2 Georgia,serif;margin:12px 0 6px}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;margin-top:22px}
+.sheet{display:grid;grid-template-columns:36% 1fr;gap:16px;align-items:center;padding:16px;border:2px solid #deb883;border-radius:20px;background:linear-gradient(135deg,#fffaf0,#fce6c6);box-shadow:0 4px #e7cca5}
+.sheet img{display:block;width:100%;height:auto;box-shadow:0 3px 9px #60392130;border-radius:4px}
+.sheet p{font-size:16px;line-height:1.45}
+.paper-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.paper-actions a,.paper-actions button{background:#804123;color:white;font:700 16px system-ui;text-decoration:none;padding:10px 12px;border-radius:13px;border:1px solid #804123;cursor:pointer;box-shadow:none}
+.paper-actions button{background:#fffaf0;color:#70351a}
+.paper-actions a:hover,.paper-actions button:hover{background:#603118;color:white}
+#print-page{display:none}
+@media(max-width:520px){.sheet{display:block}.sheet img{width:62%;margin:0 auto 18px}.sheet .paper-actions>*{width:100%;text-align:center}}
+@media print{
+ body.print-sheet>main{display:none}
+ body.print-sheet{margin:0;background:white}
+ body.print-sheet #print-page{display:block;max-height:99vh;max-width:100%;margin:auto}
+}
 </style></head><body><main><header class="welcome">
   <h1>Manó Tanoda</h1>
   <strong>Játékos tanulás • 2. osztály</strong>
@@ -67,7 +84,41 @@
 <section id="nyelvtan"><h2>🔤 Nyelvtani játékok</h2><div class="games"><article class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai</h3><p>i vagy í? Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak.html">Indulhat a pakolás!</a></article><article class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi hibavadászat</h3><p>Helyes vagy hibás? Vizsgálj meg 12 szót!</p><a href="hibavadaszat.html">Megkeresem a hibákat</a></article>
 <article class="game"><div class="game-top"><span class="symbol">🎁</span><span class="level" data-level="Közepes">Közepes</span></div><h3>A két ajándékzsák</h3><p>Melyik zsákba kerül a szó? Válassz a j és az ly közül!</p><a href="ajandekzsak.html">Megtöltöm a zsákokat</a></article>
 <article class="game"><div class="game-top"><span class="symbol">🔎</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Téli szónyomozó</h3><p>Fejts meg 12 találós kérdést! J vagy ly van a megfejtésben?</p><a href="szonyomozo.html">Nyomozni kezdek</a></article>
-<article class="game"><div class="game-top"><span class="symbol">🎄</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi betűmentő küldetés</h3><p>Válaszd ki a helyes j vagy ly betűt!</p><a href="mano_karacsony.html">Indulhat a küldetés!</a></article></div></section><section id="szovegertes"><h2>📚 Szövegértési játékok</h2><div class="games"><article class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli mézeskalácsot süt</h3><p>Egy rövid mese és öt kérdés. Vajon kinek készül a szív?</p><a href="mezeskalacs.html">Elolvasom a mesét</a></article><article class="game"><div class="game-top"><span class="symbol">⭐</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Puszedli és az eltűnt karácsonyi csillag</h3><p>Olvass, nyomozz és gyűjts csillagokat! Három meserész, kilenc feladvány.</p><a href="karacsonyi_csillag.html">Indulhat a nyomozás!</a></article></div></section><section id="nyomtathato"><h2>✏️ Nyomtatható feladatok</h2><p>Hamarosan innen tölthetitek le a papíron megoldható feladatokat is.</p></section><section><h2>⭐ Saját kaland, saját jutalom</h2>Minden játékban új csillagokat gyűjthetsz. A betűjátékokban javíthatsz is. A mesében az elsőre helyes válaszokért kapsz csillagot. A végén meglepetés vár!</section><details><summary>Hogyan számoljuk a látogatásokat?</summary>Naponta összesítjük a belépéseket, az oldalmegnyitásokat és a játékok befejezését eszköztípus szerint. A méréshez nem használunk sütit vagy látogatói azonosítót. A ChatGPT Sites (Cloudflare) a kérés továbbításakor technikai adatokat, például IP-címet kezelhet. A statisztikában csak összesített darabszámokat tárolunk. A böngésző DNT vagy GPC jelzésével a mérés kikapcsolható.</details><footer>🤎 Szeretettel a kis manóknak!</footer></main><script>
+<article class="game"><div class="game-top"><span class="symbol">🎄</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi betűmentő küldetés</h3><p>Válaszd ki a helyes j vagy ly betűt!</p><a href="mano_karacsony.html">Indulhat a küldetés!</a></article></div></section><section id="szovegertes"><h2>📚 Szövegértési játékok</h2><div class="games"><article class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli mézeskalácsot süt</h3><p>Egy rövid mese és öt kérdés. Vajon kinek készül a szív?</p><a href="mezeskalacs.html">Elolvasom a mesét</a></article><article class="game"><div class="game-top"><span class="symbol">⭐</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Puszedli és az eltűnt karácsonyi csillag</h3><p>Olvass, nyomozz és gyűjts csillagokat! Három meserész, kilenc feladvány.</p><a href="karacsonyi_csillag.html">Indulhat a nyomozás!</a></article></div></section><section id="nyomtathato"><h2>✏️ Nyomtatható feladatok</h2><div class="winter">
+<h3>Téli szövegértés · 5 színező</h3>
+<p>Olvasd el a történetet, majd színezd ki a képet az olvasottak szerint! A képre koppintva megnyithatod a feladatlapot.</p>
+<div class="paper-actions"><a href="szinezok/tel.pdf" download data-sheet="tel">Mind az öt letöltése (PDF, 7,9 MB)</a></div>
+</div><div class="papers">
+<div class="sheet">
+  <a href="szinezok/tel-1.pdf" target="_blank" rel="noopener"><img src="szinezok/kicsi-1.png" width="354" height="500" loading="lazy" alt="Karácsony a kandalló mellett – PDF megnyitása új lapon"></a>
+  <div><h4>Karácsony a kandalló mellett</h4><p>Melyik zokni milyen színű? Keresd meg a szobában a mese apró részleteit!</p>
+  <div class="paper-actions"><a href="szinezok/tel-1.pdf" data-sheet="tel-1" download>PDF letöltése</a>
+  <button type="button" hidden data-print="1">Nyomtatás</button></div></div>
+</div>
+<div class="sheet">
+  <a href="szinezok/tel-2.pdf" target="_blank" rel="noopener"><img src="szinezok/kicsi-2.png" width="354" height="500" loading="lazy" alt="A hóember titka – PDF megnyitása új lapon"></a>
+  <div><h4>A hóember titka</h4><p>Figyeld meg a sál csíkjait, és találd ki, milyen színűek a hóember gombjai!</p>
+  <div class="paper-actions"><a href="szinezok/tel-2.pdf" data-sheet="tel-2" download>PDF letöltése</a>
+  <button type="button" hidden data-print="2">Nyomtatás</button></div></div>
+</div>
+<div class="sheet">
+  <a href="szinezok/tel-3.pdf" target="_blank" rel="noopener"><img src="szinezok/kicsi-3.png" width="354" height="500" loading="lazy" alt="Szánkózás a havas domboldalon – PDF megnyitása új lapon"></a>
+  <div><h4>Szánkózás a havas domboldalon</h4><p>Ki melyik szánkón ül? Keresd meg a havas dombon a gyerekeket és a manókat!</p>
+  <div class="paper-actions"><a href="szinezok/tel-3.pdf" data-sheet="tel-3" download>PDF letöltése</a>
+  <button type="button" hidden data-print="3">Nyomtatás</button></div></div>
+</div>
+<div class="sheet">
+  <a href="szinezok/tel-4.pdf" target="_blank" rel="noopener"><img src="szinezok/kicsi-4.png" width="354" height="500" loading="lazy" alt="A manók téli ruhatára – PDF megnyitása új lapon"></a>
+  <div><h4>A manók téli ruhatára</h4><p>Öltöztesd fel színekkel a három manót, és figyelj a fogason maradt ruhákra is!</p>
+  <div class="paper-actions"><a href="szinezok/tel-4.pdf" data-sheet="tel-4" download>PDF letöltése</a>
+  <button type="button" hidden data-print="4">Nyomtatás</button></div></div>
+</div>
+<div class="sheet">
+  <a href="szinezok/tel-5.pdf" target="_blank" rel="noopener"><img src="szinezok/kicsi-5.png" width="354" height="500" loading="lazy" alt="A behavazott mézeskalácsház – PDF megnyitása új lapon"></a>
+  <div><h4>A behavazott mézeskalácsház</h4><p>Színezd ki a házikót és a finomságokat! Vajon mi marad hófehér?</p>
+  <div class="paper-actions"><a href="szinezok/tel-5.pdf" data-sheet="tel-5" download>PDF letöltése</a>
+  <button type="button" hidden data-print="5">Nyomtatás</button></div></div>
+</div></div><output id="print-message" aria-live="polite"></output></section><section><h2>⭐ Saját kaland, saját jutalom</h2>Minden játékban új csillagokat gyűjthetsz. A betűjátékokban javíthatsz is. A mesében az elsőre helyes válaszokért kapsz csillagot. A végén meglepetés vár!</section><details><summary>Hogyan számoljuk a látogatásokat?</summary>Naponta összesítjük a belépéseket, az oldalmegnyitásokat és a játékok befejezését és a PDF-letöltési gombokra kattintásokat eszköztípus szerint. A méréshez nem használunk sütit vagy látogatói azonosítót. A ChatGPT Sites (Cloudflare) a kérés továbbításakor technikai adatokat, például IP-címet kezelhet. A statisztikában csak összesített darabszámokat tárolunk. A böngésző DNT vagy GPC jelzésével a mérés kikapcsolható.</details><footer>🤎 Szeretettel a kis manóknak!</footer></main><script>
 (() => {
   const panel = document.querySelector('#levels');
   const buttons = panel.querySelectorAll('button');
@@ -94,5 +145,35 @@
   }
   selectLevel('');
   panel.hidden = false;
+})();
+</script><script>
+(() => {
+  const buttons = document.querySelectorAll('[data-print]');
+  const message = document.querySelector('#print-message');
+  const page = new Image();
+  page.id = 'print-page';
+  page.alt = '';
+  document.body.append(page);
+  function reset() {
+    document.body.classList.remove('print-sheet');
+    buttons.forEach(b => b.disabled = false);
+  }
+  window.addEventListener('afterprint', reset);
+  buttons.forEach(button => {
+    button.hidden = false;
+    button.onclick = async () => {
+      buttons.forEach(b => b.disabled = true);
+      message.textContent = '';
+      page.src = 'szinezok/nyomat-' + button.dataset.print + '.png';
+      try {
+        await page.decode();
+        document.body.classList.add('print-sheet');
+        window.print();
+      } catch {
+        reset();
+        message.textContent = 'Nyisd meg a PDF-et a képre koppintva, és nyomtass onnan!';
+      }
+    };
+  });
 })();
 </script></body></html>

@@ -54,6 +54,7 @@ small{display:block}
 </article>
 <article id="end" hidden></article>
 </main>
+<script src="meres.js"></script>
 <script src="ajandek.js"></script>
 <script>
 const questions=[
@@ -97,6 +98,7 @@ function render(){
    if(index===questions.length-1){
     el('end').innerHTML=ajandek('🍪','A mézeskalácsos mese mestere','Mind az öt kérdést megoldottad! Köszönöm, hogy velem olvastál.','⭐ '+score+' / 5 elsőre helyes válasz')+
     '<p>'+why+'</p><button onclick="location.reload()">Újraolvasom a mesét</button><a class="home" href="index.html#szovegertes">Játéktár</a>';
+    window.tanodaBefejezes?.();
     screenFor('end');
    }else el('next').hidden=false;
   };

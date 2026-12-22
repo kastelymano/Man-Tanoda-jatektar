@@ -29,7 +29,10 @@ const stars = (() => {
     if(won.has(index))return ' · Már megvan ⭐';
     won.add(index);
     draw();
-    if(won.size===total)finish(go,restart,list);
+    if(won.size===total){
+      window.tanodaBefejezes?.();
+      finish(go,restart,list);
+    }
     return ' · +1 ⭐';
   }
   function finish(go, restart, list){

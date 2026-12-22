@@ -50,7 +50,8 @@ button.basket.over,button.basket:focus-visible{filter:drop-shadow(0 0 10px #fff)
 </div></div>
 <button id="reset">↻ Új szavakat kérek</button>
 <dialog aria-labelledby="prize"></dialog>
-</main><script src="kosar-szavak.js"></script><script src="ajandek.js"></script>
+</main><script src="meres.js"></script>
+<script src="kosar-szavak.js"></script><script src="ajandek.js"></script>
 <script>
 let words;
 const cookie=document.querySelector('#cookie'), feedback=document.querySelector('#feedback');
@@ -76,6 +77,7 @@ function reset(){
  show();
 }
 function finish(){
+ window.tanodaBefejezes?.();
  dialog.innerHTML=ajandek('🧺','A kosarak mestere','Minden süti a helyére került. Ügyesen figyeltél a rövid és a hosszú magánhangzókra!','⭐ 12 / 12 csillag')+
  '<button id="again">Újabb 12 szó</button><a href="index.html#nyelvtan">Játéktár</a>';
  dialog.querySelector('button').onclick=reset;

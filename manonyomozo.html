@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melyik manóra gondoltam? · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#482918;background:radial-gradient(#ddb67866 1px,transparent 1.3px) 0 0/18px 18px,#fbefda;font:17px/1.42 system-ui,sans-serif}
+main{width:min(100%,1000px);margin:auto;padding:14px}
+button,a{color:inherit;font:inherit;font-weight:700;touch-action:manipulation}
+button{cursor:pointer;border:none;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #00669a;outline-offset:3px}
+nav,header,.tools,.levels,.row,.foot,.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+nav{font-size:15px;margin-bottom:12px}
+a{text-decoration:none}
+#score{letter-spacing:3px;color:#8d4616;font-size:23px}
+.board{border:2px solid #cc9556;border-radius:26px;box-shadow:0 6px #dcae74,0 12px 30px #79432319;background:#fffaf0;overflow:hidden}
+header{justify-content:center;gap:16px;padding:8px 12px 0;background:linear-gradient(90deg,#ffedc5,#fff9e9,#ffedc5)}
+.sprite{background-image:url(nyomozok.webp);background-size:400% 200%;background-repeat:no-repeat;aspect-ratio:3/4;display:block}
+header .sprite{width:102px;flex-shrink:0;margin-bottom:-9px}
+small{font:bold 14px system-ui;color:#8b4e23;letter-spacing:1.2px;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;color:#693114;line-height:1.12;margin:3px 0 8px}
+h1{font-size:clamp(25px,4.2vw,41px)}
+.levels{background:#ffedc5;justify-content:center;padding:11px 8px 14px;position:relative}
+.levels button,.pill{min-height:44px;background:white;border-radius:14px;padding:8px 17px;border:1px solid #cba06c;box-shadow:0 2px #cba06c}
+.levels button{min-width:22%;font-size:16px}
+.levels button[aria-pressed=true],.pill{background:#784023;color:#fff;border-color:#61321a;box-shadow:0 3px #4e2917}
+.levels span{font-size:.89em;font-weight:500;white-space:nowrap}
+.scene{position:relative;isolation:isolate;background:linear-gradient(#aed6df,#fff9df 72%,#fff 72%);padding:12px 2% 14px;border-block:1px solid #b1cfc7}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.row{justify-content:center;gap:0}
+.elf{width:min(25%,154px);min-width:0;flex:0 1 auto;border-radius:15px}
+.elf .sprite{width:100%;filter:drop-shadow(0 3px 2px #41302125)}
+.elf b{display:inline-block;font-size:16px;border:1px solid #be9361;background:#fff7df;border-radius:20px;min-width:58px;padding:3px 10px;box-shadow:0 2px #dcb987}
+@media(hover:hover){.elf:enabled:hover{background:#ffffff73;transform:translateY(-3px)}}
+.elf.wrong .sprite{opacity:.52}
+.elf.wrong b{background:#fbe2d7;text-decoration:line-through}
+.elf.right{background:#fff5b4ab;box-shadow:inset 0 0 0 3px #43825b}
+.elf.right b{background:#226446;color:white}
+.note{padding:16px clamp(14px,4vw,48px) 20px}
+.top{border-bottom:2px dashed #e2c293;padding-bottom:8px}
+h2{font-size:25px;margin:0}
+#help{color:#784023;text-decoration:underline;text-underline-offset:4px;padding:7px 0}
+ol{padding:0;margin:6px 0 12px;list-style:none;counter-reset:num}
+li{display:flex;gap:11px;align-items:center;padding:7px 4px;border-bottom:1px solid #e8dcc5;font-size:clamp(17px,2.1vw,21px)}
+li:before{counter-increment:num;content:counter(num);flex:none;font:bold 17px/29px Georgia;text-align:center;width:29px;background:#ffe1a0;border-radius:50%}
+li.mark{background:#ffedc0}
+.foot{flex-wrap:wrap}
+#feedback{flex:1 1 270px;color:#25624d;font-weight:650}
+#feedback.retry{color:#883c1e}
+[hidden]{display:none!important}
+dialog{max-width:min(90vw,440px);padding:24px;text-align:center;color:#573018;background:#fff7e2;border:3px solid #b87a34;border-radius:24px}
+dialog::backdrop{background:#30200dcc}
+dialog .sprite{width:125px;margin:auto}
+.medal{width:142px;margin:0 auto 15px;border:6px double #935419;border-radius:50%;overflow:hidden;background:radial-gradient(#fff4c2,#ffc24a);box-shadow:0 3px #935419}
+.medal b{display:block;color:#ffda70;background:#73401d;letter-spacing:5px;margin-top:-17px;position:relative;padding:2px 0 10px 4px}
+dialog button{margin:6px}
+@media(max-width:620px){
+ main{padding:7px}nav{margin:0 4px 5px}header{gap:6px;padding:6px 6px 0}header .sprite{width:78px}
+ small{font-size:10px;letter-spacing:.5px}h1{font-size:clamp(21px,6.6vw,31px)}
+ .levels{gap:6px;padding:8px 6px 11px}.levels button{flex:1;padding:5px 0;font-size:15px}.levels span{display:block;font-size:13px}
+ .scene{padding:14px 0 12px}.elf{width:32%}.elf b{min-width:0;padding:4px 5px;font-size:14px}
+ .row[data-n="7"] b{font-size:clamp(11px,3.3vw,15px);padding:5px 2px;width:98%}
+ .note{padding:10px 12px 16px}h2{font-size:21px}.top{padding:0 0 4px}#help{font-size:15px}
+ li{gap:7px;padding:6px 0}li:before{width:25px;line-height:25px}
+ .foot{font-size:16px}.foot button{width:100%}
+}
+</style>
+<main>
+<nav><a href="index.html#logika">‹ Játéktár</a><strong id="round"></strong><span id="score"></span></nav>
+<div class="board">
+<header><div class="sprite" role="img" aria-label="Puszedli detektívsapkában, nagyítóval és jegyzetfüzettel"></div>
+<div><small>Puszedli nyomozóirodája</small><h1>Melyik manóra gondoltam?</h1></div></header>
+<div class="levels" role="group" aria-label="Nehézségi szint">
+<button>Könnyű <span>3 manó</span></button>
+<button>Közepes <span>5 manó</span></button>
+<button>Nehéz <span>7 manó</span></button>
+</div>
+<div class="scene">
+<svg viewBox="0 0 960 250" preserveAspectRatio="none" aria-hidden="true">
+<defs><g id="tree"><path fill="#598e82" d="M0 0L-27 53H-16L-40 95H-23L-54 143H54L23 95H40L16 53H27Z"/><path fill="#edf8ee" d="M0 0L-23 45L-4 38L7 45L22 42ZM-17 55L-37 89L-6 79L11 87L37 89L16 54L22 73L-10 67Z"/></g><pattern id="snow" width="93" height="73" patternUnits="userSpaceOnUse"><circle cx="21" cy="12" r="3" fill="white"/><circle cx="65" cy="52" r="2" fill="white"/></pattern></defs>
+<path fill="#bad5cb" d="M0 90Q150 20 330 115T660 100T960 88V220H0Z"/>
+<g opacity=".56"><use href="#tree" x="48" y="13"/><use href="#tree" x="125" y="60"/><use href="#tree" x="831" y="50"/><use href="#tree" x="922" y="4"/></g>
+<rect width="960" height="200" fill="url(#snow)"/><path fill="#fffdf5" d="M0 150 Q140 125 410 170 T960 140V250H0Z"/>
+</svg>
+<div class="row" id="row"></div></div>
+<div class="note">
+<div class="top"><h2>Puszedli nyomai</h2><button id="help">Segítséget kérek</button></div>
+<ol id="clues"></ol>
+<div class="foot"><div id="feedback" role="status"></div><button hidden class="pill" id="next">Következő ügy</button></div>
+</div></div>
+<dialog id="award" aria-labelledby="winner"><div class="medal"><div class="sprite"></div><b>★★★</b></div><h2 id="winner">Manónyomozó lettél!</h2><p id="result"></p><button class="pill" id="advance"></button><button id="repeat">Újrajátszom</button></dialog>
+</main>
+<script src="meres.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const names=['','Samu','Lili','Misi','Pille','Dió','Zizi','Beni'];
+const colors=['','pk','zp','ps','kz','sk','zs','kp'];
+const hu={p:'piros',z:'zöld',k:'kék',s:'sárga'};
+// A nyomokhoz tartozó feltételek a képen látható sorrendet és ruhákat vizsgálják.
+const cases=[
+[
+ ['123',['Piros sapkát visel.','h=p'],['A pulóvere nem sárga.','s!s']],
+ ['456',['Nem a sor bal szélén áll.','left'],['Nincs rajta szemüveg.','glasses']],
+ ['271',['Piros pulóvert hord.','s=p'],['A sapkája nem zöld.','h!z']]
+],[
+ ['12534',['Nem a sor szélén áll.','edge'],['Van piros sapkás szomszédja.','nearhp'],['A pulóvere nem kék.','s!k']],
+ ['63472',['Nem középen áll.','mid'],['A sapkája nem zöld.','h!z'],['Egyik szomszédja piros pulóvert visel.','nearsp']],
+ ['75126',['A sárga sapkás manótól jobbra áll.','righths'],['Piros pulóveres manó áll közvetlenül mellette.','nearsp'],['Nem sárga a pulóvere.','s!s']]
+],[
+ ['1234567',['Van szomszédja mindkét oldalán.','edge'],['Nem ő áll középen.','mid'],['A sapkája nem zöld.','h!z'],['Legalább az egyik szomszédja sárga pulóvert visel.','nearss']],
+ ['3217564',['Az egyik szomszédja zöld sapkát visel.','nearhz'],['Közte és a sárga sapkás manó között áll legalább egy manó.','farhs'],['A zöld pulóveres manótól balra áll.','beforesz'],['A pulóvere nem sárga.','s!s']],
+ ['5264713',['A sor közepén más áll.','mid'],['A sapkája nem zöld.','h!z'],['Legalább egy manó áll közte és a sárga sapkás manó között.','farhs'],['Van olyan szomszédja, akinek piros a pulóvere.','nearsp']]
+]];
+function matches(order,i,rule){
+ const attr=id=>colors[id][rule.at(-2)==='h'?0:1]===rule.at(-1);
+ if(rule==='left')return i>0;
+ if(rule==='glasses')return order[i]!=='5';
+ if(rule==='edge')return i>0&&i<order.length-1;
+ if(rule==='mid')return i!==(order.length-1)/2;
+ if(rule.startsWith('near'))return [order[i-1],order[i+1]].some(id=>id&&attr(id));
+ if(rule.length===3)return (colors[order[i]][rule[0]==='h'?0:1]===rule[2])===(rule[1]==='=');
+ const j=[...order].findIndex(attr);
+ if(rule.startsWith('far'))return Math.abs(i-j)>1;
+ return rule.startsWith('right')?i>j:i<j;
+}
+const buttons=[...document.querySelectorAll('.levels button')];
+const progress=cases.map(()=>({round:0,done:false,miss:new Set()}));
+let level = ({'#szint=2':1, '#szint=3':2})[location.hash] ?? 0;
+function draw(){
+ const state=progress[level], [order,...clues]=cases[level][state.round];
+ const done=state.done;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(level===i)));
+ $('round').textContent=(state.round+1)+'. ügy / 3';
+ const score=state.round+Number(done);
+ $('score').textContent='★'.repeat(score)+'☆'.repeat(3-score);
+ $('score').setAttribute('aria-label',score+' csillag a háromból');
+ $('next').hidden=!done;
+ $('next').textContent=state.round===2?'Jelvényem':'Következő ügy';
+ $('help').hidden=done;
+ $('row').dataset.n=order.length;
+ $('row').replaceChildren();$('clues').replaceChildren();
+ for(const [text] of clues){const li=document.createElement('li');li.textContent=text;$('clues').append(li)}
+ const failures=i=>clues.findIndex(([,rule])=>!matches(order,i,rule));
+ const solution=[...order].findIndex((_,i)=>failures(i)<0);
+ function tell(message,bad=false){
+  $('feedback').textContent=message;
+  $('feedback').classList.toggle('retry',bad);
+ }
+ tell(done?'Megtaláltad! '+names[order[solution]]+' volt az.':'Olvasd el a nyomokat, majd koppints a keresett manóra!');
+ function mark(n){[...$('clues').children].forEach((li,i)=>li.classList.toggle('mark',n===i))}
+ $('help').onclick=()=>{
+  const idx=clues.findIndex(([,rule])=>[...order].some((id,i)=>!state.miss.has(id)&&!matches(order,i,rule)));
+  if(idx<0){tell('Már csak egy manó maradt. Koppints rá!');return}
+  mark(idx);
+  const candidates=[...order].filter((id,i)=>!state.miss.has(id)&&matches(order,i,clues[idx][1]));
+  tell((idx===0?'Az ':'A ')+(idx+1)+'. nyom alapján közülük válassz: '+candidates.map(id=>names[id]).join(', ')+'.');
+ };
+ [...order].forEach((id,i)=>{
+  const b=document.createElement('button');
+  b.className='elf';
+  const [hat,shirt]=colors[id];
+  b.setAttribute('aria-label',names[id]+', '+hu[hat]+' sapka, '+hu[shirt]+' pulóver'+(id==='5'?', szemüveges':''));
+  b.innerHTML='<span class="sprite" style="background-position:'+id%4*100/3+'% '+(id>=4?100:0)+'%"></span><b>'+names[id]+'</b>';
+  if(state.miss.has(id))b.classList.add('wrong');
+  if(done&&i===solution)b.classList.add('right');
+  b.disabled=done||state.miss.has(id);
+  b.onclick=()=>{
+   if(state.done)return;
+   const bad=failures(i);
+   if(bad>=0){
+    state.miss.add(id);b.classList.add('wrong');b.disabled=true;mark(bad);
+    tell(names[id]+' nem illik a kiemelt nyomhoz. Olvasd el újra, és próbálkozz tovább!',true);
+    return;
+   }
+   state.done=true;draw();
+   if(state.round===2)window.tanodaBefejezes?.();
+   $('next').focus({preventScroll:true});
+  };
+  $('row').append(b);
+ });
+}
+buttons.forEach((b,i)=>b.onclick=()=>{level=i;draw()});
+$('next').onclick=()=>{
+ const state=progress[level];
+ if(!state.done)return;
+ if(state.round===2){
+  $('winner').textContent=['Ügyes nyomkereső','Szemfüles nyomozó','Mesterdetektív'][level]+' lettél!';
+  $('result').textContent=progress.every(s=>s.round===2&&s.done)?'Mind a kilenc ügyet megoldottad! Puszedli büszke rád.':'Három ügy, három csillag! Köszönöm, hogy segítettél. Puszedli';
+  $('advance').textContent=level<2?'Következő szint':'Vissza a manókhoz';
+  $('award').showModal();return;
+ }
+ state.round++;state.miss.clear();state.done=false;draw();
+};
+$('advance').onclick=()=>{$('award').close();if(level<2)level++;draw()};
+$('repeat').onclick=()=>{$('award').close();progress[level]={round:0,done:false,miss:new Set()};draw()};
+draw();
+</script></html>

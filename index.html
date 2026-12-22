@@ -36,6 +36,19 @@
  body.print-sheet{margin:0;background:white}
  body.print-sheet #print-page{display:block;max-height:99vh;max-width:100%;margin:auto}
 }
+</style><style>
+.detective.game{display:grid;grid-template-columns:clamp(110px,18vw,165px) minmax(0,1fr);align-items:center;gap:20px}
+.detective.game[hidden]{display:none}
+.detective .portrait{width:100%;aspect-ratio:3/4;background:url(nyomozok.webp) 0 0/400% 200% no-repeat}
+.detective .tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.detective a{display:inline-block}
+.detective small{color:#804123;font-weight:700}
+@media(max-width:540px){
+ .detective.game{display:flex;align-items:center;text-align:center;gap:6px}
+ .detective .portrait{width:96px}
+ .detective .tags{justify-content:center}
+ .detective .level{font-size:14px;padding:5px 7px}
+}
 </style></head><body><main><header class="welcome">
   <h1>Manó Tanoda</h1>
   <strong>Játékos tanulás • 2. osztály</strong>
@@ -70,7 +83,7 @@
   window.addEventListener('pagehide', stopGreeting);
   document.addEventListener('visibilitychange', () => { if(document.hidden) stopGreeting(); });
   </script>
-</header><nav aria-label="Feladatok kategóriái"><a href="#nyelvtan">🔤 Nyelvtan</a><a href="#szovegertes">📚 Szövegértés</a><a href="#nyomtathato">✏️ Nyomtatható feladatok</a></nav>
+</header><nav aria-label="Feladatok kategóriái"><a href="#nyelvtan">🔤 Nyelvtan</a><a href="#szovegertes">📚 Szövegértés</a><a href="#logika">🔍 Logikai feladványok</a><a href="#nyomtathato">✏️ Nyomtatható feladatok</a></nav>
 <div id="levels" hidden role="group" aria-labelledby="level-title">
   <h2 id="level-title">Milyen nehézségű játékot szeretnél?</h2>
   <div>
@@ -84,7 +97,25 @@
 <section id="nyelvtan"><h2>🔤 Nyelvtani játékok</h2><div class="games"><article class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai</h3><p>i vagy í? Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak.html">Indulhat a pakolás!</a></article><article class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi hibavadászat</h3><p>Helyes vagy hibás? Vizsgálj meg 12 szót!</p><a href="hibavadaszat.html">Megkeresem a hibákat</a></article>
 <article class="game"><div class="game-top"><span class="symbol">🎁</span><span class="level" data-level="Közepes">Közepes</span></div><h3>A két ajándékzsák</h3><p>Melyik zsákba kerül a szó? Válassz a j és az ly közül!</p><a href="ajandekzsak.html">Megtöltöm a zsákokat</a></article>
 <article class="game"><div class="game-top"><span class="symbol">🔎</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Téli szónyomozó</h3><p>Fejts meg 12 találós kérdést! J vagy ly van a megfejtésben?</p><a href="szonyomozo.html">Nyomozni kezdek</a></article>
-<article class="game"><div class="game-top"><span class="symbol">🎄</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi betűmentő küldetés</h3><p>Válaszd ki a helyes j vagy ly betűt!</p><a href="mano_karacsony.html">Indulhat a küldetés!</a></article></div></section><section id="szovegertes"><h2>📚 Szövegértési játékok</h2><div class="games"><article class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli mézeskalácsot süt</h3><p>Egy rövid mese és öt kérdés. Vajon kinek készül a szív?</p><a href="mezeskalacs.html">Elolvasom a mesét</a></article><article class="game"><div class="game-top"><span class="symbol">⭐</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Puszedli és az eltűnt karácsonyi csillag</h3><p>Olvass, nyomozz és gyűjts csillagokat! Három meserész, kilenc feladvány.</p><a href="karacsonyi_csillag.html">Indulhat a nyomozás!</a></article></div></section><section id="nyomtathato"><h2>✏️ Nyomtatható feladatok</h2><div class="winter">
+<article class="game"><div class="game-top"><span class="symbol">🎄</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi betűmentő küldetés</h3><p>Válaszd ki a helyes j vagy ly betűt!</p><a href="mano_karacsony.html">Indulhat a küldetés!</a></article></div></section><section id="szovegertes"><h2>📚 Szövegértési játékok</h2><div class="games"><article class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli mézeskalácsot süt</h3><p>Egy rövid mese és öt kérdés. Vajon kinek készül a szív?</p><a href="mezeskalacs.html">Elolvasom a mesét</a></article><article class="game"><div class="game-top"><span class="symbol">⭐</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Puszedli és az eltűnt karácsonyi csillag</h3><p>Olvass, nyomozz és gyűjts csillagokat! Három meserész, kilenc feladvány.</p><a href="karacsonyi_csillag.html">Indulhat a nyomozás!</a></article></div></section><section id="logika">
+<h2>🔍 Logikai feladványok</h2>
+<div class="games">
+<article class="game detective">
+  <div class="portrait" role="img" aria-label="Puszedli detektívsapkában, nagyítóval"></div>
+  <div>
+    <small>Manónyomozó · Puszedli nyomozóirodája</small>
+    <h3>Melyik manóra gondoltam?</h3>
+    <div class="tags">
+      <span class="level" data-level="Könnyű">Könnyű</span>
+      <span class="level" data-level="Közepes">Közepes</span>
+      <span class="level" data-level="Nehéz">Nehéz</span>
+    </div>
+    <p>Olvasd el a nyomokat, figyeld meg a manókat, és segíts Puszedlinek megtalálni, kire illik az összes nyom!</p>
+    <a href="manonyomozo.html" data-level-link>Nyomozni indulok!</a>
+  </div>
+</article>
+</div></section>
+<section id="nyomtathato"><h2>✏️ Nyomtatható feladatok</h2><div class="winter">
 <h3>Téli szövegértés · 5 színező</h3>
 <p>Olvasd el a történetet, majd színezd ki a képet az olvasottak szerint! A képre koppintva megnyithatod a feladatlapot.</p>
 <div class="paper-actions"><a href="szinezok/tel.pdf" download data-sheet="tel">Mind az öt letöltése (PDF, 7,9 MB)</a></div>
@@ -129,7 +160,10 @@
       button.setAttribute('aria-pressed', String(button.dataset.level === level));
     }
     for (const card of cards) {
-      card.hidden = !!level && card.querySelector('.level')?.dataset.level !== level;
+      const levels = Array.from(card.querySelectorAll('.level'), tag => tag.dataset.level);
+      card.hidden = !!level && !levels.includes(level);
+      const link = card.querySelector('[data-level-link]');
+      if (link) link.hash = level ? 'szint=' + (levels.indexOf(level) + 1) : '';
       if (!card.hidden) count++;
     }
     for (const group of document.querySelectorAll('.games')) {

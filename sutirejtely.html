@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ki ette meg a karácsonyi sütit? · Puszedli nyomozóirodája</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#e9cc9e 1px,transparent 1px) 0 0/19px 19px,#faf0de;color:#462c20;font:18px/1.45 system-ui,sans-serif}
+main{width:min(96%,690px);margin:clamp(6px,3vw,34px) auto;background:#fffaf0;border-radius:26px;box-shadow:0 6px 24px #74411f24;overflow:hidden}
+section{padding:clamp(14px,4vw,32px);text-align:center}
+button{color:#653619;font:700 17px system-ui;cursor:pointer;border:none;background:none;min-height:44px;padding:8px 10px;border-radius:14px}
+button:focus-visible,select:focus-visible{outline:3px solid #1977a3;outline-offset:2px}
+.primary{background:#215841;color:white;box-shadow:0 3px #153d2d;padding:12px 23px}
+.primary:hover{background:#164432}
+h1,h2{font:700 clamp(28px,5vw,39px)/1.14 Georgia;color:#713516;margin:10px auto 16px;text-wrap:balance}
+h2{font-size:clamp(23px,4.6vw,30px)}
+p{margin:12px auto;max-width:480px}
+small{font-size:15px;color:#86502b;font-weight:700}
+.cover{display:block;width:100%;height:clamp(145px,36vw,232px);object-fit:cover;object-position:50% 40%}
+.levels{display:flex;justify-content:center;gap:6px;margin:20px auto}
+.levels button{background:#f6e5c7;flex:0 1 152px;font-size:16px;padding:8px 3px}
+.levels button[aria-pressed=true]{background:#784224;color:white}
+.levels span{display:block;font-size:14px;font-weight:500}
+nav,.line,.who{display:flex;align-items:center;justify-content:space-between;gap:6px}
+nav{padding:5px 12px;border-bottom:1px solid #ebd7b6;font-size:15px}
+nav button{font-size:15px;padding:4px}
+.sprite{background:url(nyomozok.webp) no-repeat;background-size:400% 200%;display:block;aspect-ratio:3/4;flex:none;width:66px}
+.line{text-align:left;justify-content:center;gap:16px}
+.line h2{margin:4px 0}
+.line .sprite{width:85px}
+#task{font-weight:650;color:#26553f;font-size:17px;margin:12px auto}
+#list{max-width:520px;margin:auto}
+.who{width:100%;font-size:18px;font-weight:450;text-align:left;border-top:1px solid #e8d6b7;border-radius:0;padding:4px;justify-content:flex-start;gap:12px}
+.who b{font-size:18px;color:#6b371e;min-width:56px}
+.who:enabled:hover{background:#f9edd8}
+.who:disabled{opacity:.54;cursor:default;filter:grayscale(1)}
+.who:disabled b{text-decoration:line-through}
+.who:disabled span:last-child{font-size:15px}
+#list.many .sprite{width:40px}
+#feedback{font-size:17px;color:#8b371e;font-weight:650}
+#feedback:empty{margin:0}
+#feedback:focus{outline:none}
+#solved{background:radial-gradient(ellipse at 50% 34%,#ffdfa1,transparent 58%)}
+.hero{width:clamp(155px,32vh,232px);margin:10px auto;filter:drop-shadow(0 6px 5px #7f441a26)}
+#stars{font-size:18px}
+#quote{font:italic 21px/1.4 Georgia;color:#624126;margin:14px auto 22px}
+@media(prefers-reduced-motion:no-preference){
+ .hero{animation:reveal .4s ease-out}
+ @keyframes reveal{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+}
+#action{margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:500px){
+ .who{gap:7px;font-size:17px}.who b{min-width:48px;font-size:16px}
+ .who .sprite{width:49px}.line .sprite{width:58px}.line{gap:10px}
+ #list.many .sprite{width:34px}.levels button{font-size:15px}
+ nav{padding:3px 8px}nav button{font-size:14px}
+}
+
+.manoface{display:block;flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;background:#ffedc8}
+.manoface .sprite,#list.many .manoface .sprite{width:150%;margin:-8% 0 0 -25%}
+@media(max-width:500px){.manoface{width:54px;height:54px}}
+</style></head>
+<body><main>
+<div id="intro">
+<img class="cover" src="konyha.webp" alt="Puszedli süteményt készít a karácsonyi konyhában">
+<section><small>Puszedli nyomozóirodája</small>
+<h1>Ki ette meg a karácsonyi sütit?</h1>
+<p id="story"></p>
+<div class="levels" role="group" aria-label="Nehézség"><button>Könnyű<span>3 manó</span></button><button>Közepes<span>5 manó</span></button><button>Nehéz<span>7 manó</span></button></div>
+<button id="start" class="primary">Indulhat a nyomozás!</button></section>
+</div>
+<div id="game" hidden>
+<nav><button id="back">‹ Szintek</button><strong id="stage"></strong></nav>
+<section>
+<div class="line"><span class="sprite" role="img" aria-label="Puszedli nyomozó"></span>
+<div><small id="step"></small><h2 id="clue"></h2></div></div>
+<p id="task"></p>
+<div id="list"></div>
+<p id="feedback" role="status" tabindex="-1"></p>
+<button id="action" class="primary" hidden></button>
+</section>
+</div>
+<section id="solved" hidden>
+<small id="stars"></small><div class="sprite hero" id="hero"></div>
+<h2 id="message" tabindex="-1"></h2><p id="quote"></p>
+<button class="primary" id="next"></button><br>
+<button id="again" hidden>Újrajátszom</button>
+</section>
+</main>
+
+<script src="manok.js"></script>
+<script src="meres.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+// Minden sor egy nyom, majd egy hozzá illő és egy azt kizáró mondat.
+const stories=[
+ ['A csillag alakú mézeskalács','A tányéron csak egy csillag körvonala maradt a porcukorban. Ki ropogtatta el a mézeskalácsot?',[
+ ['A morzsák az ablakhoz vezetnek.','Az ablaknál ültem.','Az ajtónál ültem.'],
+ ['Aki megette, kakaót ivott hozzá.','Kakaót ittam.','Teát ittam.'],
+ ['A manó bögréje olyan színű, mint a friss hó.','Fehér bögrém volt.','Kék bögrém volt.'],
+ ['A süti még a csengőszó előtt fogyott el.','Már a csengetés előtt ott voltam.','Csak a csengetés után érkeztem.']
+ ],'A csillag egyik csücskét félretettem neked, Puszedli!'],
+ ['A fahéjas kifli','A manók éppen a fát díszítették. Mire felkerült a csúcsdísz, elfogyott az utolsó kifli. Ki ette meg?',[
+ ['A falatozó manó piros díszt akasztott a fára.','Piros díszt tettem fel.','Zöld díszt tettem fel.'],
+ ['A dísze nem gömb alakú volt.','Csillagot választottam.','Gömböt választottam.'],
+ ['A falatozó manó lába végig a földön maradt.','A földön álltam.','Létrán álltam.'],
+ ['Mire megszólalt a zene, a manó már végzett.','A zene előtt végeztem.','A zene alatt kezdtem hozzá.']
+ ],'Úgy ropogott a kifli, hogy még a csengőt sem hallottam!'],
+ ['A lekváros szív','Puszedli minden segítőjének sütött egy szívet. Az egyik manó még melegen megette a sajátját. Ki volt az?',[
+ ['Egy kis lekvár került a manó csíkos szalvétájára.','Csíkos szalvétám volt.','Pöttyös szalvétám volt.'],
+ ['A manó ajándékot csomagolt, nem levelet írt.','Dobozt csomagoltam.','Levelet írtam.'],
+ ['A szalagja ugyanolyan színű volt, mint a fenyő tűlevele.','Zöld szalagom volt.','Piros szalagom volt.'],
+ ['A manó az ötórai uzsonna előtt érkezett.','Négy órakor jöttem.','Öt órakor jöttem.']
+ ],'Legközelebb megvárom, amíg kihűl a lekvár!']
+];
+const layouts=[
+ [['123',1],['456',0],['712',2]],
+ [['35271',3],['62435',1],['17564',2]],
+ [['6417523',4],['2573164',6],['4156273',0]]
+];
+function makeCase(level,index){
+ const [order,answer]=layouts[level][index];
+ const [title,story,all,ending]=stories[index];
+ const clues=all.slice(0,level+2);
+ // Minden nyomhoz van legalább egy szereplő, aki csak abban tér el.
+ const masks=[[1,2],[4,3,1,2],[8,3,2,12,1,4]][level].slice();
+ for(let j=0;j<index;j++)masks.push(masks.shift());
+ masks.splice(answer,0,0);
+ const people=[...order].map((id,i)=>({id,name:names[id],miss:clues.map((_,k)=>!!(masks[i]&(1<<k)))}));
+ return {title,story,clues,ending,people};
+}
+const levels=[...document.querySelectorAll('.levels button')];
+const fresh=()=>({index:0,k:0,out:new Map(),started:false,finished:false});
+const progress=levels.map(fresh);
+let level=({'#szint=2':1,'#szint=3':2})[location.hash]||0;
+const state=()=>progress[level];
+const current=()=>makeCase(level,state().index);
+function screen(id){
+ for(const name of ['intro','game','solved'])$(name).hidden=name!==id;
+ window.scrollTo(0,0);
+}
+const portrait=manoKep;
+function intro(){
+ screen('intro');
+ levels.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===level)));
+ $('story').textContent=current().story;
+ $('start').textContent=state().finished?'Jelvényem':state().started?'Folytatom a nyomozást':'Indulhat a nyomozás!';
+}
+levels.forEach((b,i)=>b.onclick=()=>{level=i;intro()});
+$('back').onclick=intro;
+$('start').onclick=()=>{state().started=true;state().finished?solved():draw()};
+function draw(){
+ screen('game');
+ const s=state(),{k,out}=s;
+ const {clues,people}=current();
+ const remaining=people.filter(p=>!out.has(p.id));
+
+ const todo=remaining.filter(p=>p.miss[k]).length;
+ $('stage').textContent=(s.index+1)+'. ügy / 3';
+ $('step').textContent=(k+1)+'. nyom / '+clues.length;
+ $('clue').textContent=clues[k][0];
+ $('task').textContent=todo?'Kit zárhatsz ki? Koppints arra, akire nem illik a nyom!':'Ügyes vagy! Mindenkit kizártál, akire nem illik ez a nyom.';
+ $('feedback').textContent='';
+ $('list').replaceChildren();
+ $('list').classList.toggle('many',people.length>3);
+ $('action').hidden=todo>0;
+ $('action').textContent='Következő nyom';
+ for(const p of people){
+  const excluded=out.has(p.id);
+  if((out.get(p.id)<k)&&excluded)continue;
+  const b=document.createElement('button');
+  b.className='who';
+  const face=document.createElement('span');
+  face.className='sprite';portrait(face,p.id);
+  const name=document.createElement('b');name.textContent=p.name;
+  const words=document.createElement('span');
+  words.textContent=excluded?'Kizárva':clues[k][p.miss[k]?2:1];
+  const frame=document.createElement('span');
+  frame.className='manoface';frame.append(face);
+  b.append(frame,name,words);b.disabled=excluded;
+  if(!todo&&!excluded){b.setAttribute("aria-disabled","true");$("list").append(b);continue}
+  b.onclick=()=>{
+   if(!p.miss[k]){
+    $('feedback').textContent=p.name+' ezt mondta: „'+words.textContent+'” Ez illik a nyomhoz. Ő még lehet a megfejtés!';
+    $('feedback').focus();return;
+   }
+   out.set(p.id,k);
+   if(out.size===people.length-1){
+    if(s.index===2&&!s.finished){
+     s.finished=true;
+     window.tanodaBefejezes?.();
+    }
+    solved();
+    return;
+   }
+   draw();
+   if(!$('action').hidden)$('action').focus();
+  };
+  $('list').append(b);
+ }
+}
+$('action').onclick=()=>{state().k++;draw()};
+function solved(){
+ screen('solved');
+ const s=state(),{people,ending}=current();
+ const winner=people.find(p=>!s.out.has(p.id));
+ portrait($('hero'),winner.id);
+ $('stars').textContent='⭐'.repeat(s.index+1)+'  '+(s.finished?['Morzsakereső','Fahéjnyomozó','A sütirejtély mestere'][level]:'Megoldottad!');
+ $('message').textContent=winner.name+' ette meg a sütit!';
+ $('message').focus({preventScroll:true});
+ $('quote').textContent='„'+ending+'”';
+ $('next').textContent=s.finished?(level===2?'Vissza a szintekhez':'Következő szint'):'Következő ügy';
+ $('again').hidden=!s.finished;
+}
+$('next').onclick=()=>{
+ if(state().finished){if(level<2)level++}
+ else progress[level]={...fresh(),index:state().index+1};
+ intro();
+};
+$('again').onclick=()=>{progress[level]=fresh();intro()};
+intro();
+</script></body></html>

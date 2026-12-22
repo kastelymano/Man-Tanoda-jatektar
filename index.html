@@ -40,6 +40,8 @@
 .detective.game{display:grid;grid-template-columns:clamp(110px,18vw,165px) minmax(0,1fr);align-items:center;gap:20px}
 .detective.game[hidden]{display:none}
 .detective .portrait{width:100%;aspect-ratio:3/4;background:url(nyomozok.webp) 0 0/400% 200% no-repeat}
+.detective .portrait.bakery{background:url(konyha.webp) center/contain no-repeat}
+@media(max-width:850px){#logika .games{grid-template-columns:1fr}}
 .detective .tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
 .detective a{display:inline-block}
 .detective small{color:#804123;font-weight:700}
@@ -112,6 +114,20 @@
     </div>
     <p>Olvasd el a nyomokat, figyeld meg a manókat, és segíts Puszedlinek megtalálni, kire illik az összes nyom!</p>
     <a href="manonyomozo.html" data-level-link>Nyomozni indulok!</a>
+  </div>
+</article>
+<article class="game detective">
+  <div class="portrait bakery" role="img" aria-label="Puszedli a karácsonyi konyhában"></div>
+  <div>
+    <small>Sütirejtély · Puszedli nyomozóirodája</small>
+    <h3>Ki ette meg a karácsonyi sütit?</h3>
+    <div class="tags">
+      <span class="level" data-level="Könnyű">Könnyű</span>
+      <span class="level" data-level="Közepes">Közepes</span>
+      <span class="level" data-level="Nehéz">Nehéz</span>
+    </div>
+    <p>Eltűnt egy süti! Olvasd el, mit mondanak a manók, és húzd ki azokat, akik biztosan nem ették meg!</p>
+    <a href="sutirejtely.html" data-level-link>Nyomozni indulok!</a>
   </div>
 </article>
 </div></section>

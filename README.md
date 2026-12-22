@@ -8,3 +8,7 @@ Manó Tanoda Játékos tanulás 2. Osztály
 3. Ha a játék a tanoda.js stars.earn rendszerét használja, a befejezés is automatikus. Egyedi játéknál az utolsó feladat teljesítésekor hívd meg egyszer a `window.tanodaBefejezes?.();` függvényt. Mentés visszatöltésekor vagy a jutalom újbóli megjelenítésekor ne hívd meg.
 
 A statisztika a közzétett főoldalról frissül. A helyi teszt nem küld adatot. A befejezést próbáld ki újrajátszással és visszalépéssel is.
+
+## Állandó szereplők
+
+Minden manós nyomozós és hasonló feladatban a manok.js kilenc rögzített szereplője közül válassz. A nevet és a képet ugyanabból az azonosítóból vedd a manok és a manoKep segítségével. A sorrend változhat, a név, az arc, a haj, a ruha és a kiegészítők maradjanak azonosak. Dió kerek szemüvege mobilon is látszódjon. Új játék előtt ellenőrizd a kártyákat és a megfejtés képét is.

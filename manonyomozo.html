@@ -91,12 +91,10 @@ dialog button{margin:6px}
 </div></div>
 <dialog id="award" aria-labelledby="winner"><div class="medal"><div class="sprite"></div><b>★★★</b></div><h2 id="winner">Manónyomozó lettél!</h2><p id="result"></p><button class="pill" id="advance"></button><button id="repeat">Újrajátszom</button></dialog>
 </main>
+<script src="manok.js"></script>
 <script src="meres.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const names=['','Samu','Lili','Misi','Pille','Dió','Zizi','Beni'];
-const colors=['','pk','zp','ps','kz','sk','zs','kp'];
-const hu={p:'piros',z:'zöld',k:'kék',s:'sárga'};
 // A nyomokhoz tartozó feltételek a képen látható sorrendet és ruhákat vizsgálják.
 const cases=[
 [
@@ -161,7 +159,8 @@ function draw(){
   b.className='elf';
   const [hat,shirt]=colors[id];
   b.setAttribute('aria-label',names[id]+', '+hu[hat]+' sapka, '+hu[shirt]+' pulóver'+(id==='5'?', szemüveges':''));
-  b.innerHTML='<span class="sprite" style="background-position:'+id%4*100/3+'% '+(id>=4?100:0)+'%"></span><b>'+names[id]+'</b>';
+  b.innerHTML='<span class="sprite"></span><b>'+names[id]+'</b>';
+  manoKep(b.firstElementChild,id);
   if(state.miss.has(id))b.classList.add('wrong');
   if(done&&i===solution)b.classList.add('right');
   b.disabled=done||state.miss.has(id);

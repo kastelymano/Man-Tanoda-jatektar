@@ -3,7 +3,23 @@
 *{box-sizing:border-box}body{margin:0;background:#f8eddb;color:#603921;font:18px/1.55 system-ui,sans-serif}main{max-width:950px;margin:auto;padding:24px}header{text-align:center;padding:35px 15px 28px;border:3px dashed #c58b54;border-radius:28px;background:#fff9ed}h1{font-size:clamp(36px,7vw,64px);line-height:1.1;margin:10px 0;color:#82482b}h2{font-size:25px;margin:0 0 14px}p{margin:8px 0}.cookie{font-size:60px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0}nav a{background:#865034;color:white;border-radius:24px;padding:10px 18px;text-decoration:none;font-weight:bold}section{background:#fffaf2;border:1px solid #e4c9a8;border-radius:22px;padding:22px;margin:18px 0;scroll-margin-top:12px}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.game{display:flex;flex-direction:column;align-items:flex-start;background:#f5e2c8;border:2px solid #d5aa7d;border-radius:18px;padding:18px}.game h3{margin:5px 0;font-size:23px}.game a{margin-top:auto;background:#82482b;color:white;padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:bold}.game p{margin-bottom:18px}.symbol{font-size:38px}footer{text-align:center;padding:24px;color:#754b32}a:focus-visible{outline:3px solid #a34a24;outline-offset:4px}@media(max-width:480px){main{padding:12px}section{padding:16px}nav a{font-size:15px}}
 #listen{background:#ffedc5;color:#613416;border:1px solid #c18b49;box-shadow:0 2px #c18b49;border-radius:26px;font:700 17px system-ui;padding:10px 16px;min-height:46px;cursor:pointer;margin:10px}
 #listen:focus-visible{outline:3px solid #854121}
-</style><link rel="stylesheet" href="tanoda.css"></head><body><main><header class="welcome">
+</style><link rel="stylesheet" href="tanoda.css"><style>
+.game-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:6px}
+[data-level="Könnyű"]{--ink:#235834;--paper:#daefd4}
+[data-level="Közepes"]{--ink:#774009;--paper:#ffe6a5}
+[data-level="Nehéz"]{--ink:#5c3678;--paper:#ebdefa}
+.level,#levels button{color:var(--ink,#603921);background:var(--paper,#fffaf0);border-radius:24px;font:700 16px system-ui}
+.level{padding:5px 13px}
+#levels{text-align:center;margin:20px auto}
+#levels h2{font-size:23px;margin-bottom:12px}
+#levels div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#levels button{border:2px solid transparent;box-shadow:0 2px #cba87c;min-height:44px;padding:7px 16px;cursor:pointer}
+#levels button:hover,#levels button[aria-pressed=true]{border-color:currentColor}
+#levels button[aria-pressed=true]::before{content:"✓ ";font-weight:bold}
+#levels output{display:block;font-weight:600;font-size:16px;margin-top:12px}
+.game[hidden],#levels[hidden],section[hidden],nav a[hidden]{display:none}
+@media(max-width:540px){#levels div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#levels button{padding:6px 2px}.games{grid-template-columns:1fr}}
+</style></head><body><main><header class="welcome">
   <h1>Manó Tanoda</h1>
   <strong>Játékos tanulás • 2. osztály</strong>
   <div class="hello">
@@ -37,7 +53,46 @@
   window.addEventListener('pagehide', stopGreeting);
   document.addEventListener('visibilitychange', () => { if(document.hidden) stopGreeting(); });
   </script>
-</header><nav aria-label="Feladatok kategóriái"><a href="#nyelvtan">🔤 Nyelvtan</a><a href="#szovegertes">📚 Szövegértés</a><a href="#nyomtathato">✏️ Nyomtatható feladatok</a></nav><section id="nyelvtan"><h2>🔤 Nyelvtani játékok</h2><div class="games"><article class="game"><span class="symbol">🧺</span><h3>Puszedli kosarai</h3><p>i vagy í? Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak.html">Indulhat a pakolás!</a></article><article class="game"><span class="symbol">🍪</span><h3>Karácsonyi hibavadászat</h3><p>Helyes vagy hibás? Vizsgálj meg 12 szót!</p><a href="hibavadaszat.html">Megkeresem a hibákat</a></article>
-<article class="game"><span class="symbol">🎁</span><h3>A két ajándékzsák</h3><p>Melyik zsákba kerül a szó? Válassz a j és az ly közül!</p><a href="ajandekzsak.html">Megtöltöm a zsákokat</a></article>
-<article class="game"><span class="symbol">🔎</span><h3>Téli szónyomozó</h3><p>Fejts meg 12 találós kérdést! J vagy ly van a megfejtésben?</p><a href="szonyomozo.html">Nyomozni kezdek</a></article>
-<article class="game"><span class="symbol">🎄</span><h3>Karácsonyi betűmentő küldetés</h3><p>Válaszd ki a helyes j vagy ly betűt!</p><a href="mano_karacsony.html">Indulhat a küldetés!</a></article></div></section><section id="szovegertes"><h2>📚 Szövegértési játékok</h2><div class="games"><article class="game"><span class="symbol">🍪</span><h3>Puszedli mézeskalácsot süt</h3><p>Egy rövid mese és öt kérdés. Vajon kinek készül a szív?</p><a href="mezeskalacs.html">Elolvasom a mesét</a></article><article class="game"><span class="symbol">⭐</span><h3>Puszedli és az eltűnt karácsonyi csillag</h3><p>Olvass, nyomozz és gyűjts csillagokat! Három meserész, kilenc feladvány.</p><a href="karacsonyi_csillag.html">Indulhat a nyomozás!</a></article></div></section><section id="nyomtathato"><h2>✏️ Nyomtatható feladatok</h2><p>Hamarosan innen tölthetitek le a papíron megoldható feladatokat is.</p></section><section><h2>⭐ Saját kaland, saját jutalom</h2>Minden játékban új csillagokat gyűjthetsz. A betűjátékokban javíthatsz is. A mesében az elsőre helyes válaszokért kapsz csillagot. A végén meglepetés vár!</section><details><summary>Hogyan számoljuk a látogatásokat?</summary>Naponta összesítjük a belépéseket, az oldalmegnyitásokat és a játékok befejezését eszköztípus szerint. A méréshez nem használunk sütit vagy látogatói azonosítót. A ChatGPT Sites (Cloudflare) a kérés továbbításakor technikai adatokat, például IP-címet kezelhet. A statisztikában csak összesített darabszámokat tárolunk. A böngésző DNT vagy GPC jelzésével a mérés kikapcsolható.</details><footer>🤎 Szeretettel a kis manóknak!</footer></main></body></html>
+</header><nav aria-label="Feladatok kategóriái"><a href="#nyelvtan">🔤 Nyelvtan</a><a href="#szovegertes">📚 Szövegértés</a><a href="#nyomtathato">✏️ Nyomtatható feladatok</a></nav>
+<div id="levels" hidden role="group" aria-labelledby="level-title">
+  <h2 id="level-title">Milyen nehéz játékot szeretnél?</h2>
+  <div>
+    <button type="button" data-level="">Mindegyik</button>
+    <button type="button" data-level="Könnyű">Könnyű</button>
+    <button type="button" data-level="Közepes">Közepes</button>
+    <button type="button" data-level="Nehéz">Nehéz</button>
+  </div>
+  <output aria-live="polite"></output>
+</div>
+<section id="nyelvtan"><h2>🔤 Nyelvtani játékok</h2><div class="games"><article class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai</h3><p>i vagy í? Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak.html">Indulhat a pakolás!</a></article><article class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi hibavadászat</h3><p>Helyes vagy hibás? Vizsgálj meg 12 szót!</p><a href="hibavadaszat.html">Megkeresem a hibákat</a></article>
+<article class="game"><div class="game-top"><span class="symbol">🎁</span><span class="level" data-level="Közepes">Közepes</span></div><h3>A két ajándékzsák</h3><p>Melyik zsákba kerül a szó? Válassz a j és az ly közül!</p><a href="ajandekzsak.html">Megtöltöm a zsákokat</a></article>
+<article class="game"><div class="game-top"><span class="symbol">🔎</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Téli szónyomozó</h3><p>Fejts meg 12 találós kérdést! J vagy ly van a megfejtésben?</p><a href="szonyomozo.html">Nyomozni kezdek</a></article>
+<article class="game"><div class="game-top"><span class="symbol">🎄</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi betűmentő küldetés</h3><p>Válaszd ki a helyes j vagy ly betűt!</p><a href="mano_karacsony.html">Indulhat a küldetés!</a></article></div></section><section id="szovegertes"><h2>📚 Szövegértési játékok</h2><div class="games"><article class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli mézeskalácsot süt</h3><p>Egy rövid mese és öt kérdés. Vajon kinek készül a szív?</p><a href="mezeskalacs.html">Elolvasom a mesét</a></article><article class="game"><div class="game-top"><span class="symbol">⭐</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Puszedli és az eltűnt karácsonyi csillag</h3><p>Olvass, nyomozz és gyűjts csillagokat! Három meserész, kilenc feladvány.</p><a href="karacsonyi_csillag.html">Indulhat a nyomozás!</a></article></div></section><section id="nyomtathato"><h2>✏️ Nyomtatható feladatok</h2><p>Hamarosan innen tölthetitek le a papíron megoldható feladatokat is.</p></section><section><h2>⭐ Saját kaland, saját jutalom</h2>Minden játékban új csillagokat gyűjthetsz. A betűjátékokban javíthatsz is. A mesében az elsőre helyes válaszokért kapsz csillagot. A végén meglepetés vár!</section><details><summary>Hogyan számoljuk a látogatásokat?</summary>Naponta összesítjük a belépéseket, az oldalmegnyitásokat és a játékok befejezését eszköztípus szerint. A méréshez nem használunk sütit vagy látogatói azonosítót. A ChatGPT Sites (Cloudflare) a kérés továbbításakor technikai adatokat, például IP-címet kezelhet. A statisztikában csak összesített darabszámokat tárolunk. A böngésző DNT vagy GPC jelzésével a mérés kikapcsolható.</details><footer>🤎 Szeretettel a kis manóknak!</footer></main><script>
+(() => {
+  const panel = document.querySelector('#levels');
+  const buttons = panel.querySelectorAll('button');
+  const cards = document.querySelectorAll('.game');
+  function selectLevel(level) {
+    let count = 0;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.level === level));
+    }
+    for (const card of cards) {
+      card.hidden = !!level && card.querySelector('.level')?.dataset.level !== level;
+      if (!card.hidden) count++;
+    }
+    for (const group of document.querySelectorAll('.games')) {
+      const section = group.closest('section');
+      section.hidden = !group.querySelector('.game:not([hidden])');
+      const link = document.querySelector('nav a[href="#' + section.id + '"]');
+      if (link) link.hidden = section.hidden;
+    }
+    panel.querySelector('output').textContent = count + ' játék közül választhatsz.';
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => selectLevel(button.dataset.level));
+  }
+  selectLevel('');
+  panel.hidden = false;
+})();
+</script></body></html>

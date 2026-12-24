@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puszedli kosarai – ü vagy ű? – Manó Tanoda</title>
+<link rel="stylesheet" href="tanoda.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;text-align:center;font:18px system-ui}
+main{width:min(100%,850px);padding:12px;margin:auto}
+.top,.targets,.guide{display:flex;align-items:center;justify-content:space-between}
+.top{margin-bottom:12px;font-weight:bold}
+a{color:#703611;padding:10px 4px}
+#score{background:#ffdf8d;border-radius:22px;padding:8px 14px}
+.field{background:#fff6d5 url(erdo.webp) center/100% 100% no-repeat;border:2px solid #d59b50;border-radius:28px;padding:clamp(16px,4vh,42px) 2% 5%;box-shadow:0 6px #b17234}
+h1{font-size:clamp(27px,6vw,46px);margin:0;text-shadow:0 2px 6px white}
+.guide{margin:12px auto;width:92%;max-width:510px;gap:7px;justify-content:center}
+.guide img{width:30%;max-width:134px;align-self:end}
+.guide p{max-width:340px;padding:12px;background:#fffaf0;border:2px solid #d8a053;border-radius:20px;margin:0;font-size:clamp(16px,3vw,21px);line-height:1.35}
+#cookie{
+ --size:clamp(128px,min(46vw,23svh),210px);
+ width:var(--size);aspect-ratio:1;border-radius:50%;margin:8px auto 0;
+ position:relative;z-index:2;display:grid;place-items:center;
+ touch-action:none;user-select:none;cursor:grab;
+ background:url(suti.webp) center/contain no-repeat;
+ filter:drop-shadow(0 5px 3px #69320655);
+ color:#411b09;font:bold calc(var(--size)*.225) Georgia,serif;
+ letter-spacing:1px;text-shadow:0 1px 2px #ffe4a0
+}
+#cookie:active{cursor:grabbing}
+#feedback{height:48px;display:grid;place-items:center;font-weight:bold;font-size:clamp(16px,3vw,22px);text-shadow:0 0 6px white}
+.targets{margin:auto;max-width:610px}
+button.basket,button.basket:enabled:hover{position:relative;width:49%;aspect-ratio:1.5;border:none;background:transparent url(kosar.webp) center/contain no-repeat;box-shadow:none;padding:0;color:#522308;filter:drop-shadow(0 6px 3px #4e320947)}
+.basket span{position:absolute;inset:43% 0 0;display:grid;place-items:center;font:bold clamp(34px,10vw,76px) Georgia}
+button.basket.over,button.basket:focus-visible{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 6px #236548);transform:translateY(-5px)}
+#reset{margin:20px auto;padding:10px 22px;font-size:16px;border:0}
+@media(max-height:680px){main{padding:6px}.guide{margin:6px auto}.guide img{max-width:90px}.field{padding-top:10px}.targets{max-width:400px}#feedback{height:48px}.guide{margin:4px auto}.guide p{padding:6px}.top{margin-bottom:4px}}
+
+#tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+#tools button{margin:0;padding:10px 12px;font-size:16px}
+#openWords{background:#fff5d9;color:#693312;border:2px solid #ad682c}
+#collection{width:min(510px,96vw);max-height:94dvh;padding:14px}
+#collection h3{margin:12px 0 5px;font-size:18px}
+#collection ul.names{grid-template-columns:1fr 1fr}
+#collection h2{font-size:clamp(21px,6vw,27px);margin:0}
+#collection p{font-size:17px;margin:6px 0 12px}
+#collection ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font:600 clamp(17px,5vw,24px)/1.8 system-ui}
+#collection li{background:#ffedc8;border-radius:10px}
+#collection strong{color:#8f3011;text-decoration:underline;text-underline-offset:3px}
+#collection button{margin-bottom:0}
+@media(max-width:350px){#collection ul{grid-template-columns:1fr 1fr}}
+</style><link rel="stylesheet" href="kosar-jatek.css"></head>
+<body><main>
+<div class="top"><a href="index.html#nyelvtan">← Játéktár</a><button id="sound" aria-label="Hanghatások">🔊 Hang be</button><span id="score"></span></div>
+<div class="field">
+<h1 style="font-size:clamp(18px,5.6vw,39px)">Puszedli kosarai – ü vagy ű?</h1>
+<div class="guide"><img src="puszedli.png" alt="Puszedli manó"><p><b>ü vagy ű hiányzik?</b><br><span id="guideText">Húzd a mézeskalácsot a jó kosárba, vagy koppints a kosárra!</span></p></div>
+<div id="cookie" aria-live="polite"></div>
+<div id="feedback" role="status"></div>
+<div class="targets">
+<button class="basket" data-letter="ü" aria-label="Rövid ü"><span>ü</span></button>
+<button class="basket" data-letter="ű" aria-label="Hosszú ű"><span>ű</span></button>
+</div></div>
+<div id="tools"><button id="openWords" aria-haspopup="dialog">📖 Szógyűjtemény</button><button id="reset">↻ Új szavakat kérek</button></div>
+<dialog aria-labelledby="prize"></dialog>
+<dialog id="collection" aria-labelledby="collectionTitle">
+<h2 id="collectionTitle">Rövid ü a szó végén</h2>
+<p>Jegyezd meg ezt a három szót! Mindegyik végén rövid <strong>ü</strong> áll.</p>
+<ul><li>esk<strong>ü</strong></li><li>men<strong>ü</strong></li><li>rev<strong>ü</strong></li></ul>
+<form method="dialog"><button>Vissza a játékhoz</button></form>
+</dialog>
+</main><div class="credit" style="text-align:center;margin:14px auto;font:14px/1.6 system-ui"><a style="color:inherit" href="index.html#rolam">© 2026 Manó Tanoda · Csúcs Adrienn</a> · <a style="color:inherit" href="index.html#feltetelek">Felhasználási feltételek</a></div><script src="meres.js"></script>
+<script src="kosar-ue.js?v=3"></script><script src="ajandek.js"></script>
+<script src="kosar-jatek.js?v=ue3"></script></body></html>

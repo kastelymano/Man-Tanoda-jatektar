@@ -8,7 +8,7 @@ const cookie=document.querySelector('#cookie'), feedback=document.querySelector(
 const baskets=[...document.querySelectorAll('.basket')],dialog=document.querySelector('dialog[aria-labelledby=prize]');
 dialog.oncancel=e=>e.preventDefault();
 const pair=baskets.map(b=>b.dataset.letter).join('');
-const targetLetter={'ií':/[ií]/,'oó':/[oó](?!.*[oó])/,'öő':/[öő]/,'uú':/[uú](?!.*[uú])/}[pair];
+const targetLetter={'üű':/[üű](?!.*[üű])/,'ií':/[ií]/,'oó':/[oó](?!.*[oó])/,'öő':/[öő]/,'uú':/[uú](?!.*[uú])/}[pair];
 const collection=document.querySelector('#collection');
 const openWords=document.querySelector('#openWords');
 if(openWords) openWords.onclick=()=>collection.showModal();

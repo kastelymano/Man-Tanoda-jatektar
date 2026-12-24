@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manó Tanoda – Játéktár</title><style>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manó Tanoda • Csúcs Adrienn</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f8eddb;color:#603921;font:18px/1.55 system-ui,sans-serif}main{max-width:950px;margin:auto;padding:24px}header{text-align:center;padding:35px 15px 28px;border:3px dashed #c58b54;border-radius:28px;background:#fff9ed}h1{font-size:clamp(36px,7vw,64px);line-height:1.1;margin:10px 0;color:#82482b}h2{font-size:25px;margin:0 0 14px}p{margin:8px 0}.cookie{font-size:60px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0}nav a{background:#865034;color:white;border-radius:24px;padding:10px 18px;text-decoration:none;font-weight:bold}section{background:#fffaf2;border:1px solid #e4c9a8;border-radius:22px;padding:22px;margin:18px 0;scroll-margin-top:12px}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.game{display:flex;flex-direction:column;align-items:flex-start;background:#f5e2c8;border:2px solid #d5aa7d;border-radius:18px;padding:18px}.game h3{margin:5px 0;font-size:23px}.game a{margin-top:auto;background:#82482b;color:white;padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:bold}.game p{margin-bottom:18px}.symbol{font-size:38px}footer{text-align:center;padding:24px;color:#754b32}a:focus-visible{outline:3px solid #a34a24;outline-offset:4px}@media(max-width:480px){main{padding:12px}section{padding:16px}nav a{font-size:15px}}
 #listen{background:#ffedc5;color:#613416;border:1px solid #c18b49;box-shadow:0 2px #c18b49;border-radius:26px;font:700 17px system-ui;padding:10px 16px;min-height:46px;cursor:pointer;margin:10px}
 #listen:focus-visible{outline:3px solid #854121}
@@ -51,14 +51,16 @@
  .detective .tags{justify-content:center}
  .detective .level{font-size:14px;padding:5px 7px}
 }
-</style></head><body><main><header class="welcome">
-  <h1>Manó Tanoda</h1>
-  <strong>Játékos tanulás • 2. osztály</strong>
-  <div class="hello">
-    <img src="puszedli.png" width="440" height="440" alt="Puszedli manó aranycsillaggal a kezében integet.">
-    <p><b>Szia, Puszedli manó vagyok.</b> De jó, hogy itt vagy.<br>Mit játsszunk ma együtt?</p>
-  </div>
-  <audio id="greeting" preload="none" src="puszedli-koszonto.mp3"></audio>
+</style><link rel="icon" href="puszedli.png"><link rel="stylesheet" href="otthon.css?v=8"></head><body><main>
+<div class="bar"><a class="brand" href="#kezdolap"><img src="puszedli.png" width="46" alt="">Manó Tanoda</a>
+<button id="menu" aria-controls="links" aria-expanded="false">☰ Menü</button>
+<nav id="links" aria-label="Főmenü"><a href="#kezdolap">Kezdőlap</a><a href="#jatektar">Játéktár</a><a href="#rolam">Rólam</a><a href="#manok">Manóink</a><a href="#nyomtathato">Feladatlapok</a><a href="#kapcsolat">Kapcsolat</a></nav></div>
+<div data-page="kezdolap">
+<header class="hero"><div><small>2. osztály　✦　Magyar nyelv és irodalom</small>
+<h1>Szia, Puszedli<br>manó vagyok!</h1>
+<p>Ma mézeskalácsot pakolunk, mesét olvasunk vagy együtt nyomozunk?</p>
+<a class="cta" href="#jatektar">Indulhat a játék! →</a>
+<audio id="greeting" preload="none" src="puszedli-koszonto.mp3"></audio>
   <button type="button" id="listen">🔊 Köszöntő</button>
   <div role="status" id="notice"></div>
   <script src="meres.js"></script>
@@ -85,7 +87,12 @@
   window.addEventListener('pagehide', stopGreeting);
   document.addEventListener('visibilitychange', () => { if(document.hidden) stopGreeting(); });
   </script>
-</header><nav aria-label="Feladatok kategóriái"><a href="#nyelvtan">🔤 Nyelvtan</a><a href="#szovegertes">📚 Szövegértés</a><a href="#logika">🔍 Logikai feladványok</a><a href="#nyomtathato">✏️ Nyomtatható feladatok</a></nav>
+</div><div class="art"><img src="puszedli.png" alt="Puszedli integet, a kezében aranycsillag."></div></header>
+<h2 class="heading">Merre induljunk?</h2>
+<div class="paths"><a href="#nyelvtan"><span>Áb</span>Nyelvtan</a><a href="#szovegertes"><span>📖</span>Szövegértés</a><a href="#logika"><span>🔎</span>Logikai feladványok</a><a href="#nyomtathato"><span>✎</span>Feladatlapok</a></div>
+<div class="sign">A Manó Tanoda megálmodója <a href="#rolam">Csúcs Adrienn – Adri néni →</a></div>
+</div>
+<div data-page="jatektar" hidden><h1>Játéktár</h1><nav aria-label="Feladatok kategóriái"><a href="#nyelvtan">🔤 Nyelvtan</a><a href="#szovegertes">📚 Szövegértés</a><a href="#logika">🔍 Logikai feladványok</a><a href="#nyomtathato">✏️ Nyomtatható feladatok</a></nav>
 <div id="levels" hidden role="group" aria-labelledby="level-title">
   <h2 id="level-title">Milyen nehézségű játékot szeretnél?</h2>
   <div>
@@ -134,10 +141,10 @@
   </div>
 </article>
 </div></section>
-<section id="nyomtathato"><h2>✏️ Nyomtatható feladatok</h2><div class="winter">
+</div><div data-page="nyomtathato" hidden><section id="nyomtathato"><h2>✏️ Nyomtatható feladatok</h2><div class="winter">
 <h3>Téli szövegértés · 5 színező</h3>
 <p>Olvasd el a történetet, majd színezd ki a képet az olvasottak szerint! A képre koppintva megnyithatod a feladatlapot.</p>
-<div class="paper-actions"><a href="szinezok/tel.pdf" download data-sheet="tel">Mind az öt letöltése (PDF, 7,9 MB)</a></div>
+<div class="paper-actions"><a href="szinezok/tel.pdf" download data-sheet="tel">Mind az öt letöltése (PDF, 8,7 MB)</a></div>
 </div><div class="papers">
 <div class="sheet">
   <a href="szinezok/tel-1.pdf" target="_blank" rel="noopener"><img src="szinezok/kicsi-1.png" width="354" height="500" loading="lazy" alt="Karácsony a kandalló mellett – PDF megnyitása új lapon"></a>
@@ -168,7 +175,34 @@
   <div><h4>A behavazott mézeskalácsház</h4><p>Színezd ki a házikót és a finomságokat! Vajon mi marad hófehér?</p>
   <div class="paper-actions"><a href="szinezok/tel-5.pdf" data-sheet="tel-5" download>PDF letöltése</a>
   <button type="button" hidden data-print="5">Nyomtatás</button></div></div>
-</div></div><output id="print-message" aria-live="polite"></output></section><section><h2>⭐ Saját kaland, saját jutalom</h2>Minden játékban új csillagokat gyűjthetsz. A betűjátékokban javíthatsz is. A mesében az elsőre helyes válaszokért kapsz csillagot. A végén meglepetés vár!</section><details><summary>Hogyan számoljuk a látogatásokat?</summary>Naponta összesítjük a belépéseket, az oldalmegnyitásokat és a játékok befejezését és a PDF-letöltési gombokra kattintásokat eszköztípus szerint. A méréshez nem használunk sütit vagy látogatói azonosítót. A ChatGPT Sites (Cloudflare) a kérés továbbításakor technikai adatokat, például IP-címet kezelhet. A statisztikában csak összesített darabszámokat tárolunk. A böngésző DNT vagy GPC jelzésével a mérés kikapcsolható.</details><footer>🤎 Szeretettel a kis manóknak!</footer></main><script>
+</div></div><output id="print-message" aria-live="polite"></output></section></div>
+<div data-page="rolam" hidden>
+<section class="story">
+<div class="byline"><small>Tanító · A Manó Tanoda megálmodója</small>
+<h1>Csúcs Adrienn</h1></div>
+<div class="portraitBox"><div class="photoFrame"><img id="portrait" src="adri-neni.jpg" alt="Csúcs Adrienn – Adri néni"></div></div><div class="career">
+<p>A gyerekek Adri néninek hívnak. A Kastélydombi Általános Iskola tanítója és alsó tagozatos osztályfőnöke vagyok.</p>
+<p>2006-ban az ELTE Tanító- és Óvóképző Főiskolai Karán <strong>kiváló minősítéssel</strong> szereztem tanítói diplomát magyar műveltségterületen. Egy évvel korábban, 2005-ben <strong>első helyezést értem el az Országos Tudományos Diákköri Konferencián (OTDK)</strong>.</p>
+<p>2006 óta folyamatosan tanítok, egy rövid időszakot kivéve, amikor a két kisfiammal voltam otthon. Ők 2008-ban és 2010-ben születtek.</p></div>
+<div class="storyText">
+<h2>Egy szóval sokféleképpen lehet játszani</h2>
+<p>A tanítás a hivatásom. Azért is szeretem annyira, mert újra meg újra átélhetem a gyerekekkel azt a pillanatot, amikor maguktól fedeznek fel egy összefüggést.</p>
+<p>Hiszek abban, hogy ha a gyerekek ugyanazzal a szóval többféle játékban találkoznak, könnyebben megjegyzik a helyesírását, és a nyelvtani szabályokat is egyre önállóbban alkalmazzák.</p>
+<h2>Így született a Manó Tanoda</h2>
+<p>A Manó Tanoda ötlete akkor született meg, amikor másodikos osztályom számára szerettem volna létrehozni egy saját, interaktív tanulási felületet. Így lett Puszedli és barátai otthona a Manó Tanoda.</p>
+<p>Nagy lelkesedéssel készítem az újabb meséket, nyelvi játékokat és logikai feladványokat. Szeretném rendszeresen frissíteni a játéktárat, hogy idővel az első osztálytól egészen a negyedik végéig elkísérhesse a gyerekeket.</p>
+<p>Remélem, hogy Puszedli minél több kisgyerekhez eljut, és nekik is annyi örömet szerez majd a játék, mint nekem a feladatok kitalálása.</p>
+<b>Szeretettel,<br>Adri néni</b><p><a href="#manok">Ismerd meg a manókat →</a></p>
+</div></section></div>
+<div data-page="manok" hidden><h1>Puszedli és barátai</h1><div id="friends"></div></div>
+<div data-page="kapcsolat" hidden><section class="paper"><small>Szülőknek és pedagógusoknak</small><h1>Írj Adri néninek!</h1>
+<p>Melyik játék tetszett a gyerekeknek? Ha ötleted van, vagy hibát találtál, szívesen olvasom a leveledet. Kérlek, a gyerekek nevét, fotóját és más személyes adatát hagyd ki a levélből.</p>
+<p><b>Csúcs Adrienn – Adri néni</b><p><a href="#manok">Ismerd meg a manókat →</a></p><br><a href="mailto:csucsadry@gmail.com">csucsadry@gmail.com</a></p></section></div>
+<div data-page="feltetelek" hidden><section class="paper"><small>Tervezet • szülőknek és pedagógusoknak</small><h1>Felhasználási feltételek</h1>
+<p>A Manó Tanoda ötletgazdája és pedagógiai tartalmának összeállítója Csúcs Adrienn. A fejlesztéshez és az illusztrációk elkészítéséhez mesterséges intelligenciát is használtam.</p>
+<h2>Otthon és az iskolában</h2><p>A játékokat ingyen használhatjátok, az órán ki is vetíthetitek. A feladatlapokat saját tanuláshoz és osztályotoknak kinyomtathatjátok. Kérlek, hagyjátok rajtuk a forrásmegjelölést.</p>
+<h2>Megosztás</h2><p>Ha ajánlanád a játékokat, oszd meg <a href="https://kastelymano.github.io/Man-Tanoda-jatektar/">a Manó Tanoda linkjét</a>. A tartalmak más oldalon való közzétételéhez, átdolgozásához, értékesítéséhez vagy a figurák más kiadványban történő felhasználásához kérj <a href="#kapcsolat">előzetes írásbeli engedélyt</a>. Ez nem érinti a jogszabályban megengedett szabad felhasználást.</p><details><summary>Hogyan számoljuk a látogatásokat?</summary>Naponta összesítjük a belépéseket, az oldalmegnyitásokat és a játékok befejezését és a PDF-letöltési gombokra kattintásokat eszköztípus szerint. A méréshez nem használunk sütit vagy látogatói azonosítót. A ChatGPT Sites (Cloudflare) a kérés továbbításakor technikai adatokat, például IP-címet kezelhet. A statisztikában csak összesített darabszámokat tárolunk. A böngésző DNT vagy GPC jelzésével a mérés kikapcsolható.</details></section></div><footer>© 2026 Manó Tanoda · Csúcs Adrienn – Adri néni<br><a href="#feltetelek">Felhasználási feltételek és látogatottság</a> · <a href="#kapcsolat">Kapcsolat</a></footer>
+<script src="manok.js"></script><script src="otthon.js?v=3"></script></main><script>
 (() => {
   const panel = document.querySelector('#levels');
   const buttons = panel.querySelectorAll('button');

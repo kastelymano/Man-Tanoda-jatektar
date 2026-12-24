@@ -48,20 +48,41 @@ function paint(canvas,word,group,level,top,clean=false){
  c.fillStyle='#ffffff44';c.beginPath();c.ellipse(-r-14,18,14,5,-.4,0,7);c.fill();c.restore()
 }
 paint(document.querySelector('canvas'),'tinta',['tinta'],0,false);
-let kor,tasks,level;
+let kor,tasks,level,plan;
+const plans=[];
+const key=i=>'mano.tinta.v3.'+i;
+function save(i,p){
+ plans[i]=p;
+ try{localStorage.setItem(key(i),JSON.stringify(p))}catch{}
+}
+function loadPlan(i){
+ const groups=sets.slice(i*20,i*20+20);
+ let p=plans[i];
+ try{p=JSON.parse(localStorage.getItem(key(i)))||p}catch{}
+ if(p && Number.isInteger(p.round) && p.round>=0 && p.round<5 &&
+    Array.isArray(p.words) && p.words.length===60 && new Set(p.words).size===60 &&
+    groups.flat().every(w=>p.words.includes(w)))return p;
+ // Azonos szóhármas két előfordulása között 19 másik feladat van.
+ const shuffled=mix(groups.map(g=>mix([...g])));
+ p={round:0,words:[0,1,2].flatMap(k=>shuffled.map(g=>g[k]))};
+ save(i,p);return p
+}
 function screen(id){
  for(const page of ['home','play','end'])$(page).hidden=page!==id;
  $('change').hidden=id==='home';window.scrollTo(0,0)
 }
 function start(i){
  level=i;kor=new Kor(12,'szóból');
- tasks=mix(sets.slice(i*12,i*12+12)).map((group,j)=>({group,word:group[Math.floor(Math.random()*3)],top:i>0&&j%2===1}));
+ plan=loadPlan(i);
+ tasks=plan.words.slice(plan.round*12,plan.round*12+12).map((word,j)=>({
+  group:sets.find(g=>g.includes(word)),word,top:i>0&&(j+plan.round)%2===1
+ }));
  draw()
 }
 function draw(){
  screen('play');
  const {group,word,top}=tasks[kor.id];
- $('step').textContent=names[level]+' · '+kor.label;
+ $('step').textContent=names[level]+' · '+(plan.round+1)+'. kör · '+kor.label;
  $('bar').max=kor.size;$('bar').value=kor.pos;
  $('next').hidden=true;$('status').textContent='';
  $('prompt').textContent='Melyik szó bújik meg a tinta alatt?';
@@ -77,7 +98,7 @@ function draw(){
     else if(option===b)option.className='no'
    }
    $('bar').value=kor.pos+1;
-   $('prompt').textContent='Ezt írtam a papírra:';
+   $('prompt').textContent='Ezt írtam a papírra!';
    paint($('sheet'),word,group,level,top,true);
    jel.mark($('status'),ok,ok?'Jól láttad!':'Ezt még gyakoroljuk!');
    $('next').textContent=kor.last?'Eredményem':'Következő szó →';$('next').hidden=false;
@@ -86,7 +107,7 @@ function draw(){
   $('answers').append(b)
  }
 }
-$('next').onclick=()=>kor.advance(draw,result=>{$('result').textContent=result;screen('end')});
+$('next').onclick=()=>kor.advance(draw,result=>{save(level,{words:plan.words,round:(plan.round+1)%5});$('result').textContent=result;screen('end')});
 $('again').onclick=()=>start(level);
 $('change').onclick=()=>screen('home');
 document.querySelectorAll('#levels button').forEach((b,i)=>b.onclick=()=>start(i));

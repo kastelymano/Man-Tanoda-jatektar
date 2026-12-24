@@ -10,6 +10,14 @@ süni süti sült
 domb gomb lomb
 csík csók csáp
 lúd kút rúd
+kád köd kár
+busz bőr bál
+orr ott olló
+pék pók kék
+tea tej toll
+erdő eső este
+szó szög szag
+nyak nyom nyelv
 kalács kalász kabát
 sapka szarka tarka
 patak padok papír
@@ -22,6 +30,14 @@ kenyér kerék tenyér
 virág világ vidám
 tükör cukor köröm
 csengő csörgő csend
+iskola istálló inda
+zene zebra zseb
+bálna málna tálca
+ecset ember egér
+dinnye dió daru
+kutya kulcs kacsa
+levél leves lemez
+sziget színes szita
 csillag csillog csillan
 hóember hóvirág hópehely
 barátom barátod barátok
@@ -33,4 +49,12 @@ rajzolok rajzolni rajzolt
 mesekönyv mesefilm meseház
 szánkózik szánkózni szánkózott
 ablakban ablakhoz ablakból
-vonatok vonalak vonatoz`.split('\n').map(s=>s.split(' '))
+vonatok vonalak vonatoz
+ceruza ceruzák ceruzát
+hintázik labdázik ugrál
+tarisznya tarisznyám tarisznyát
+táncol tapsol tanul
+ébredt aludt álmodott
+szivárvány szilvafa szitakötő
+csokoládé csoda csobogás
+repülő rendőr rendező`.split('\n').map(s=>s.split(' '))

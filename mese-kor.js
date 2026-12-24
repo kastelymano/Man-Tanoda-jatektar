@@ -1,24 +1,72 @@
 const parts=!!el('reading');
 const total=parts?9:questions.length;
 const kor={id:0,first:0,wrong:[],answered:false,finished:false};
-const tips=[
- 'Keresd meg azt a mondatot, amelyben a manók észreveszik, hogy valami hiányzik!',
- 'Olvasd el a mese elején, miből készítette Puszedli a csillagot!',
- 'Mit látott Puszedli a fa alatt, és mit hallott?',
- 'Figyeld meg, mit mond Csiling a két csengő hangjáról!',
- 'Olvasd el még egyszer Öltögető manó válaszát!',
- 'Gondold végig, ki más kaphatott a fonalból!',
- 'Keresd meg, mit mesélt Pihe a kisöccséről!',
- 'Milyen apró jelet tett Puszedli a csillagra a mese elején?',
- 'Olvasd el újra a mese utolsó három mondatát!'
+const paragraphs=parts?data.flatMap(part=>part.story.split('\n')):[...el('story').querySelectorAll('p')].map(p=>p.textContent);
+const clues=parts?[
+ [1,2],[[0,0,1]],[3],
+ [5], [9],[[7,1],9],
+ [[10,1],[12,2]], [11],[13,14,15]
+]:[
+ [[0,0,1]],[[0,1]],[[2,0,1]],[[1,1]],[5,6,8,9]
 ];
+const reader=document.createElement('dialog');
+reader.id='ujraolvasas';
+reader.setAttribute('aria-labelledby','kerdesem');
+reader.innerHTML='<header><div id="utasitas"></div><strong id="kerdesem"></strong></header><section tabindex="0" aria-label="A mese szövege"></section><footer><button autofocus>Vissza a kérdéshez →</button></footer>';
+document.body.append(reader);
+const style=document.createElement('style');
+style.textContent=`
+#ujraolvasas{width:min(740px,96vw);max-width:96vw;height:92vh;height:92dvh;max-height:96dvh;box-sizing:border-box;padding:0;overflow:hidden;text-align:left;background:#fffcf3;color:#45270e;border:2px solid #d5a25b;border-radius:22px}
+#ujraolvasas[open]{display:flex;flex-direction:column}
+#ujraolvasas header,#ujraolvasas footer{background:#fff1ce;color:#512f15;padding:10px 14px;text-align:center;margin:0;font:clamp(16px,3vw,20px)/1.35 system-ui}
+#ujraolvasas #utasitas{font-weight:600;color:#74401b;margin-bottom:5px}
+#ujraolvasas .jelzes{font-size:22px;width:28px;height:28px}
+#ujraolvasas section{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 clamp(16px,4vw,36px);font:clamp(19px,3vw,23px)/1.65 system-ui;text-align:left}
+#ujraolvasas section p{font:inherit;margin:14px 0;color:inherit;text-align:left}
+#ujraolvasas mark{color:#372309;background:#ffdf72;border-bottom:2px solid #d89117;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#ujraolvasas button{display:block;color:white;background:#12614d;border-radius:24px;padding:12px 15px;margin:auto;font:bold 17px system-ui}
+#ujraolvasas::backdrop{background:#29180899}
+`;
+document.head.append(style);
+reader.querySelector('button').onclick=()=>reader.close();
+reader.onclose=()=>{
+ el('question').tabIndex=-1;
+ el('question').focus({preventScroll:true});
+ el('question').scrollIntoView({block:'start'});
+};
+function reread(){
+ const section=reader.querySelector('section');
+ section.replaceChildren();
+ jel.mark(el('utasitas'),false,'Olvasd el újra a sárga részt!');
+ el('kerdesem').textContent=el('question').textContent;
+ const selected=clues[kor.id].map(c=>Array.isArray(c)?c:[c,0]);
+ paragraphs.forEach((text,n)=>{
+  const p=document.createElement('p');
+  const range=selected.find(c=>c[0]===n);
+  if(!range)p.textContent=text;
+  else{
+   const sentences=text.split(/(?<=[.!?]) /);
+   const [,from,to=sentences.length]=range;
+   const mark=document.createElement('mark');
+   mark.textContent=sentences.slice(from,to).join(' ');
+   if(from)p.append(sentences.slice(0,from).join(' ')+' ');
+   p.append(mark);
+   if(to<sentences.length)p.append(' '+sentences.slice(to).join(' '));
+  }
+  section.append(p);
+ });
+ reader.showModal();
+ const mark=section.querySelector('mark');
+ section.scrollTop=0;
+ section.scrollTop=mark.getBoundingClientRect().top-section.getBoundingClientRect().top-50;
+}
 const storageKey='mano.csillag.olvasas2';
 function save(){
  if(parts)try{sessionStorage.setItem(storageKey,JSON.stringify(kor))}catch{}
 }
 function render(){
  const p=Math.floor(kor.id/3);
- const [question,options,right,why,hint]=parts?[...data[p].qs[kor.id%3],tips[kor.id]]:questions[kor.id];
+ const [question,options,right,why]=parts?data[p].qs[kor.id%3]:questions[kor.id].filter((_,i)=>i!==3);
  const label=(kor.id+1)+' / '+total;
  const answers=el(parts?'choices':'answers');
  if(parts){
@@ -40,7 +88,7 @@ function render(){
    else if(kor.wrong.includes(i))b.classList.add('bad');
   });
   if(kor.answered)jel.mark(el('feedback'),true,(kor.wrong.length?'Ügyesen javítottál! ':'Ügyes vagy! ')+why);
-  else if(kor.wrong.length)jel.mark(el('feedback'),false,hint+' Utána próbáld újra!');
+  else el('feedback').textContent='';
  }
  options.forEach((text,n)=>{
   const b=document.createElement('button');
@@ -52,7 +100,8 @@ function render(){
    if(!kor.answered)kor.wrong.push(n);
    else if(!kor.wrong.length)kor.first++;
    jel.sound(kor.answered);save();update();
-   el(kor.answered?'next':'feedback').scrollIntoView({block:'nearest'});
+   if(!kor.answered)reread();
+   else el('next').scrollIntoView({block:'nearest'});
   };
   answers.append(b);
  });

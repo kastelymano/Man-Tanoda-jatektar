@@ -1,0 +1,36 @@
+const sets=`hal fal dal
+mák rák zsák
+ház láz váz
+nap lap kap
+szél szék szép
+méz kéz néz
+kép gép lép
+tál sál váll
+süni süti sült
+domb gomb lomb
+csík csók csáp
+lúd kút rúd
+kalács kalász kabát
+sapka szarka tarka
+patak padok papír
+mackó zacskó csikó
+torta torna torony
+szánkó szándék szálló
+kosár madár tanár
+házikó hajnal hajók
+kenyér kerék tenyér
+virág világ vidám
+tükör cukor köröm
+csengő csörgő csend
+csillag csillog csillan
+hóember hóvirág hópehely
+barátom barátod barátok
+kerekes kerekít kerepel
+szaladok szaladni szaladt
+madarak madarat madaram
+kiskutya kismacska kiskakas
+rajzolok rajzolni rajzolt
+mesekönyv mesefilm meseház
+szánkózik szánkózni szánkózott
+ablakban ablakhoz ablakból
+vonatok vonalak vonatoz`.split('\n').map(s=>s.split(' '))

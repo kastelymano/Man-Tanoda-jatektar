@@ -1,0 +1,77 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Puszedli villámolvasása · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui;text-align:center}main,nav{max-width:780px;width:94%;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#195447;font:bold 21px Georgia}#hangkapcsolo{margin:0!important}
+main{background:#fffcf3;border:2px solid #deb273;border-radius:28px;padding:clamp(14px,4vw,36px);box-shadow:0 6px #cc9757}h1{font: bold clamp(26px,5vw,42px)/1.15 Georgia;color:#194e43;margin:10px auto 16px}small{font-size:14px;font-weight:700;color:#925323}p{margin:10px auto}button{font:bold 18px system-ui;cursor:pointer;background:#15604f;color:white;border:2px solid transparent;padding:12px 19px;border-radius:20px;touch-action:manipulation}button:focus-visible{outline:4px solid #4285bf}button:enabled:hover{filter:brightness(.93)}.guide{display:flex;align-items:center;justify-content:center;max-width:530px;margin:auto}.guide img{width:32%;max-width:140px}.guide p{background:#fff0c8;border:1px solid #ebc479;text-align:left;border-radius:18px;padding:13px;font-size:clamp(16px,3vw,19px)}.levels,#choices{display:flex;gap:12px;justify-content:center;margin:15px auto;flex-wrap:wrap}.levels button,#choices button{color:#57311a;background:#fff2d6;border-color:#deb273;flex:1}.levels button[aria-pressed=true]{color:white;background:#15604f;border-color:#15604f}.levels span{display:block;font-size:15px;font-weight:500}#panel{display:grid;place-items:center;min-height:145px;background:#fff3d4;border:2px solid #e8c68b;border-radius:22px;margin:12px auto;font:bold clamp(28px,6.6vw,66px)/1.2 Arial;color:#143f36;overflow-wrap:anywhere}#choices button{font: bold clamp(21px,3.8vw,32px) Arial;padding:14px 10px}#choices .good{border-color:green;background:#daf2da}#choices .bad{border-color:#b54331;background:#ffe0dc}#status{font-weight:bold}#change{background:transparent;color:#76421b;text-decoration:underline;font-size:16px;margin-top:8px}footer{margin:22px auto;font-size:14px}progress{width:90%;height:13px;accent-color:#197054}[hidden]{display:none!important}
+@media(max-width:550px){.levels,#choices{flex-direction:column;gap:8px}.levels button{display:flex;justify-content:space-between;align-items:center}#panel{min-height:108px}#choices button{font-size:24px;padding:10px}h1{margin:6px auto 10px}}
+</style>
+<nav><a style="color:inherit;font-size:18px" href="index.html#olvasas">‹ Játéktár</a></nav><main>
+<small>OLVASÁSFEJLESZTÉS　✦　2. OSZTÁLY</small>
+<h1>Puszedli villámolvasása</h1>
+<section id="home"><div class="guide"><img src="puszedli.png" alt="Puszedli"><p>Figyeld meg a szót! Amikor eltűnik, keresd meg három szó közül. A válasszal ráérsz.</p></div>
+<p><b>Melyik tempót választod?</b></p>
+<div class="levels"><button>Könnyű<span>3 másodperc</span></button><button>Közepes<span>2 másodperc</span></button><button>Nehéz<span>1 másodperc</span></button></div>
+<button id="start">Mutasd az első szót!</button><p><small>12 szó egy körben</small></p></section>
+<section id="game" hidden><div id="step"></div><progress id="bar"></progress><div id="panel" role="status"></div><div id="choices"></div><p id="status" role="status"></p><button id="next"></button><br><button id="change">Új játék és tempóválasztás</button></section>
+</main><footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer>
+<script src="meres.js"></script><script src="gyakorlas.js"></script><script src="villam-szavak.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelector('nav').append($('hangkapcsolo'));
+const levels=[...document.querySelectorAll('.levels button')];
+let level=0,kor,tasks,timer,phase;
+function mix(a){
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function select(i){level=i;levels.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===level)))}
+levels.forEach((b,i)=>b.onclick=()=>select(i));select({'#szint=2':1,'#szint=3':2}[location.hash]||0);
+function start(){
+ tasks=mix(groups.slice(12*level,12*level+12)).map(set=>({set,word:set[Math.floor(Math.random()*3)]}));
+ kor=new Kor(12,'szóból');$('home').hidden=true;$('game').hidden=false;flash()
+}
+function flash(){
+ clearTimeout(timer);phase='read';
+ $('step').textContent=kor.label+' · '+(3-level)+' mp';
+ $('bar').max=kor.size;$('bar').value=kor.pos;
+ $('choices').replaceChildren();$('status').textContent='';$('next').hidden=true;
+ $('panel').textContent='✦';
+ window.scrollTo(0,0);
+ timer=setTimeout(()=>{
+  $('panel').textContent=tasks[kor.id].word;
+  timer=setTimeout(offer,1000*(3-level))
+ },600)
+}
+function offer(){
+ phase='choose';$('panel').textContent='Melyik szót láttad?';
+ const task=tasks[kor.id];
+ for(const word of mix([...task.set])){
+  const b=document.createElement('button');b.textContent=word;
+  b.onclick=()=>{
+   if(phase!=='choose')return;
+   phase='feedback';const ok=word===task.word;kor.answer(ok);
+   for(const option of $('choices').children){
+    option.disabled=true;
+    if(option.textContent===task.word)option.className='good';
+    else if(option===b)option.className='bad'
+   }
+   $('bar').value=kor.pos+1;$('panel').textContent=task.word;
+   jel.mark($('status'),ok,ok?'Jól láttad!':'Ezt a szót még gyakoroljuk.');
+   go(kor.last?'Eredményem':'Jöhet a következő szó!',()=>kor.advance(flash,finish))
+  };
+  $('choices').append(b)
+ }
+}
+function go(label,fn){$('next').textContent=label;$('next').onclick=fn;$('next').hidden=false}
+function finish(result){
+ phase='end';$('step').textContent=result;$('choices').replaceChildren();
+ $('panel').textContent='⭐ Szép munka!';
+ $('status').textContent='Mind a 12 szót felismerted!';go('Még egy kör',start)
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&phase==='read'){
+  clearTimeout(timer);phase='paused';$('panel').textContent='Készen állsz?';go('Mutasd a szót!',flash)
+ }
+});
+$('start').onclick=start;
+$('change').onclick=()=>{clearTimeout(timer);phase='home';$('game').hidden=true;$('home').hidden=false};
+</script></html>

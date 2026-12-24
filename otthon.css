@@ -89,3 +89,9 @@ main{padding:0 12px}
 .photoFrame{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;overflow:hidden;width:min(100%,264px);aspect-ratio:1;margin:auto;border-radius:50%;border:3px solid #d5ab69;background:#fff9e9;box-shadow:0 0 0 6px #fffaf0,0 9px 24px #754b3233;cursor:default;color:#285443;font-weight:bold}
 .photoFrame img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;margin:0;min-height:0}
 @media(max-width:780px){.story{grid-template-columns:1fr;grid-template-areas:"name" "photo" "bio" "text"}.byline{text-align:center}.portraitBox{margin:8px auto}.photoFrame{width:min(65%,190px)}}
+
+.paths a[href="#olvasas"]{background:#ece2fa;color:#593c76}
+.paths a{min-width:0;overflow-wrap:anywhere}
+@media(min-width:981px){.paths{grid-template-columns:repeat(5,minmax(0,1fr))}.paths a{flex-direction:column;text-align:center;gap:6px;padding:14px 3px;font-size:17px}}
+@media(max-width:980px){.paths a:last-child{grid-column:1/-1}}
+#olvasas .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}

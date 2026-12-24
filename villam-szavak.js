@@ -1,0 +1,36 @@
+const groups=`kő nő tő
+tél szél cél
+hó tó ló
+só sí szó
+kép gép lép
+vár pár már
+ház láz száz
+hal fal dal
+kéz méz réz
+tál szál sál
+szán száj szarv
+tűz fűz hűs
+süni süti sült
+sapka szarka tarka
+kalács kalász kalapács
+baba bába bab
+róka fóka rózsa
+kosár koszorú korona
+madár magyar madzag
+torta torna torony
+lámpa láda lába
+patak padok paták
+mackó zacskó csikó
+kabát kalap kanál
+vonatozik vonatoznak vonatozott
+hóember hóesés hópehely
+csillag csillog csillan
+ablakban ablakból ablakhoz
+karácsony karácsonyi karácsonyfák
+erdőben erdőből erdőbe
+mesélek meséket mesélt
+házikó házikók házikót
+barátom barátod barátok
+ajándék ajándékot ajándékok
+szánkózik szánkózni szánkózott
+olvasok olvasol olvasott`.split('\n').map(line=>line.split(' '));

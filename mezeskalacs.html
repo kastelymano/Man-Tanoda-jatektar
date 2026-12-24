@@ -28,7 +28,7 @@ h2:focus,h1:focus{outline:none}
 small{display:block}
 </style></head>
 <body><main>
-<nav><a href="index.html#szovegertes">← Játéktár</a><span id="score">⭐ 0 / 5</span></nav>
+<nav><a href="index.html#szovegertes">← Játéktár</a><span id="score">Elsőre: 0 / 5</span></nav>
 <article id="story">
 <h1 tabindex="-1">Puszedli mézeskalácsot süt</h1>
 <img class="scene" src="konyha.webp" width="1200" style="height:auto" alt="Puszedli a lisztezett asztalon nyújtja a mézeskalácstésztát.">
@@ -54,7 +54,7 @@ small{display:block}
 </article>
 <article id="end" hidden></article>
 </main><div class="credit" style="text-align:center;margin:14px auto;font:14px/1.6 system-ui"><a style="color:inherit" href="index.html#rolam">© 2026 Manó Tanoda · Csúcs Adrienn</a> · <a style="color:inherit" href="index.html#feltetelek">Felhasználási feltételek</a></div>
-<script src="meres.js"></script>
+<script src="gyakorlas.js"></script><script src="meres.js"></script>
 <script src="ajandek.js"></script>
 <script>
 const questions=[
@@ -65,48 +65,10 @@ const questions=[
  ['Mitől lett egyre több mézeskalácsszív?', ['Attól, hogy a manók másnak is adtak a sütiből.','Az ezüstcsengő hangjától.','A sütő melegétől.'],0,'Mit tett Csiling a sütivel? Mit javasolt később Puszedli?','Valahányszor megosztották a sütit, eggyel több szívük lett!']
 ];
 const el=id=>document.getElementById(id);
-let index=0,score=0,miss=false,solved=false;
+
 function screenFor(id){
  for(const name of ['story','quiz','end']) el(name).hidden=name!==id;
  el(id).querySelector('h1,h2').focus({preventScroll:true});
  window.scrollTo(0,0);
 }
-function render(){
- const [question,options,right,hint,why]=questions[index];
- miss=solved=false;
- el('step').textContent=(index+1)+'. kérdés az 5-ből';
- el('question').textContent=question;
- el('answers').replaceChildren();
- el('feedback').textContent='';
- el('next').hidden=true;
- options.forEach((text,n)=>{
-  const b=document.createElement('button');
-  b.textContent=text;
-  b.onclick=()=>{
-   if(solved)return;
-   if(n!==right){
-    miss=true;b.disabled=true;b.className='bad';
-    el('feedback').textContent='Próbáld újra! '+hint;
-    return;
-   }
-   solved=true;
-   if(!miss)score++;
-   el('score').textContent='⭐ '+score+' / 5';
-   b.className='good';
-   for(const option of el('answers').children)option.disabled=true;
-   el('feedback').textContent=(miss?'Ügyesen javítottál! ':'⭐ Ügyes vagy! ')+why;
-   if(index===questions.length-1){
-    el('end').innerHTML=ajandek('🍪','A mézeskalácsos mese mestere','Mind az öt kérdést megoldottad! Köszönöm, hogy velem olvastál.','⭐ '+score+' / 5 elsőre helyes válasz')+
-    '<p>'+why+'</p><button onclick="location.reload()">Újraolvasom a mesét</button><a class="home" href="index.html#szovegertes">Játéktár</a>';
-    window.tanodaBefejezes?.();
-    screenFor('end');
-   }else el('next').hidden=false;
-  };
-  el('answers').append(b);
- });
-}
-el('read').onclick=()=>{el('back').textContent='Vissza a kérdéshez →';screenFor('story')};
-el('back').onclick=()=>screenFor('quiz');
-el('next').onclick=()=>{index++;render();screenFor('quiz')};
-render();
-</script></body></html>
+</script><script src="mese-kor.js"></script></body></html>

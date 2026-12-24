@@ -92,7 +92,7 @@ dialog button{margin:6px}
 <dialog id="award" aria-labelledby="winner"><div class="medal"><div class="sprite"></div><b>★★★</b></div><h2 id="winner">Manónyomozó lettél!</h2><p id="result"></p><button class="pill" id="advance"></button><button id="repeat">Újrajátszom</button></dialog>
 </main><div class="credit" style="text-align:center;margin:14px auto;font:14px/1.6 system-ui"><a style="color:inherit" href="index.html#rolam">© 2026 Manó Tanoda · Csúcs Adrienn</a> · <a style="color:inherit" href="index.html#feltetelek">Felhasználási feltételek</a></div>
 <script src="manok.js"></script>
-<script src="meres.js"></script>
+<script src="gyakorlas.js"></script><script src="meres.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 // A nyomokhoz tartozó feltételek a képen látható sorrendet és ruhákat vizsgálják.
@@ -146,6 +146,7 @@ function draw(){
   $('feedback').classList.toggle('retry',bad);
  }
  tell(done?'Megtaláltad! '+names[order[solution]]+' volt az.':'Olvasd el a nyomokat, majd koppints a keresett manóra!');
+ if(done)jel.mark($('feedback'),true,$('feedback').textContent);
  function mark(n){[...$('clues').children].forEach((li,i)=>li.classList.toggle('mark',n===i))}
  $('help').onclick=()=>{
   const idx=clues.findIndex(([,rule])=>[...order].some((id,i)=>!state.miss.has(id)&&!matches(order,i,rule)));
@@ -167,9 +168,10 @@ function draw(){
   b.onclick=()=>{
    if(state.done)return;
    const bad=failures(i);
+   jel.sound(bad<0);
    if(bad>=0){
     state.miss.add(id);b.classList.add('wrong');b.disabled=true;mark(bad);
-    tell(names[id]+' nem illik a kiemelt nyomhoz. Olvasd el újra, és próbálkozz tovább!',true);
+    jel.mark($('feedback'),false,names[id]+' nem illik a kiemelt nyomhoz. Olvasd el újra, és próbálkozz tovább!');
     return;
    }
    state.done=true;draw();

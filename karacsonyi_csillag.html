@@ -1,4 +1,4 @@
-<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Puszedli és az eltűnt karácsonyi csillag</title><style>*{box-sizing:border-box}body{margin:0;background:#f8eddb;color:#603921;font:20px/1.6 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:16px}header{text-align:center}h1{font-size:clamp(28px,5vw,46px);line-height:1.2}article{background:#fffaf2;border:2px solid #d5aa7d;border-radius:22px;padding:clamp(16px,4vw,32px);margin:16px 0}button,a.home{font:inherit;border:0;border-radius:12px;padding:12px 18px;background:#82482b;color:white;cursor:pointer;text-decoration:none}button:disabled{opacity:.5;cursor:default}.choice{display:block;width:100%;text-align:left;background:#f1ddc2;color:#603921;border:2px solid #d5aa7d;margin:10px 0}.choice.good{background:#d9ebd3;border-color:#528447}.choice.bad{background:#f9d9ce;border-color:#b9563c}#feedback{min-height:2em;font-weight:bold}#progress{font-weight:bold}button:focus-visible,a:focus-visible{outline:3px solid #b77933;outline-offset:3px}summary{cursor:pointer;font-weight:bold}#story{white-space:pre-line}#question{font-size:1.15em;line-height:1.4}a.home{display:inline-block}summary{min-height:44px}#part{scroll-margin:12px}#question{scroll-margin:16px}</style><link rel="stylesheet" href="tanoda.css"></head><body><main><a class="home" href="index.html#szovegertes">← Játéktár</a><header><h1>🎄 Puszedli és az eltűnt karácsonyi csillag</h1><p>Az elsőre jó válaszért jár csillag. Találd meg a csillagot, és szerezd meg a nyomozójelvényt!</p><p id="progress"></p></header><button onclick="restart()">Újrakezdés</button><article id="panel"><details open id="reading"><summary id="part"></summary><img id="scene" width="1200" height="600" style="display:block;width:100%;height:auto;border-radius:14px;margin-top:12px" alt=""><p id="story"></p></details><hr><button id="again">📖 Újraolvasom</button><h2 id="question"></h2><div id="choices"></div><p id="feedback" role="status" aria-live="polite"></p><button id="next" disabled>Következő →</button></article></main><div class="credit" style="text-align:center;margin:14px auto;font:14px/1.6 system-ui"><a style="color:inherit" href="index.html#rolam">© 2026 Manó Tanoda · Csúcs Adrienn</a> · <a style="color:inherit" href="index.html#feltetelek">Felhasználási feltételek</a></div><link rel="preload" as="image" href="puszedli.png"><script src="meres.js"></script>
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Puszedli és az eltűnt karácsonyi csillag</title><style>*{box-sizing:border-box}body{margin:0;background:#f8eddb;color:#603921;font:20px/1.6 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:16px}header{text-align:center}h1{font-size:clamp(28px,5vw,46px);line-height:1.2}article{background:#fffaf2;border:2px solid #d5aa7d;border-radius:22px;padding:clamp(16px,4vw,32px);margin:16px 0}button,a.home{font:inherit;border:0;border-radius:12px;padding:12px 18px;background:#82482b;color:white;cursor:pointer;text-decoration:none}button:disabled{opacity:.5;cursor:default}.choice{display:block;width:100%;text-align:left;background:#f1ddc2;color:#603921;border:2px solid #d5aa7d;margin:10px 0}.choice.good{background:#d9ebd3;border-color:#528447}.choice.bad{background:#f9d9ce;border-color:#b9563c}#feedback{min-height:2em;font-weight:bold}#progress{font-weight:bold}button:focus-visible,a:focus-visible{outline:3px solid #b77933;outline-offset:3px}summary{cursor:pointer;font-weight:bold}#story{white-space:pre-line}#question{font-size:1.15em;line-height:1.4}a.home{display:inline-block}summary{min-height:44px}#part{scroll-margin:12px}#question{scroll-margin:16px}</style><link rel="stylesheet" href="tanoda.css"></head><body><main><a class="home" href="index.html#szovegertes">← Játéktár</a><header><h1>🎄 Puszedli és az eltűnt karácsonyi csillag</h1><p>Ha minden kérdést megoldasz, csillagot kapsz. Találd meg a csillagot, és szerezd meg a nyomozójelvényt!</p><p id="progress"></p></header><button onclick="restart()">Újrakezdés</button><article id="panel"><details open id="reading"><summary id="part"></summary><img id="scene" width="1200" height="600" style="display:block;width:100%;height:auto;border-radius:14px;margin-top:12px" alt=""><p id="story"></p></details><hr><button id="again">📖 Újraolvasom</button><h2 id="question"></h2><div id="choices"></div><p id="feedback" role="status" aria-live="polite"></p><button id="next" disabled>Következő →</button></article></main><div class="credit" style="text-align:center;margin:14px auto;font:14px/1.6 system-ui"><a style="color:inherit" href="index.html#rolam">© 2026 Manó Tanoda · Csúcs Adrienn</a> · <a style="color:inherit" href="index.html#feltetelek">Felhasználási feltételek</a></div><link rel="preload" as="image" href="puszedli.png"><script src="gyakorlas.js"></script><script src="meres.js"></script>
 <script src="ajandek.js"></script><script>const data=[
   {
     "story": "Szenteste előtt egy nappal Puszedli manó aranypapírból csillagot hajtogatott. Az egyik csücskére apró szívet rajzolt. Csiling manó létrát hozott, Puszedli pedig feltette a csillagot a Manó Tanoda karácsonyfájára.\nDélután, amikor visszatértek a mézeskalácssütésből, Puszedli megtorpant.\n– Csiling, hová lett a csillagunk?\nAz ablak résnyire nyitva volt. Puszedli lehajolt. A fa alatt egy szál piros fonalat talált.",
@@ -103,14 +103,8 @@
       ]
     ]
   }
-];let p=0,q=0,score=0,miss=false;const el=id=>document.getElementById(id);
-const key='mano.mese.puszedli';
-let answered=false;
-function save(){
- try{
-  sessionStorage.setItem(key,JSON.stringify({p,q,score,miss,answered}));
- }catch{}
-}
+];
+const el=id=>document.getElementById(id);
 el('again').onclick=()=>{
  el('reading').open=true;
  el('part').scrollIntoView();
@@ -120,27 +114,4 @@ const scenes=[
  'Puszedli és Csiling Öltögető manó varrószobájában járnak.',
  'Pihe kisöccse fölött ott ragyog a szívecskés csillag. Puszedli aranypapírt tart.'
 ];
-function render(){
- el('scene').alt=scenes[p];
- el('scene').src='csillag-'+(p+1)+'.webp';
- el('progress').textContent='⭐ '+score+' / 9 csillag • '+(p*3+q+1)+'. feladat / 9';el('part').textContent=(p+1)+'. rész – Olvasd el a mesét!';el('story').textContent=data[p].story;el('reading').open=true;let [question,answers,right,why]=data[p].qs[q];el('question').textContent=question;el('choices').replaceChildren();el('feedback').textContent='';el('next').disabled=true;answers.forEach((a,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=a;b.onclick=()=>{if(i===right){b.classList.add('good');if(!miss&&!answered)score++;answered=true;save();el('progress').textContent='⭐ '+score+' / 9 csillag • '+(p*3+q+1)+'. feladat / 9';el('feedback').textContent='Ügyes vagy! '+why;el('choices').querySelectorAll('button').forEach(x=>x.disabled=true);el('next').disabled=false;if(p===2&&q===2){finish();return}}else{miss=true;save();b.classList.add('bad');b.disabled=true;el('feedback').textContent='Olvasd el újra a mesét, és próbálkozz még!';el('feedback').dispatchEvent(new Event('retry'));}};el('choices').append(b)});el('next').textContent=p===2&&q===2?'Eredményem ⭐':'Következő →';
- if(answered)el('choices').children[right].click();
-}
-el('next').onclick=()=>{
- answered=false;miss=false;q++;if(q===3){q=0;p++}save();if(p===3){window.tanodaBefejezes?.();finish();return}render();if(q===0)window.scrollTo(0,0);else el("question").scrollIntoView()};
-function finish(){
- p=3;q=0;save();
- el('progress').textContent='Mind a 9 kérdést megoldottad!';
- el('panel').innerHTML=ajandek('🔎','Karácsonyi nyomozó','Figyelmesen olvastál, és végig követted a nyomokat. Most már két csillag ragyog!','⭐ '+score+' / 9 elsőre helyes válasz')+
- '<p><button onclick="restart()">Újrajátszom</button></p><a class="home" href="index.html#szovegertes">Játéktár</a>';
- el('panel').scrollIntoView();
-}
-function restart(){
- p=q=score=0;miss=answered=false;save();location.reload();
-}
-try{
- const state=performance.getEntriesByType("navigation")[0]?.type==="reload" && JSON.parse(sessionStorage.getItem(key));
- if(state)({p,q,score,miss,answered}=state);
-}catch{}
-save();
-if(p===3)finish();else render();</script></body></html>
+</script><script src="mese-kor.js"></script></body></html>

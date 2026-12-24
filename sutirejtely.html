@@ -60,7 +60,7 @@ nav button{font-size:15px;padding:4px}
 @media(max-width:500px){.manoface{width:54px;height:54px}}
 </style></head>
 <body><main>
-<div id="intro">
+<div id="intro"><a href="index.html#logika" style="color:inherit;display:block;padding:10px">‹ Játéktár</a>
 <img class="cover" src="konyha.webp" alt="Puszedli süteményt készít a karácsonyi konyhában">
 <section><small>Puszedli nyomozóirodája</small>
 <h1>Ki ette meg a karácsonyi sütit?</h1>
@@ -88,7 +88,7 @@ nav button{font-size:15px;padding:4px}
 </main><div class="credit" style="text-align:center;margin:14px auto;font:14px/1.6 system-ui"><a style="color:inherit" href="index.html#rolam">© 2026 Manó Tanoda · Csúcs Adrienn</a> · <a style="color:inherit" href="index.html#feltetelek">Felhasználási feltételek</a></div>
 
 <script src="manok.js"></script>
-<script src="meres.js"></script>
+<script src="gyakorlas.js"></script><script src="meres.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 // Minden sor egy nyom, majd egy hozzá illő és egy azt kizáró mondat.
@@ -179,8 +179,10 @@ function draw(){
   b.append(frame,name,words);b.disabled=excluded;
   if(!todo&&!excluded){b.setAttribute("aria-disabled","true");$("list").append(b);continue}
   b.onclick=()=>{
+   jel.sound(p.miss[k]);
    if(!p.miss[k]){
     $('feedback').textContent=p.name+' ezt mondta: „'+words.textContent+'” Ez illik a nyomhoz. Ő még lehet a megfejtés!';
+    jel.mark($('feedback'),false,$('feedback').textContent);
     $('feedback').focus();return;
    }
    out.set(p.id,k);
@@ -193,6 +195,7 @@ function draw(){
     return;
    }
    draw();
+   jel.mark($('feedback'),true,'Jól következtettél! '+p.name+' kizárható.');
    if(!$('action').hidden)$('action').focus();
   };
   $('list').append(b);
@@ -206,6 +209,7 @@ function solved(){
  portrait($('hero'),winner.id);
  $('stars').textContent='⭐'.repeat(s.index+1)+'  '+(s.finished?['Morzsakereső','Fahéjnyomozó','A sütirejtély mestere'][level]:'Megoldottad!');
  $('message').textContent=winner.name+' ette meg a sütit!';
+ jel.mark($('message'),true,$('message').textContent);
  $('message').focus({preventScroll:true});
  $('quote').textContent='„'+ending+'”';
  $('next').textContent=s.finished?(level===2?'Vissza a szintekhez':'Következő szint'):'Következő ügy';

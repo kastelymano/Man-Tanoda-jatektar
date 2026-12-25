@@ -1,0 +1,214 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Csiling összekuszálódott levelei | Manó Tanoda</title>
+<script defer src="meres.js"></script>
+<style>
+@font-face{font-family:Tanoda;src:url(iras-betuk/tt17.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#fff1ce,transparent 65%),#fffaf1;color:#154e4c;text-align:center;font:17px/1.3 system-ui;min-height:100vh}
+main{width:min(94%,800px);margin:auto;padding-bottom:24px}
+header,nav,.hero,footer,.info{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header #hangkapcsolo{margin:5px 0}
+a,button{color:inherit;font:inherit;font-weight:bold;text-decoration:none;cursor:pointer}
+.hero{justify-content:center;text-align:left;margin-bottom:12px}
+img{height:clamp(82px,14vw,116px)}
+h1{font:bold clamp(22px,4.7vw,34px)/1.08 Georgia;margin:0 0 7px}
+button{touch-action:manipulation;border:2px solid #dec99c;border-radius:16px;background:#fffefa;padding:9px;box-shadow:0 3px #dfca9e}
+nav button{flex:1;padding:6px 1px}
+small{display:block;font-weight:500}
+nav [aria-pressed=true],#go{background:#186454;border-color:#186454;color:white;box-shadow:0 3px #093f37}
+.info{margin:17px auto 10px;font-weight:bold;color:#655338}
+#board{position:relative;display:grid;grid-template-columns:42% 38%;justify-content:space-between;row-gap:14px}
+.card{position:relative;z-index:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;padding:4px;min-height:clamp(74px,12vw,105px);font-size:clamp(18px,3.8vw,28px);border-radius:11px}
+.left{border-color:#9bbbd6;box-shadow:0 3px #7f9db8;background:linear-gradient(165deg,transparent 50%,#daeafa 51%) bottom left/50% 15px no-repeat,linear-gradient(195deg,transparent 50%,#daeafa 51%) bottom right/50% 15px no-repeat,white;padding:4px 3px 13px}
+.left:before{content:'♥';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);color:white;background:#ad3e4c;font:13px/18px Georgia;width:18px;border-radius:50%}
+canvas{display:block;max-height:clamp(98px,16vh,160px);object-fit:contain;width:100%;margin:auto;pointer-events:none}
+.long .right{font-size:clamp(15px,3vw,23px)}
+.card:after{content:attr(data-mark);position:absolute;top:50%;transform:translateY(-50%);border:2px solid white;box-shadow:0 0 0 1px var(--ink,#627b91);background:var(--ink,#627b91);border-radius:50%;width:18px;height:18px;font:bold 16px/18px Arial;color:white}
+.left:after{right:-11px}.right:after{left:-11px}
+.active,button:focus-visible{outline:3px solid #ef981e}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+footer{justify-content:center;gap:16px}
+#go{padding:11px 22px}
+#go:disabled,#undo:disabled{background:#e8e4da;color:#756e60;box-shadow:none;border-color:#ddd6c9;cursor:default}
+#msg{margin:14px auto 10px;font-weight:600;min-height:1.3em}
+@media(max-width:540px){body{font-size:14px}nav button{font-size:14px}.card{padding-inline:6px}.left{padding-inline:1px 5px}.right{padding-left:13px}.long .right{font-size:clamp(14px,4vw,18px)}#board{row-gap:12px}.hero{gap:4px}.hero h1{font-size:20px}.card{min-height:64px}#board:not(.long) canvas{max-height:68px}canvas{max-height:96px}.hero img{height:72px}header #hangkapcsolo{font-size:14px;padding:4px 10px}}
+@media(max-width:540px){.long canvas{max-height:82px}.long .card{min-height:84px}#board.long{row-gap:9px}}
+</style>
+<main><header><a href="index.html#iras">‹ Írás</a></header>
+<div class="hero"><img src="csiling.webp" alt="Csiling"><div><h1>Csiling összekuszálódott levelei</h1>A szél összekeverte a postát! Húzz vonalat minden levéltől a párjáig!</div></div>
+<nav><button>Könnyű<small>3 pár</small></button><button>Közepes<small>4 pár</small></button><button>Nehéz<small>4 mondatpár</small></button></nav>
+<div class="info"><span id="page"></span><span id="count"></span></div>
+<div id="board"></div>
+<div id="msg" role="status">A levelek úton vannak…</div>
+<footer><button id="undo">↶ Vissza</button><button id="go" disabled>Ellenőrzöm!</button></footer></main>
+<script src="gyakorlas.js"></script><script>
+const $=id=>document.getElementById(id)
+document.querySelector('header').append($('hangkapcsolo'))
+function mix(a){
+ for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+const banks=[
+['alma kalap körte','süni levél ház','vonat maci toll','cipő csiga nap','labda erdő sál','szán madár könyv'],
+['szél szék szép szén','tál tél toll tó','körte köret körme köröm','falat fonal fal falu','vár pár tár zár'],
+[
+ ['Pille almát','Dió almát','mos.','rajzol.'],
+ ['Csiling reggel','Csiling este','mesét olvas.','levelet ír.'],
+ ['A nyúl','A róka','lassan fut.','gyorsan fut.'],
+ ['Dió két','Dió négy','körtét hoz.','almát hoz.'],
+ ['Pille kék','Csiling kék','sálat köt.','sapkát köt.'],
+ ['A cica','A kutya','a padon ül.','a pad alatt ül.'],
+ ['Pille ma','Pille holnap','erdőbe megy.','iskolába megy.'],
+ ['Dió piros','Pille piros','almát rajzol.','házat rajzol.']
+ ].map(([a,b,c,d])=>[a+' '+c,a+' '+d,b+' '+c,b+' '+d].join('|'))
+]
+const nav=[...document.querySelectorAll('nav button')],board=$('board'),go=$('go'),undo=$('undo')
+let level,pages,index,missed,total,retry,left,right,links,historyList,selected,drag,locked,svg
+const palette=['#366cbd','#a74e95','#be6512','#087e89']
+function begin(i){
+ level=i
+ nav.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ pages=mix([...banks[i]]).slice(0,i===0?4:3).map(s=>mix(s.split(i===2?'|':' ')))
+ retry=false
+ reset()
+}
+function reset(){
+ total=pages.flat().length;missed=[];index=0;draw()
+}
+function paper(text){
+ const c=document.createElement('canvas'),ctx=c.getContext('2d')
+ const words=text.split(' ')
+ const rows=level===2?[words.slice(0,2).join(' '),words.slice(2).join(' ')]:[text]
+ ctx.font='100px Tanoda'
+ const size=Math.min(level===2?155:205,54500/Math.max(...rows.map(s=>ctx.measureText(s).width))
+ )
+ c.width=600;c.height=Math.ceil(size*1.86*rows.length)
+ ctx.font=size+'px Tanoda';ctx.textAlign='center'
+ rows.forEach((s,j)=>{
+ const y=size*(1.3+1.86*j)
+ for(const d of [-.95,-.5,0,.48]){
+ ctx.fillStyle=d?'#ccdfef':'#8baecb';ctx.fillRect(0,y+d*size,600,d?3:4)
+ }
+ ctx.fillStyle='#153e79';ctx.fillText(s,300,y)
+ })
+ return c
+}
+function draw(){
+ links=new Map();historyList=[];selected=drag=null;locked=false
+ const items=pages[index],other=mix([...items])
+ if(items.every((v,i)=>v===other[i]))other.push(other.shift())
+ board.replaceChildren();board.className=level===2?'long':''
+ function card(text,side){
+ const b=document.createElement('button')
+ b.className='card '+side;b.dataset.text=text;b.setAttribute('aria-label',(side==='left'?'Írott ':'Nyomtatott ')+text)
+ if(side==='left')b.append(paper(text));else b.textContent=text
+ b.onpointerdown=e=>{
+ if(locked||drag||e.button!==0)return
+ b.setPointerCapture(e.pointerId)
+ drag={b,id:e.pointerId,x:e.clientX,y:e.clientY}
+ }
+ b.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return
+ if(Math.hypot(drag.x-e.clientX,drag.y-e.clientY)>5){
+ drag.point={x:e.clientX,y:e.clientY};paint()
+ }}
+ b.onpointercancel=()=>{drag=null;paint()}
+ b.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return
+ const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.card')
+ const moving=drag.point;drag=null
+ if(target&&target!==b)connect(b,target)
+ else if(!moving)choose(b)
+ paint()
+ }
+ b.onclick=e=>{if(!e.detail&&!locked)choose(b)}
+ board.append(b);return b
+ }
+ left=[];right=[]
+ items.forEach((v,i)=>{left.push(card(v,'left'));right.push(card(other[i],'right'))})
+ svg=document.createElementNS('http://www.w3.org/2000/svg','svg');board.append(svg)
+ $('page').textContent=(retry?'Javítás · ':'')+(index+1)+' / '+pages.length+'. oldal'
+ $('msg').textContent='Két érintéssel is párosíthatsz.'
+ undo.hidden=false;go.textContent='Ellenőrzöm!';go.onclick=check
+ paint()
+}
+function choose(b){
+ if(selected&&left.includes(selected)!==left.includes(b))connect(selected,b)
+ else selected=selected===b?null:b
+ paint()
+}
+function connect(a,b){
+ if(left.includes(b))[a,b]=[b,a]
+ if(!left.includes(a)||!right.includes(b))return
+ selected=null
+ historyList.push(new Map(links))
+ for(const [x,y] of links)if(y===b)links.delete(x)
+ links.set(a,b)
+ $('msg').textContent=links.size===left.length?'Nézd át a párokat, majd ellenőrizd!':'Javításhoz húzz új vonalat!'
+}
+undo.onpointerup=e=>{if(e.pointerType==='touch'&&!undo.disabled&&document.elementFromPoint(e.clientX,e.clientY)===undo)back()}
+undo.onclick=e=>{if(e.pointerType!=='touch')back()}
+function back(){links=historyList.pop()||links;selected=null;$('msg').textContent='Keresd meg a hiányzó párokat!';paint()}
+function paint(){
+ if(!svg)return
+ svg.replaceChildren()
+ const box=board.getBoundingClientRect()
+ function port(b){
+ const r=b.getBoundingClientRect()
+ return {x:left.includes(b)?r.right:r.left,y:r.top+r.height/2}
+ }
+ function line(a,p,color){
+ const s=port(a),x=s.x-box.left,y=s.y-box.top,u=p.x-box.left,v=p.y-box.top,h=(u-x)*.36
+ for(const [stroke,w] of [['#fffaf0',8],[color,4]]){
+ const path=document.createElementNS(svg.namespaceURI,'path')
+ path.setAttribute('d',`M${x} ${y} C${x+h} ${y} ${u-h} ${v} ${u} ${v}`)
+ path.setAttribute('stroke',stroke);path.setAttribute('stroke-width',w);path.setAttribute('fill','none')
+ svg.append(path)
+ }}
+ for(const b of [...left,...right]){
+ b.style.removeProperty('--ink');b.dataset.mark='';b.classList.toggle('active',b===(drag?.b||selected))
+ }
+ for(const [a,b] of links){
+ const ok=a.dataset.text===b.dataset.text
+ const color=locked?(ok?'#138245':'#bd293a'):palette[left.indexOf(a)]
+ for(const c of [a,b]){
+ c.style.setProperty('--ink',color);c.dataset.mark=locked?(ok?'✓':'×'):String(left.indexOf(a)+1)
+ }
+ line(a,port(b),color)
+ }
+ if(drag?.point)line(drag.b,drag.point,'#346eaa')
+ if(!locked){
+ go.disabled=links.size!==left.length||!!drag?.point
+ undo.disabled=!historyList.length
+ $('count').textContent=links.size+' / '+left.length+' pár'
+ }
+}
+new ResizeObserver(paint).observe(board)
+function check(){
+ if(locked||links.size!==left.length)return
+ locked=true;selected=drag=null;undo.hidden=true
+ const wrong=left.filter(a=>a.dataset.text!==links.get(a).dataset.text).map(a=>a.dataset.text)
+ missed.push(...wrong)
+ jel.sound(!wrong.length);paint()
+ $('count').textContent=left.length+' párból '+(left.length-wrong.length)+' helyes'
+ $('msg').textContent=wrong.length?'A piros párokat még gyakoroljuk.':'Ügyes vagy, minden pár jó!'
+ if(index+1<pages.length){
+ go.textContent='Következő levelek →';go.onclick=()=>{index++;draw()};return
+ }
+ $('msg').textContent=(missed.length?'':'⭐ ')+total+' párból '+(total-missed.length)+' sikerült.'
+ if(!missed.length){window.tanodaBefejezes?.();go.textContent='Új leveleket kérek!';go.onclick=()=>begin(level);return}
+ go.textContent='Gyakorlom tovább'
+ go.onclick=()=>{
+ const pool=mix([...missed]);pages=[]
+ while(pool.length){
+ const n=level===0?3:4
+ pages.push(pool.splice(0,pool.length===n+1?n-1:n))
+ }
+ retry=true;reset()
+ }
+}
+document.fonts.load('100px Tanoda').then(()=>{
+ nav.forEach((b,i)=>b.onclick=()=>begin(i))
+ begin(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)
+}).catch(()=>$('msg').textContent='Frissítsd az oldalt a betűk betöltéséhez!')
+</script></html>

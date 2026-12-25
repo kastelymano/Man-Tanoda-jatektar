@@ -1,0 +1,301 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pille betűgyöngyei · Manó Tanoda</title>
+<script defer src="meres.js"></script><style>
+@font-face{font-family:Tanoda;src:url(iras-betuk/tt17.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#fff0cf,transparent 70%),#fffaf1;color:#164e49;text-align:center;font:17px/1.35 system-ui;min-height:100vh}
+main{width:min(94%,740px);margin:auto;padding-bottom:24px}
+header,nav,.intro,.stats,#cord,#tray{display:flex;align-items:center;justify-content:space-between;gap:8px}
+a,button{color:inherit;text-decoration:none;font:inherit;font-weight:bold;cursor:pointer}
+header #hangkapcsolo{margin:6px 0}
+.intro{text-align:left;justify-content:center;gap:13px;margin:2px auto 12px}
+#pille{flex:none;width:clamp(72px,17vw,100px);aspect-ratio:3/4}
+h1{font:bold clamp(24px,6.4vw,36px) Georgia;margin:0 0 5px}
+button{touch-action:manipulation;border:2px solid #e4cda2;background:white;border-radius:17px;box-shadow:0 3px #dfc89f;padding:9px 16px}
+button:focus-visible{outline:3px solid #225fbb;outline-offset:3px}
+nav button{flex:1;padding:6px 1px}
+nav [aria-pressed=true],#go{background:#176552;color:white;border-color:#176552;box-shadow:0 3px #0e463c}
+small{display:block;font-weight:500}
+.stats{margin:17px 4px 4px;font-weight:bold}
+#dots{display:flex;gap:4px}
+#dots i{border-radius:50%;width:clamp(11px,3vw,16px);aspect-ratio:1;background:#e6d9bb}
+i.now{outline:2px solid #316f97;background:white}
+i.ok{background:#12814a}i.no{background:#c0393e}
+h2{font:bold clamp(30px,7vw,41px) system-ui;margin:0 0 12px;letter-spacing:1px;color:#23486c}
+#cord{position:relative;justify-content:center;gap:4px;padding:8px 7px;margin:0 auto 18px;isolation:isolate}
+#cord:before{content:'';position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(120deg,#af6f3a 0 3px,#edba73 3px 6px);z-index:-1;border-radius:5px;box-shadow:0 2px #895026}
+.slot,.pearl{position:relative;border-radius:50%;padding:0;aspect-ratio:1;display:grid;place-items:center;flex:none}
+.slot{width:min(87px,calc((100% - (var(--n) - 1)*4px)/var(--n)));border:2px dashed #c69b61;background:#fff7e6;color:#906c43;box-shadow:none}
+.slot.over{outline:4px solid #df922d}
+.slot.filled{background:none;border:none}
+.pearl{width:clamp(60px,16vw,84px);border:1px solid #0002;background:radial-gradient(circle at 30% 14%,#fffe 0 4%,transparent 12%),radial-gradient(circle at 40% 32%,#fffc,var(--tone) 70%,#0002 130%),var(--tone);box-shadow:inset 0 -4px 5px #0002,inset 0 3px 3px white,0 3px 3px #57363033;touch-action:none;user-select:none;cursor:grab}
+.slot .pearl{width:100%;pointer-events:none}
+.pearl canvas{width:100%;display:block;pointer-events:none}
+#tray{min-height:108px;padding:14px 6px;justify-content:center;gap:10px;flex-wrap:wrap;border:2px solid #e8c995;background:#ffedcf;box-shadow:inset 0 4px 9px #77421520;border-radius:26px}
+.used{visibility:hidden}
+.ghost{position:fixed;pointer-events:none;z-index:5;transform:translate(-50%,-65%);opacity:.88}
+#msg{min-height:2em;margin:15px 0 7px;font-weight:600}
+#go{padding:10px 24px}
+#go:disabled{background:#e8dfcb;color:#756749;box-shadow:none;border-color:transparent;cursor:default}
+#paper{width:min(100%,480px);background:#fff;border-radius:12px;box-shadow:0 3px 10px #905c2922}
+[hidden]{display:none!important}
+@media(max-width:520px){body{font-size:15px}.intro{gap:4px}nav button{font-size:14px}header #hangkapcsolo{font-size:14px;padding:4px 10px}#tray{gap:8px}.stats{font-size:14px}}
+#openNames{display:block;margin:16px auto 20px}
+html:has(#collection[open]){overflow:hidden}
+#collection{width:min(97vw,900px);max-width:98vw;max-height:98vh;max-height:98dvh;margin:auto;padding:8px;border:2px solid #d5b983;border-radius:18px;color:#164e49;background:#fffaf0;font-size:clamp(14px,3.8vw,18px)}
+#collection::backdrop{background:#102e36aa}
+#bookTitle{font:bold clamp(18px,5vw,26px) Georgia;margin:0}
+#closeNames{padding:0;width:42px;height:42px;box-shadow:none;font-size:24px;flex:none}
+#names{list-style:none;padding:0;margin:8px 0 0;background:white;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#d6e3ed}
+#names li{background:white;min-width:0}
+#names canvas{display:block;width:100%;height:min(14vw,calc((100vh - 156px)/6),125px);height:min(14vw,calc((100dvh - 156px)/6),125px);object-fit:contain}
+@media(min-aspect-ratio:1/1){
+ #names{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #names canvas{height:min(7vw,calc((100vh - 112px)/3),90px);height:min(7vw,calc((100dvh - 112px)/3),90px)}
+ #tip{display:none}
+}
+main.copying .intro,main.copying .stats,main.copying #target,main.copying #cord,main.copying #tray,main.copying #paper{display:none}
+main.copying nav{margin-top:8px}
+main.copying #go{margin-bottom:20px}
+.gift{position:relative;width:100%;height:174px;overflow:hidden;isolation:isolate}
+.gift>*{position:absolute;left:50%}
+.gift i{top:43%;color:#db8309;font:24px/1 Georgia;transform:translate(-50%,-50%) translate(var(--x),var(--y));animation:burst 1s calc(.48s + var(--d)) backwards}
+.gift i:nth-child(3n){color:#ba472a;font-size:17px}
+.gift i:nth-child(4n){color:#318069}
+.parcel,.lid{border:2px solid #852a19;background:linear-gradient(90deg,#bd3927,#e45335 39%,#ffcf51 39% 61%,#e45335 61%,#bd3927);box-shadow:inset 0 -5px #86201140}
+.parcel{width:102px;height:55px;bottom:6px;margin-left:-51px;border-radius:4px 4px 12px 12px}
+.lid{width:116px;height:21px;bottom:55px;margin-left:-58px;border-radius:6px;transform:translate(78px,22px) rotate(60deg);animation:openBox 1s both}
+.lid:before,.lid:after{content:'';position:absolute;width:24px;height:14px;border:6px solid #eba521;background:#fff0bd;bottom:100%;border-radius:60% 60% 0 60%;left:20px;transform:rotate(12deg)}
+.lid:after{left:54px;transform:scaleX(-1) rotate(12deg)}
+.gift+h2{font-size:clamp(23px,5vw,29px);margin:4px 0 8px;outline:none}
+.ribbon{display:inline-block;background:#ffe19a;padding:4px 14px;border-radius:18px;color:#69330b}
+.ribbon+p{margin:8px 0;line-height:1.35}
+dialog:has(.gift) button{padding:9px;margin:9px auto;min-height:44px}
+@keyframes openBox{0%,30%{transform:none}15%{transform:rotate(-5deg)}65%{transform:translate(68px,-58px) rotate(32deg)}100%{transform:translate(78px,22px) rotate(60deg)}}
+@keyframes burst{0%{transform:translate(-50%,35px) scale(0)}70%{transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(1.3) rotate(145deg)}}
+@media(prefers-reduced-motion:reduce){.gift>*{animation:none}}
+.gift{height:214px}
+.gift .elf{width:166px;bottom:48px;margin-left:-83px;transform-origin:50% 100%}
+.gift .lid{bottom:59px}
+@media(prefers-reduced-motion:no-preference){
+ .gift .elf{animation:surprise .85s .45s backwards}
+ @keyframes surprise{
+  0%{transform:translateY(25px) scale(.12)}
+  60%{transform:translateY(-4px) scale(1)}
+  80%{transform:translateY(5px) scale(.98)}
+  100%{transform:none}
+ }
+}
+main.copying #msg{margin:4px auto;font-weight:400}
+main.copying #msg em{display:inline-block;margin-bottom:5px}
+@media(max-height:700px){.gift{zoom:.77}.copying #msg{font-size:14px}}
+</style>
+<main><header><a href="index.html#iras">‹ Vissza az Íráshoz</a></header>
+<div class="intro"><div id="pille" role="img" aria-label="Pille"></div><div><h1>Pille betűgyöngyei</h1><span id="instruction">Segíts nekem névkarkötőt készíteni! Húzd a gyöngyöket a zsinórra a név betűinek sorrendjében!</span></div></div>
+<nav aria-label="Nehézség"><button>Könnyű<small>Rövid nevek</small></button><button>Közepes<small>Hosszú nevek</small></button><button>Nehéz<small>Névfejtés</small></button></nav>
+<div class="stats"><span id="counter"></span><div id="dots"></div></div>
+<h2 id="target"></h2>
+<div id="cord"></div><div id="tray"></div>
+<canvas hidden id="paper" width="1000" height="300"></canvas>
+<div id="msg" role="status">Pille előkészíti a gyöngyöket…</div>
+<button hidden id="openNames" aria-haspopup="dialog" aria-controls="collection">📖 Névgyűjtemény</button>
+<dialog id="collection" aria-labelledby="bookTitle">
+<header><h2 id="bookTitle">Pille névgyűjteménye</h2><button id="closeNames" aria-label="Bezárás" autofocus>×</button></header>
+<strong>Másold le ezeket a neveket a füzetedbe!</strong>
+<div id="tip">Figyelj a nagy kezdőbetűkre és a betűk kapcsolására!</div>
+<ol id="names"></ol>
+</dialog>
+<button id="go" disabled>Ellenőrzöm!</button></main>
+<script src="ajandek.js"></script><script src="manok.js"></script><script src="gyakorlas.js"></script>
+<script>
+const $=id=>document.getElementById(id),go=$('go'),tray=$('tray'),cord=$('cord'),nav=[...document.querySelectorAll('nav button')]
+document.querySelector('header').append($('hangkapcsolo'))
+manoKep($('pille'),4)
+const banks=[
+'Éva Pál Misi Lili Anna Ági Kata Beni Dóra Máté Nóra Feri Évi Vera Samu Luca',
+'Bálint Zsófia Adrienn Tamás Márton Emese Balázs Ágnes Dániel Zoltán Ilona Gábor Csenge László Dalma Petra',
+'Zsófi Ádám Bence Csaba Gyula Szofi Dávid Júlia András Szilvia Márta Eszter Nándor Áron Sára Zsuzsa'
+].map(s=>s.split(' '))
+const tones=['#9edfd3','#ffc1b4','#ffe08c','#b6dafe','#d6c1f3','#bfe6a2']
+function mix(a){
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function ink(c,s,paper=false){
+ c.width=paper?1000:240;c.height=paper?300:240
+ const ctx=c.getContext('2d')
+ ctx.font='140px Tanoda'
+ const m=ctx.measureText(s),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight
+ const scale=paper?Math.min(1.12,900/w):Math.min(1.13,182/w,178/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent))
+ ctx.translate(c.width/2,paper?201:120)
+ ctx.scale(scale,scale)
+ if(paper)for(const y of [-133,-70,0,67]){
+ ctx.fillStyle=y?'#cadfeb':'#85abcb';ctx.fillRect(-1200,y,2400,y?2:4)
+ }
+ ctx.fillStyle='#153858'
+ const origin=(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2
+ ctx.fillText(s,origin,paper?0:(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)
+ // A tt17 N–á kötése az N–ó mintájára, a 140 px-es betűrajzhoz igazítva.
+ if(paper&&s.startsWith('Ná')){
+  const stem=origin-m.actualBoundingBoxLeft+116
+  ctx.beginPath()
+  ctx.moveTo(stem,-19)
+  ctx.bezierCurveTo(stem+14,-23,stem+34,-39,stem+50,-54)
+  ctx.strokeStyle=ctx.fillStyle
+  ctx.lineWidth=10.5
+  ctx.lineCap='round'
+  ctx.stroke()
+ }
+}
+let round,level,words,parts,beads,slots,drag
+function celebrate(result,retry){
+ $('msg').innerHTML=ajandek('⭐','A gyöngyfűzés mestere',retry?'Kitartóan gyakoroltál, és mind a 12 névkarkötőt elkészítetted Pillével!':'Mind a 12 nevet elsőre helyesen fűzted fel! Pille nagyon örül a karkötőknek.',(retry?'Javítókör · ':'')+result)
+}
+function collection(){
+ document.querySelector('main').classList.add('copying')
+ $('openNames').hidden=false
+ $('openNames').onclick=()=>$('collection').showModal()
+ $('closeNames').onclick=()=>$('collection').close()
+ $('names').replaceChildren(...words.map(name=>{
+  const row=document.createElement('li'),c=document.createElement('canvas')
+  ink(c,name,true)
+  c.setAttribute('role','img')
+  c.setAttribute('aria-label',name)
+  row.append(c)
+  return row
+ }))
+
+ go.disabled=false
+ go.textContent='Új karkötőket kérek!'
+ go.onclick=()=>start(level)
+ $('prize').focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+function start(i){
+ document.querySelector('main').classList.remove('copying')
+ $('collection').close()
+ $('openNames').hidden=true
+ $('names').replaceChildren()
+ window.scrollTo(0,0)
+ level=i;nav.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ words=mix([...banks[i]]).slice(0,12)
+
+ round=new Kor(12,'névből');show()
+}
+function stats(){
+ $('counter').textContent=round.label
+ $('dots').replaceChildren(...round.ids.map((_,j)=>{
+ const d=document.createElement('i')
+ d.className=round.answers[j]===undefined?(j===round.pos?'now':''):round.answers[j]?'ok':'no'
+ return d
+ }))
+}
+const originalInstruction=$('instruction').textContent
+function show(){
+ cancel();stats()
+ const name=words[round.id]
+ $('target').hidden=level===2
+ $('target').textContent=level===2?'':name
+ $('instruction').textContent=level===2?'Melyik keresztnév bújt el a gyöngyök között? Fűzd fel az összes gyöngyöt a helyes sorrendben!':originalInstruction
+ parts=name.match(/dzs|cs|dz|gy|ly|ny|sz|ty|zs|./giu)
+ slots=parts.map(()=>null)
+ const pool=[...parts]
+ mix(pool)
+ if(level===2){
+  // A nagybetű kiemelése után is maradjon rendezési feladat.
+  const lower=pool.filter(l=>l!==parts[0])
+  if(lower.join('')===parts.slice(1).join('')){
+   const a=pool.indexOf(lower[0]),b=pool.findIndex(l=>l!==parts[0]&&l!==lower[0])
+   if(b>=0)[pool[a],pool[b]]=[pool[b],pool[a]]
+  }
+ }
+ if(pool.join('')===name)pool.push(pool.shift())
+ beads=pool.map((s,i)=>{
+ const b=document.createElement('button'),c=document.createElement('canvas')
+ b.className='pearl';b.style.setProperty('--tone',tones[i%tones.length])
+ b.dataset.letter=s;b.setAttribute('aria-label',(s===s.toLowerCase()?'Kisbetű ':'Nagybetű ')+s)
+ ink(c,s);b.append(c)
+ b.onpointerdown=e=>{
+ if(round.answered||!e.isPrimary||e.button!==0)return
+ b.setPointerCapture(e.pointerId)
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,b}
+ }
+ b.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return
+ if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return
+ if(!drag.ghost){
+ drag.ghost=copy(b);drag.ghost.classList.add('ghost');document.body.append(drag.ghost)
+ }
+ drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px'
+ const hit=hitAt(e)
+ for(const slot of cord.children)slot.classList.toggle('over',slot===hit)
+ }
+ b.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return
+ const dest=drag.ghost?hitAt(e):null,idx=drag.ghost?(dest?Number(dest.dataset.pos):-1):slots.indexOf(null)
+ cancel();put(b,idx)
+ }
+ b.onpointercancel=cancel
+ b.onclick=e=>{if(!e.detail)put(b,slots.indexOf(null))}
+ return b
+ })
+ tray.replaceChildren(...beads);tray.hidden=false;$('paper').hidden=true
+ cord.style.setProperty('--n',parts.length)
+ go.textContent='Ellenőrzöm!';go.onclick=check
+ paint()
+}
+function copy(b){
+ const d=document.createElement('span'),c=document.createElement('canvas')
+ d.className='pearl';d.style.cssText=b.style.cssText
+ ink(c,b.dataset.letter);d.append(c);return d
+}
+function hitAt(e){
+ const r=cord.getBoundingClientRect()
+ if(e.clientY<r.top-15||e.clientY>r.bottom+15||e.clientX<r.left||e.clientX>r.right)return null
+ const distance=b=>{const box=b.getBoundingClientRect();return Math.abs(e.clientX-box.left-box.width/2)}
+ return [...cord.children].sort((a,b)=>distance(a)-distance(b))[0]
+}
+function cancel(){
+ drag?.ghost?.remove();drag=null
+ for(const slot of cord.children)slot.classList.remove('over')
+}
+function put(b,j){
+ if(round.answered||j<0||slots.includes(b))return
+ slots[j]=b;paint()
+}
+function paint(){
+ for(const b of beads)b.classList.toggle('used',slots.includes(b))
+ cord.replaceChildren(...slots.map((b,j)=>{
+ const s=document.createElement('button')
+ s.className='slot';s.dataset.pos=j
+ s.setAttribute('aria-label',(j+1)+'. hely, '+(b?b.dataset.letter+' levétele':'üres'))
+ if(b){s.classList.add('filled');s.append(copy(b))}
+ else s.textContent=j+1
+ s.onclick=()=>{if(!round.answered&&b){slots[j]=null;paint()}}
+ return s
+ }))
+ go.disabled=slots.includes(null)
+ $('msg').textContent=!go.disabled?'Amit levennél, érintsd meg a zsinóron!':'Érintéssel is felfűzheted a gyöngyöket.'
+}
+go.onpointerdown=e=>{if(e.pointerType==='touch')e.preventDefault()}
+go.onpointerup=e=>{if(e.pointerType==='touch'&&!go.disabled&&document.elementFromPoint(e.clientX,e.clientY)===go)go.click()}
+go.addEventListener('click',e=>{if(e.detail&&e.pointerType==='touch')e.stopImmediatePropagation()},true)
+function check(){
+ if(round.answered||slots.includes(null))return
+ const ok=slots.every((b,j)=>b.dataset.letter===parts[j])
+ round.answer(ok);stats();tray.hidden=true
+ slots.forEach((b,j)=>{if(b.dataset.letter!==parts[j])cord.children[j].style.outline='3px solid #c32139'})
+ const paper=$('paper')
+ paper.hidden=false;ink(paper,words[round.id],true);paper.setAttribute('aria-label',words[round.id])
+ jel.mark($('msg'),ok,ok?'Elkészült a névkarkötő!':'Nézd meg a füzetben a helyes sorrendet!')
+ go.textContent=round.last?'Eredmény':'Következő név →'
+ go.onclick=()=>round.advance(show,result=>{
+ celebrate(result,round.retry)
+ collection()
+ })
+}
+document.fonts.load('140px Tanoda').then(()=>{
+ nav.forEach((b,i)=>b.onclick=()=>start(i))
+ start(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)
+}).catch(()=>$('msg').textContent='Frissítsd az oldalt a betűk betöltéséhez!')
+</script></html>

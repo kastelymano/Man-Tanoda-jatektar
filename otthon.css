@@ -95,3 +95,4 @@ main{padding:0 12px}
 @media(min-width:981px){.paths{grid-template-columns:repeat(5,minmax(0,1fr))}.paths a{flex-direction:column;text-align:center;gap:6px;padding:14px 3px;font-size:17px}}
 @media(max-width:980px){.paths a:last-child{grid-column:1/-1}}
 #olvasas .tags,#szovegertes .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.paths a:last-child{grid-column:auto}.paths a[href="#iras"]{background:#ffdfdf;color:#803440}.paths a[href="#logika"]{background:#e1eaf7;color:#284669}.paths a:last-child{background:#f8eab9;color:#6b461b}@media(min-width:981px){.paths{grid-template-columns:repeat(6,minmax(0,1fr))}}#iras .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}

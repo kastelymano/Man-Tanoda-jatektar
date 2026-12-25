@@ -26,7 +26,7 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)});
  function route(){
  const id=location.hash.slice(1);
- const category=['nyelvtan','szovegertes','olvasas','logika'].includes(id);
+ const category=['nyelvtan','szovegertes','olvasas','iras','logika'].includes(id);
  const pages=[...document.querySelectorAll('[data-page]')];
  const page=category?'jatektar':pages.some(p=>p.dataset.page===id)?id:'kezdolap';
  pages.forEach(p=>p.hidden=p.dataset.page!==page);

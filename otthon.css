@@ -210,7 +210,7 @@ main{padding:0 12px}
 #drawer .library{display:block;min-height:0}
 #drawer #shelf,#drawer #browse,#drawer .landing #content{display:none}
 #topics{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
-#topics:not(:empty)+:not(.landing) #topicBanner{margin-top:14px}
+#topics:not(:empty)+:not(.landing) #content{margin-top:14px}
 #topics a{display:flex;align-items:center;gap:7px;padding:12px 15px;background:#fffdf7;border-radius:14px;text-decoration:none;color:var(--ink);font:bold 17px Georgia;box-shadow:0 2px 0 #0001}
 #topics a:before{content:'✦';color:#dc9213}
 #topics a[aria-current],#topics a:hover{background:var(--ink);color:white}

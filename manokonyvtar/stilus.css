@@ -30,8 +30,7 @@ a:focus-visible{outline:4px solid #2180cd;outline-offset:3px}
 .cover .read{top:91.3%;font-size:4cqw;font-weight:bold}
 iframe{display:block;width:100%;height:calc(100vh - 64px);height:calc(100dvh - 64px);border:0;background:white}
 @media(max-width:600px){header strong{font-size:16px}#back{font-size:15px;padding:9px 13px}.choice{width:100%}.book{width:min(85vw,375px)}}
-@media(min-width:601px) and (orientation:landscape){.scene+nav{display:none}}
-body{background:radial-gradient(ellipse at top,#fff8df,#f6dfb2);min-height:100vh;margin:0}
+body{background:radial-gradient(ellipse at top,#fff8df,#f6dfb2);min-height:100vh;min-height:100dvh;margin:0}
 header{background:#462415;color:#fff4d5}
 header:has([hidden]){justify-content:center}
 .scene{box-shadow:0 6px 26px #48230a33}
@@ -40,13 +39,6 @@ header:has([hidden]){justify-content:center}
 .cover b{line-height:1.04;font-size:5.1cqw}
 .cover .read{background:#582c12;color:#fff4d5;padding:1% 0;width:38%;border-radius:100px}
 .cover:focus-visible{outline-offset:-6px}
-@media(min-width:601px) and (orientation:landscape){.scene+nav{display:none}}
-main:has(.scene){min-height:calc(100dvh - 64px);display:grid;place-items:center;background:#392011}
-.scene{margin:auto}
-@media(orientation:portrait){
-main:has(.scene){background:radial-gradient(#a75f29,#391e10)}
-.scene:has(.door){width:100%}
-}
 .desk{position:relative;display:grid;place-items:center;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);background:linear-gradient(#301707ab,#301707ab),url(belso.png) center/cover;overflow:hidden;padding:18px 0;perspective:1600px}
 .volume{width:min(94%,1000px);background:linear-gradient(90deg,#ebd1a0,#fff7df 5%,#fff5dc 46%,#f4dfb9 49%,#b99364 50%,#f4dfb9 51%,#fff6de 54%,#fff8e6 95%,#ebd1a0);border:7px solid #783718;box-shadow:0 4px #e4b974,0 8px #733515,0 14px 36px #160903aa;border-radius:20px;padding:12px 0}
 .volume h1{font-size:clamp(23px,3vw,34px);background:#fff1ce;border:1px solid #cd9554;border-radius:28px;width:fit-content;padding:6px 20px;margin:6px auto 16px}
@@ -76,3 +68,37 @@ main:has(.scene){background:radial-gradient(#a75f29,#391e10)}
  @keyframes invite{50%{transform:translate(-50%,-12%)}}
 }
 .spark{position:fixed;z-index:5;pointer-events:none;color:#fff9b7;text-shadow:0 0 4px #ffae00,0 0 9px gold;font-size:21px;line-height:1}
+/* A képre mutató linkek mindig ugyanazzal a képpel méreteződnek. */
+main:has(.scene){height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;position:relative;isolation:isolate;background:#402111}
+main:has(.scene)::before{content:"";position:absolute;inset:-30px;background:center/cover url(belso.png);filter:blur(20px) brightness(.66);z-index:-1}
+main:has(.door)::before{background-image:url(bejarat.png)}
+body:has(.scene) header{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));height:auto;background:none;padding:0;z-index:3}
+body:has(.scene) header strong{display:none}
+body:has(.scene) #back{border:2px solid #783718;box-shadow:0 2px 6px #42180370}
+.scene{width:min(100vw,150dvh);margin:0;grid-area:1/1}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){
+ .scene{width:150dvh}
+}
+@media(max-aspect-ratio:1/1){
+ .scene:has(.door){width:100vw;height:100dvh;overflow:hidden}
+ .scene:has(.door) img{height:100%;object-fit:cover;object-position:54% 50%}
+ .spot.door{width:min(45dvh,100vw);left:54%;transform:translateX(-54%);height:52%;top:32%}
+ .spot.door:after{width:clamp(54px,10dvh,100px);bottom:2%}
+ .scene:has(.left){width:100vw;height:100dvh;display:grid;grid-template-rows:1fr 1fr;gap:5px;background:#603018;padding-top:calc(60px + env(safe-area-inset-top))}
+ .scene:has(.left) img{display:none}
+ .scene .spot:not(.door){position:relative;inset:auto;width:100%;height:100%;border-radius:0;overflow:hidden;outline-offset:-4px}
+ .spot:not(.door):before{content:"";position:absolute;left:50%;top:0;width:max(294vw,123dvh);aspect-ratio:1.5;background:url(belso.png) center/100% no-repeat;transform:translate(-33.4%,-21%)}
+ .spot.right:before{transform:translate(-66.8%,-21%)}
+ .spot:not(.door):after{bottom:6%;width:clamp(38px,7dvh,70px)}
+ body:has(.scene .left) header{inset:0 0 auto;height:calc(60px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;background:#522c19}
+ body:has(.scene .left) header strong{display:block}
+}
+@media(max-aspect-ratio:3/4){
+ .scene:has(.door){--height:calc((100dvh - 39vw) / .69);background:url(bejarat.png) 54% top/195% auto no-repeat}
+ .scene:has(.door) img{position:absolute;bottom:0;left:0;height:var(--height);object-position:53% center;mask-image:linear-gradient(transparent 31%,black 34%)}
+ .spot.door{top:auto;bottom:calc(var(--height) * .15);height:calc(var(--height) * .51);width:min(100vw,var(--height) * .45)}
+}
+@media(min-aspect-ratio:3/4) and (max-aspect-ratio:1/1){
+ .scene:has(.door) img{position:static;height:100%;mask-image:none}
+ .spot.door{height:52%;top:32%}
+}

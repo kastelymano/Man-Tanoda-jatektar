@@ -55,7 +55,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="puszedli-180.png">
 <meta name="apple-mobile-web-app-title" content="Manó Tanoda">
 <link rel="manifest" href="mano.webmanifest">
-<link rel="stylesheet" href="otthon.css?v=11"></head><body><main>
+<link rel="stylesheet" href="otthon.css?v=13"></head><body><main>
 <div class="bar"><a class="brand" href="#kezdolap"><img src="puszedli.png" width="46" alt="">Manó Tanoda</a>
 <button id="menu" aria-controls="links" aria-expanded="false">☰ Menü</button>
 <nav id="links" aria-label="Főmenü"><a href="#kezdolap">Kezdőlap</a><a href="#jatektar">Játéktár</a><a href="#rolam">Rólam</a><a href="#manok">Manóink</a><a href="#nyomtathato">Feladatlapok</a><a href="#kapcsolat">Kapcsolat</a></nav></div>
@@ -96,7 +96,25 @@
 <div class="paths"><a href="#nyelvtan"><span aria-hidden="true" style="display:grid;place-items:center;height:48px"><svg width="42" height="42" viewBox="0 0 48 48"><g transform="translate(14 3) rotate(-7 10 10)"><rect y="2" width="20" height="20" rx="4" fill="#95361c"/><rect width="20" height="20" rx="4" fill="#cd4930"/><rect x="2" y="2" width="16" height="16" rx="2" fill="#fff1ce"/><text x="10" y="15" text-anchor="middle" style="font:bold 14px Arial" fill="#95361c">A</text></g><g transform="translate(3 23) rotate(-3 10 10)"><rect y="2" width="20" height="20" rx="4" fill="#194767"/><rect width="20" height="20" rx="4" fill="#236e9b"/><rect x="2" y="2" width="16" height="16" rx="2" fill="#fff1ce"/><text x="10" y="15" text-anchor="middle" style="font:bold 14px Arial" fill="#194767">B</text></g><g transform="translate(25 23) rotate(5 10 10)"><rect y="2" width="20" height="20" rx="4" fill="#8d4006"/><rect width="20" height="20" rx="4" fill="#bb640c"/><rect x="2" y="2" width="16" height="16" rx="2" fill="#fff1ce"/><text x="10" y="15" text-anchor="middle" style="font:bold 14px Arial" fill="#8d4006">C</text></g></svg></span>Nyelvtan</a><a href="#szovegertes"><span>📖</span>Szövegértés</a><a href="#olvasas"><span>⚡</span>Olvasásfejlesztés</a><a href="#iras"><span>✍️</span>Írás</a><a href="#logika"><span>🔎</span>Logikai feladványok</a><a href="#nyomtathato"><span>✎</span>Feladatlapok</a></div>
 <div class="sign">A Manó Tanoda megálmodója <a href="#rolam">Csúcs Adrienn – Adri néni →</a></div>
 </div>
-<div data-page="jatektar" hidden><h1>Játéktár</h1><nav aria-label="Feladatok kategóriái"><a href="#nyelvtan">🔤 Nyelvtan</a><a href="#szovegertes">📚 Szövegértés</a><a href="#olvasas">⚡ Olvasásfejlesztés</a><a href="#iras">✍️ Írás</a><a href="#logika">🔍 Logikai feladványok</a><a href="#nyomtathato">✏️ Nyomtatható feladatok</a></nav>
+<div data-page="jatektar" hidden><div class="library">
+<aside id="shelf" aria-label="Játéktár kategóriái">
+<div class="shelfTitle"><img src="puszedli.png" alt="">Játéktár<span aria-hidden="true">✦</span></div>
+<details id="grammar"><summary><i class="abc" aria-hidden="true">ABC</i>Nyelvtan</summary>
+<div class="branch">
+<a href="#maganhangzok">Magánhangzók</a>
+<details id="cons"><summary>Mássalhangzók</summary>
+<div class="branch"><a href="#massalhangzok">j és ly</a></div>
+</details></div></details>
+<details id="menu-olvasas"><summary><i>⚡</i>Olvasásfejlesztés</summary><div class="branch"><a href="#villamolvasas">Villámolvasás</a><a href="#takarasos">Takarásos olvasás</a></div></details>
+<details id="menu-szovegertes"><summary><i>📖</i>Szövegértés</summary><div class="branch"><a href="#mesek">Mesék, történetek</a><a href="#reszgyakorlatok">Részgyakorlatok</a></div></details>
+<details id="menu-iras"><summary><i>✍️</i>Írás</summary><div class="branch"><a href="#betuk">Betűk</a><a href="#irottszavak">Írott szavak és mondatok</a></div></details>
+<a href="#logika"><i>🔍</i>Logikai feladványok</a>
+<a href="#nyomtathato"><i>🖍️</i>Feladatlapok</a>
+</aside>
+<div id="content">
+<button id="browse" aria-controls="shelf" aria-expanded="false">☰ Kategóriák</button>
+<div id="topicBanner"><div><div id="trail"></div><h1 id="heading"></h1></div><div id="buddy" aria-hidden="true"></div></div>
+<div id="greet"><img src="puszedli.png" alt="Puszedli"><h2>Mit gyakoroljunk ma?</h2><p>Válassz egy témát a bal oldali menüből!</p></div>
 <div id="levels" hidden role="group" aria-labelledby="level-title">
   <h2 id="level-title">Milyen nehézségű játékot szeretnél?</h2>
   <div>
@@ -107,37 +125,37 @@
   </div>
   <output aria-live="polite"></output>
 </div>
-<section id="nyelvtan"><h2>🔤 Nyelvtani játékok</h2><div class="games"><article class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai – i vagy í?</h3><p>Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak.html">Indulhat a pakolás!</a></article>
-<article class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai – o vagy ó?</h3><p>Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak-oo.html">Indulhat a pakolás!</a></article>
-<article class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai – ö vagy ő?</h3><p>Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak-oe.html">Indulhat a pakolás!</a></article>
-<article class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai – u vagy ú?</h3><p>Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak-uu.html">Indulhat a pakolás!</a></article><article class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai – ü vagy ű?</h3><p>Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak-ue.html">Indulhat a pakolás!</a></article><article class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi hibavadászat</h3><p>Helyes vagy hibás? Vizsgálj meg 12 szót!</p><a href="hibavadaszat.html">Megkeresem a hibákat</a></article>
-<article class="game"><div class="game-top"><span class="symbol">🎁</span><span class="level" data-level="Közepes">Közepes</span></div><h3>A két ajándékzsák</h3><p>Melyik zsákba kerül a szó? Válassz a j és az ly közül!</p><a href="ajandekzsak.html">Megtöltöm a zsákokat</a></article>
-<article class="game"><div class="game-top"><span class="symbol">🔎</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Téli szónyomozó</h3><p>Fejts meg 12 találós kérdést! J vagy ly van a megfejtésben?</p><a href="szonyomozo.html">Nyomozni kezdek</a></article>
-<article class="game"><div class="game-top"><span class="symbol">🎄</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi betűmentő küldetés</h3><p>Válaszd ki a helyes j vagy ly betűt!</p><a href="mano_karacsony.html">Indulhat a küldetés!</a></article></div></section><section id="szovegertes"><h2>📚 Szövegértési játékok</h2><div class="games"><article class="game" data-id="mondatok" data-grade="2" data-skill="mondatértés">
+<section id="nyelvtan"><h2>🔤 Nyelvtani játékok</h2><div class="games"><article data-topic="maganhangzok" class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai – i vagy í?</h3><p>Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak.html">Indulhat a pakolás!</a></article>
+<article data-topic="maganhangzok" class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai – o vagy ó?</h3><p>Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak-oo.html">Indulhat a pakolás!</a></article>
+<article data-topic="maganhangzok" class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai – ö vagy ő?</h3><p>Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak-oe.html">Indulhat a pakolás!</a></article>
+<article data-topic="maganhangzok" class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai – u vagy ú?</h3><p>Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak-uu.html">Indulhat a pakolás!</a></article><article data-topic="maganhangzok" class="game"><div class="game-top"><span class="symbol">🧺</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli kosarai – ü vagy ű?</h3><p>Pakold a 12 mézeskalácsot a megfelelő kosárba!</p><a href="kosarak-ue.html">Indulhat a pakolás!</a></article><article data-topic="massalhangzok" class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi hibavadászat</h3><p>Helyes vagy hibás? Vizsgálj meg 12 szót!</p><a href="hibavadaszat.html">Megkeresem a hibákat</a></article>
+<article data-topic="massalhangzok" class="game"><div class="game-top"><span class="symbol">🎁</span><span class="level" data-level="Közepes">Közepes</span></div><h3>A két ajándékzsák</h3><p>Melyik zsákba kerül a szó? Válassz a j és az ly közül!</p><a href="ajandekzsak.html">Megtöltöm a zsákokat</a></article>
+<article data-topic="massalhangzok" class="game"><div class="game-top"><span class="symbol">🔎</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Téli szónyomozó</h3><p>Fejts meg 12 találós kérdést! J vagy ly van a megfejtésben?</p><a href="szonyomozo.html">Nyomozni kezdek</a></article>
+<article data-topic="massalhangzok" class="game"><div class="game-top"><span class="symbol">🎄</span><span class="level" data-level="Közepes">Közepes</span></div><h3>Karácsonyi betűmentő küldetés</h3><p>Válaszd ki a helyes j vagy ly betűt!</p><a href="mano_karacsony.html">Indulhat a küldetés!</a></article></div></section><section id="szovegertes"><h2>📚 Szövegértési játékok</h2><div class="games"><article data-topic="reszgyakorlatok" class="game" data-id="mondatok" data-grade="2" data-skill="mondatértés">
 <h3>Puszedli és az elveszett mondatrészek</h3>
 <div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div>
 <p>A szél összekeverte a mondatok végét. Mi történt Pillével, Dióval és Puszedlivel? Válaszd ki a hozzáillő befejezést!</p>
 <a data-level-link href="mondatok.html">Befejezem a mondatokat!</a>
 </article>
-<article class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli mézeskalácsot süt</h3><p>Egy rövid mese és öt kérdés. Vajon kinek készül a szív?</p><a href="mezeskalacs.html">Elolvasom a mesét</a></article><article class="game"><div class="game-top"><span class="symbol">⭐</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Puszedli és az eltűnt karácsonyi csillag</h3><p>Olvass, nyomozz és szerezd meg a csillagot! Három meserész, kilenc feladvány.</p><a href="karacsonyi_csillag.html">Indulhat a nyomozás!</a></article></div></section>
+<article data-topic="mesek" class="game"><div class="game-top"><span class="symbol">🍪</span><span class="level" data-level="Könnyű">Könnyű</span></div><h3>Puszedli mézeskalácsot süt</h3><p>Egy rövid mese és öt kérdés. Vajon kinek készül a szív?</p><a href="mezeskalacs.html">Elolvasom a mesét</a></article><article data-topic="mesek" class="game"><div class="game-top"><span class="symbol">⭐</span><span class="level" data-level="Nehéz">Nehéz</span></div><h3>Puszedli és az eltűnt karácsonyi csillag</h3><p>Olvass, nyomozz és szerezd meg a csillagot! Három meserész, kilenc feladvány.</p><a href="karacsonyi_csillag.html">Indulhat a nyomozás!</a></article></div></section>
 <section id="olvasas"><h2>⚡ Olvasásfejlesztés</h2>
-<div class="games"><article class="game">
+<div class="games"><article data-topic="villamolvasas" class="game">
 <h3>Puszedli villámolvasása</h3>
 <div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div>
 <p>Figyeld meg a felvillanó szót, majd keresd meg három hasonló szó közül!</p>
 <a data-level-link href="villamolvasas.html">Indulhat az olvasás!</a>
-</article><article class="game" data-id="tinta" data-grade="2" data-skill="szófelismerés">
+</article><article data-topic="takarasos" class="game" data-id="tinta" data-grade="2" data-skill="szófelismerés">
 <h3>Puszedli és a kiömlött tinta</h3>
 <div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div>
 <p>Melyik szó bújik meg a tintafolt alatt? Figyeld meg az írott betűket, és válaszd ki a három szó közül a megfelelőt!</p>
 <a data-level-link href="tinta.html">Megfejtem a szavakat!</a>
-</article><article class="game" data-id="ho" data-grade="2" data-skill="szófelismerés">
+</article><article data-topic="takarasos" class="game" data-id="ho" data-grade="2" data-skill="szófelismerés">
 <h3>Puszedli és a behavazott szavak</h3>
 <div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div>
 <p>A hó betakarta a fatáblák egy részét. Felismered a szót a nyomtatott betűk látható részeiből?</p>
 <a data-level-link href="ho.html">Megfejtem a havas szavakat!</a>
 </article></div></section>
-<section id="iras"><h2>✍️ Írás</h2><div class="games"><article class="game" data-id="betumemoria" data-grade="2" data-skill="betűfelismerés"><h3>Puszedli betűmemóriája</h3><div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div><p>Fordíts fel két lapot! Keresd meg minden írott kisbetű nagybetűs párját!</p><a data-level-link href="betumemoria.html">Megkeresem a párokat!</a></article><article class="game" data-id="nagybetuparok" data-grade="2" data-skill="betűfelismerés"><h3>Puszedli nagybetűpárjai</h3><div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div><p>Fordíts fel két lapot! Keresd meg minden írott nagybetű nyomtatott párját!</p><a data-level-link href="nagybetuparok.html">Megkeresem a párokat!</a></article><article class="game" data-id="levelparok" data-grade="2" data-skill="írott szöveg olvasása"><h3>Csiling összekuszálódott levelei</h3><div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div><p>Kösd össze Csiling kézzel írt leveleit a nyomtatott párjukkal!</p><a data-level-link href="levelparok.html">Összekötöm a párokat!</a></article><article class="game" data-id="pillegyongy" data-grade="2" data-skill="névírás"><h3>Pille betűgyöngyei</h3><div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div><p>Fűzz névkarkötőt Pillével az írott betűgyöngyökből!</p><a data-level-link href="pillegyongy.html">Kezdem a gyöngyfűzést!</a></article></div></section>
+<section id="iras"><h2>✍️ Írás</h2><div class="games"><article data-topic="betuk" class="game" data-id="betumemoria" data-grade="2" data-skill="betűfelismerés"><h3>Puszedli betűmemóriája</h3><div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div><p>Fordíts fel két lapot! Keresd meg minden írott kisbetű nagybetűs párját!</p><a data-level-link href="betumemoria.html">Megkeresem a párokat!</a></article><article data-topic="betuk" class="game" data-id="nagybetuparok" data-grade="2" data-skill="betűfelismerés"><h3>Puszedli nagybetűpárjai</h3><div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div><p>Fordíts fel két lapot! Keresd meg minden írott nagybetű nyomtatott párját!</p><a data-level-link href="nagybetuparok.html">Megkeresem a párokat!</a></article><article data-topic="irottszavak" class="game" data-id="levelparok" data-grade="2" data-skill="írott szöveg olvasása"><h3>Csiling összekuszálódott levelei</h3><div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div><p>Kösd össze Csiling kézzel írt leveleit a nyomtatott párjukkal!</p><a data-level-link href="levelparok.html">Összekötöm a párokat!</a></article><article data-topic="betuk" class="game" data-id="pillegyongy" data-grade="2" data-skill="névírás"><h3>Pille betűgyöngyei</h3><div class="tags"><span class="level" data-level="Könnyű">Könnyű</span><span class="level" data-level="Közepes">Közepes</span><span class="level" data-level="Nehéz">Nehéz</span></div><p>Fűzz névkarkötőt Pillével az írott betűgyöngyökből!</p><a data-level-link href="pillegyongy.html">Kezdem a gyöngyfűzést!</a></article></div></section>
 <section id="logika">
 <h2>🔍 Logikai feladványok</h2>
 <div class="games">
@@ -170,7 +188,7 @@
   </div>
 </article>
 </div></section>
-</div><div data-page="nyomtathato" hidden><section id="nyomtathato"><h2>✏️ Nyomtatható feladatok</h2><div class="winter">
+</div></div></div><div data-page="nyomtathato" hidden><section id="nyomtathato"><h2>✏️ Nyomtatható feladatok</h2><div class="winter">
 <h3>Téli szövegértés · 10 színező</h3>
 <p>Olvasd el a történetet, majd színezd ki a képet az olvasottak szerint! A képre koppintva megnyithatod a feladatlapot.</p>
 <div class="paper-actions"><a href="szinezok/tel-tiz.pdf" download data-sheet="tel">Mind a tíz letöltése (PDF, 15,8 MB)</a></div>
@@ -263,36 +281,63 @@
 <p>A Manó Tanoda ötletgazdája és pedagógiai tartalmának összeállítója Csúcs Adrienn. A fejlesztéshez és az illusztrációk elkészítéséhez mesterséges intelligenciát is használtam.</p>
 <h2>Otthon és az iskolában</h2><p>A Manó Tanoda ingyenesen elérhető játékait otthon és az iskolában egyaránt használhatjátok, tanórán ki is vetíthetitek. A feladatlapokat saját tanuláshoz és osztályotoknak kinyomtathatjátok. Kérlek, hagyjátok rajtuk a forrásmegjelölést.</p>
 <h2>Megosztás</h2><p>Ha ajánlanád a játékokat, oszd meg <a href="https://kastelymano.github.io/Man-Tanoda-jatektar/">a Manó Tanoda linkjét</a>. A tartalmak más oldalon való közzétételéhez, átdolgozásához, értékesítéséhez vagy a figurák más kiadványban történő felhasználásához kérj <a href="#kapcsolat">előzetes írásbeli engedélyt</a>. Ez nem érinti a jogszabályban megengedett szabad felhasználást.</p><details><summary>Hogyan számoljuk a látogatásokat?</summary>Naponta összesítjük a belépéseket, az oldalmegnyitásokat és a játékok befejezését és a PDF-letöltési gombokra kattintásokat eszköztípus szerint. A méréshez nem használunk sütit vagy látogatói azonosítót. A ChatGPT Sites (Cloudflare) a kérés továbbításakor technikai adatokat, például IP-címet kezelhet. A statisztikában csak összesített darabszámokat tárolunk. A böngésző DNT vagy GPC jelzésével a mérés kikapcsolható.</details></section></div><footer>© 2026 Manó Tanoda · Csúcs Adrienn – Adri néni<br><a href="#feltetelek">Felhasználási feltételek és látogatottság</a> · <a href="#kapcsolat">Kapcsolat</a></footer>
-<script src="manok.js"></script><script src="otthon.js?v=5"></script></main><script>
+<script src="manok.js"></script><script src="otthon.js?v=7"></script></main><script>
 (() => {
   const panel = document.querySelector('#levels');
   const buttons = panel.querySelectorAll('button');
-  const cards = document.querySelectorAll('.game');
-  function selectLevel(level) {
-    let count = 0;
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.level === level));
-    }
-    for (const card of cards) {
-      const levels = Array.from(card.querySelectorAll('.level'), tag => tag.dataset.level);
-      card.hidden = !!level && !levels.includes(level);
-      const link = card.querySelector('[data-level-link]');
-      if (link) link.hash = level ? 'szint=' + (levels.indexOf(level) + 1) : '';
-      if (!card.hidden) count++;
-    }
-    for (const group of document.querySelectorAll('.games')) {
-      const section = group.closest('section');
-      section.hidden = !group.querySelector('.game:not([hidden])');
-      const link = document.querySelector('nav a[href="#' + section.id + '"]');
-      if (link) link.hidden = section.hidden;
-    }
-    panel.querySelector('output').textContent = count + ' játék közül választhatsz.';
+  const area=document.querySelector('[data-page="jatektar"]')
+  const sections=[...area.querySelectorAll('section')]
+  const titles={nyelvtan:'Nyelvtan',iras:'Írás',szovegertes:'Szövegértés',olvasas:'Olvasásfejlesztés',logika:'Logikai feladványok',maganhangzok:'Magánhangzók',massalhangzok:'Mássalhangzók'}
+  const el=id=>document.getElementById(id)
+  const shelf=el('shelf'),browse=el('browse')
+  function reveal(open){
+    area.classList.toggle('reveal',open)
+    browse.setAttribute('aria-expanded',String(open))
   }
-  for (const button of buttons) {
-    button.addEventListener('click', () => selectLevel(button.dataset.level));
+  browse.onclick=()=>{reveal(true);shelf.querySelector('summary').focus()}
+  shelf.onclick=e=>{if(e.target.closest('a'))reveal(false)}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&area.classList.contains('reveal')){reveal(false);browse.focus()}})
+  document.addEventListener('click',e=>{if(!shelf.contains(e.target)&&e.target!==browse)reveal(false)})
+  function selectLevel(level){
+    let count=0
+    for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.level===level))
+    for(const card of area.querySelectorAll('.game')){
+      const levels=Array.from(card.querySelectorAll('.level'),tag=>tag.dataset.level)
+      card.hidden=card.closest('section').hidden || (card.dataset.topic && card.dataset.topic!==location.hash.slice(1)) || !!level&&!levels.includes(level)
+      const link=card.querySelector('[data-level-link]')
+      if(link)link.hash=level&&!card.hidden?'szint='+(levels.indexOf(level)+1):''
+      if(!card.hidden)count++
+    }
+    panel.querySelector('output').textContent=count===1?'1 játék vár rád.':count+' játék közül választhatsz.'
   }
-  selectLevel('');
-  panel.hidden = false;
+  for(const button of buttons)button.onclick=()=>selectLevel(button.dataset.level)
+  window.showLibrary=id=>{
+    const groups={mesek:'szovegertes',reszgyakorlatok:'szovegertes',maganhangzok:'nyelvtan',massalhangzok:'nyelvtan',villamolvasas:'olvasas',takarasos:'olvasas',betuk:'iras',irottszavak:'iras'}
+    const topic=Object.hasOwn(groups,id)
+    if(topic)titles[id]=shelf.querySelector('a[href="#'+id+'"]').textContent
+    const group=topic?groups[id]:id
+    const list=topic||id==='logika'
+    reveal(false)
+    area.classList.toggle('landing',!list)
+    el('grammar').open=group==='nyelvtan'
+    for(const k of ['olvasas','iras','szovegertes'])el('menu-'+k).open=group===k
+    el('cons').open=id==='massalhangzok'
+    for(const a of shelf.querySelectorAll('a'))a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')
+    el('greet').hidden=list
+    el('topicBanner').hidden=!list
+    area.dataset.subject=group
+    const buddy=el('buddy')
+    const guide={nyelvtan:0,iras:4,szovegertes:8,olvasas:2,logika:5}[group]
+    if(list)manoKep(buddy,guide)
+
+    el('trail').textContent=topic?titles[group]+(id==='massalhangzok'?'  ›  Mássalhangzók':''):''
+    el('heading').textContent=id==='massalhangzok'?'j és ly':titles[id]
+    for(const section of sections)section.hidden=!list||section.id!==group
+    const tags=[...area.querySelectorAll('section:not([hidden]) .game')].filter(c=>!topic||c.dataset.topic===id).flatMap(c=>Array.from(c.querySelectorAll('.level'),t=>t.dataset.level))
+    panel.hidden=!list||new Set(tags).size<2
+    for(const button of buttons)button.hidden=!!button.dataset.level&&!tags.includes(button.dataset.level)
+    selectLevel('')
+  }
 })();
 </script><script>
 (() => {

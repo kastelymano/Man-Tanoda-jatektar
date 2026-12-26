@@ -96,3 +96,77 @@ main{padding:0 12px}
 @media(max-width:980px){.paths a:last-child{grid-column:1/-1}}
 #olvasas .tags,#szovegertes .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .paths a:last-child{grid-column:auto}.paths a[href="#iras"]{background:#ffdfdf;color:#803440}.paths a[href="#logika"]{background:#e1eaf7;color:#284669}.paths a:last-child{background:#f8eab9;color:#6b461b}@media(min-width:981px){.paths{grid-template-columns:repeat(6,minmax(0,1fr))}}#iras .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+[data-page="jatektar"] section>h2{display:none}
+#heading,#choices,#topics{text-align:center}
+#heading{font:700 clamp(28px,6vw,42px) Georgia;color:#195449;margin:18px auto 10px}
+#trail a{display:inline-block;text-decoration:none;color:#165047;padding:9px 14px;background:#e4eedf;border-radius:20px;font-weight:bold}
+#choices .paths,.topicRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px auto}
+#choices .paths a{flex-direction:column;text-align:center;padding:20px 4px;font-size:clamp(16px,3vw,22px)}
+.topicRow a{background:#e2eef9;color:#214e72;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;text-decoration:none;gap:14px;padding:26px 8px;border-radius:24px;box-shadow:0 4px #25443920}
+.topicRow a+a{background:#fce5cc;color:#804123}
+.topicRow strong{font:bold clamp(22px,4vw,29px) Georgia}
+.topicRow b{font-size:16px}
+.topicRow a:hover{outline:2px solid currentColor}
+@media(max-width:620px){.topicRow{grid-template-columns:1fr}.topicRow a{padding:18px 5px;gap:9px}#choices .paths{gap:9px}}
+.library{display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;align-items:start;min-height:55vh}
+#shelf{background:#fffcf6;border:1px solid #e8dac0;border-radius:20px;padding:12px;position:sticky;top:10px;max-height:94dvh;overflow:auto;box-shadow:0 6px 18px #48320c0b}
+.shelfTitle{font:bold 24px Georgia;color:#204e42;margin:4px 8px 10px;padding-bottom:12px;border-bottom:1px solid #ecdfc7}
+#shelf a,#shelf summary{display:flex;align-items:center;text-align:left;gap:8px;cursor:pointer;font:650 16px/1.25 system-ui;text-decoration:none;padding:9px 7px;min-height:45px;color:#24564c;border-radius:11px;list-style:none}
+#shelf summary::-webkit-details-marker{display:none}
+#shelf summary:after{content:'›';font:24px/1 Georgia;margin-left:auto}
+#shelf details[open]>summary:after{transform:rotate(90deg)}
+#shelf i{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#ffeac4;font:bold 17px Georgia}
+#shelf>a:nth-of-type(2n) i{background:#fce0d4}
+#shelf>a:nth-of-type(odd) i{background:#e2ebfb}
+#shelf details[open]>summary,#shelf :is(summary,a):hover{background:#e7f1df}
+#shelf .branch{margin:4px 0 6px 18px;border-left:2px solid #d6e0cb;padding-left:9px}
+#shelf .branch :is(a,summary){font-size:15px;min-height:43px}
+#shelf a[aria-current]{background:#18594d;color:white}
+#greet{padding:36px 0;text-align:center}
+#greet img{width:min(220px,50%)}
+#content #heading,#content #trail{text-align:left;margin:6px 0 12px;color:#195449}
+#content #trail{font-size:15px;font-weight:600}
+#content #levels{text-align:left;margin:12px 0}
+#content #levels div{justify-content:start}
+#content #levels h2{font:600 17px system-ui;text-align:left}
+#content .games{padding:0;border:none;background:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+#browse{display:none}
+@media(max-width:800px){
+.library{display:block;min-height:0}
+#shelf,#greet,.landing #content{display:none}
+.landing #shelf{display:block;position:static;max-height:none;max-width:440px;margin:auto}
+#browse{display:block;background:#e4eedf;color:#195449;font:bold 16px system-ui;border:none;border-radius:14px;padding:11px 16px;margin:0 0 15px}
+.reveal #shelf{display:block;position:fixed;z-index:10;inset:0 auto 0 0;width:min(84vw,315px);max-height:100dvh;border-radius:0 18px 18px 0;box-shadow:0 0 0 100vw #243e3859}
+.reveal:before{content:'';position:fixed;inset:0;z-index:9}
+#content #heading{font-size:28px}
+}
+.library{--tint:#e1f1dc;--deep:#215c42;--accent:#70a95e}
+#menu-olvasas,[data-subject=olvasas] #content{--tint:#ede4fb;--deep:#603d82;--accent:#ae83d6}
+#menu-szovegertes,[data-subject=szovegertes] #content{--tint:#ffe4ce;--deep:#893e22;--accent:#ed9258}
+#menu-iras,[data-subject=iras] #content{--tint:#ffe1e7;--deep:#87344c;--accent:#db7891}
+#shelf>[href="#logika"],[data-subject=logika] #content{--tint:#ddecfc;--deep:#23547d;--accent:#6a9dd3}
+#shelf>[href="#nyomtathato"]{--tint:#ffefb9;--deep:#714914;--accent:#edb744}
+#shelf{padding:10px;background:#fffdf6}
+.shelfTitle{display:flex;align-items:center;gap:8px;position:relative;margin:0 0 10px;padding:2px 6px 6px;font-size:26px}
+.shelfTitle img{height:61px;width:61px;object-fit:contain}
+.shelfTitle span{color:#eaa122;font-size:21px;transform:translateY(-9px);text-shadow:9px 16px #f7ce77}
+#shelf>a,#shelf>details>summary{margin-top:7px;background:var(--tint);color:var(--deep);border-left:4px solid var(--accent);padding:7px 5px;font-size:15px}
+#shelf a i,#shelf summary i{background:#fffc;border-radius:50%;font-size:17px}
+#shelf i.abc{font:bold 12px Georgia;color:#ad4229;transform:rotate(-9deg)}
+#shelf .branch{border-color:#b4d7a8}
+#shelf .branch a:before,#cons>summary:before{content:'✦';color:#dc931b;font-size:16px}
+#shelf .branch a[aria-current]:before{color:#ffdc81}
+#shelf>a[aria-current]{background:var(--deep);color:white}
+#shelf>a:hover,#shelf>details>summary:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+#topicBanner{display:flex;align-items:center;justify-content:space-between;border-radius:20px;padding:0 13px 0 20px;background:linear-gradient(100deg,var(--tint),#fffefa);border:1px solid var(--tint);margin:0 0 14px}
+#content #heading,#content #trail{color:var(--deep);margin:6px 0}
+#content #heading{font-size:clamp(23px,3vw,34px)}
+#buddy{position:relative;flex:none;width:66px;aspect-ratio:3/4}
+#buddy:before{content:'✦';color:#e99920;position:absolute;left:-9px;top:15%;text-shadow:-7px 28px #ffcd67,69px -10px #fac361}
+#content .game{background:#fffdf8;border:1px solid #e6d7bd;border-top:5px solid var(--accent);box-shadow:0 4px 0 #87612613}
+#content .game h3{color:var(--deep)}
+#content .game a{background:var(--deep);color:white}
+#greet{background:radial-gradient(ellipse at center,#ffeabe,transparent 71%);color:#205847}
+@media(max-width:800px){#topicBanner{padding:0 8px 0 12px}#buddy{width:53px}#content #trail{font-size:13px}#shelf>a,#shelf>details>summary{font-size:16px}}
+
+#shelf>details .branch{border-color:var(--accent)}#shelf>details .branch a[aria-current]{background:var(--deep)}

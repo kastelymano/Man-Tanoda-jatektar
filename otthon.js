@@ -26,15 +26,15 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)});
  function route(){
  const id=location.hash.slice(1);
- const category=['nyelvtan','szovegertes','olvasas','iras','logika'].includes(id);
+ const category=['nyelvtan','szovegertes','olvasas','iras','logika','maganhangzok','massalhangzok','villamolvasas','takarasos','betuk','irottszavak','mesek','reszgyakorlatok'].includes(id);
  const pages=[...document.querySelectorAll('[data-page]')];
  const page=category?'jatektar':pages.some(p=>p.dataset.page===id)?id:'kezdolap';
  pages.forEach(p=>p.hidden=p.dataset.page!==page);
  links.querySelectorAll('a').forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  expand(false);
  if(page!=='kezdolap')stopGreeting();
- if(category&&document.getElementById(id).hidden)document.querySelector('#levels button').click();
- if(category)document.getElementById(id).scrollIntoView();else window.scrollTo(0,0);
+ if(page==='jatektar')window.showLibrary(id);
+ window.scrollTo(0,0);
  }
  window.addEventListener('hashchange',route);
  window.addEventListener('DOMContentLoaded',route);

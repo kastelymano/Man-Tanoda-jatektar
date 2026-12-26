@@ -1,0 +1,191 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Puszedli lufipukkasztója · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#debc864d 1px,transparent 1.5px) 0 0/18px 18px,#fbf0d9;color:#543318;font:18px/1.4 system-ui;text-align:center}nav,main{width:min(94%,760px);margin:auto}nav{display:flex;align-items:center;justify-content:space-between;font:bold 21px Georgia;color:#155746;padding:5px 0}#hangkapcsolo{margin:0!important}
+main{background:#fffcf4;border:2px solid #deb473;border-radius:26px;padding:clamp(12px,3vw,26px);box-shadow:0 6px #b67a43}
+h1{font:bold clamp(24px,5.4vw,40px)/1.12 Georgia;color:#184f45;margin:6px auto 13px;text-wrap:balance}small{font:bold 13px system-ui;color:#91522c;letter-spacing:1.3px}
+.guide{display:flex;align-items:center;justify-content:center;max-width:510px;margin:auto}.guide .elf{width:32%;position:relative}.guide .elf img{display:block;width:100%}
+p{margin:10px auto}.guide p{background:#fff1cf;border-radius:18px;padding:12px;text-align:left;border:1px solid #e8be77;font-size:clamp(16px,3vw,19px);flex:1}
+button{color:white;background:#15614f;border:2px solid transparent;border-radius:18px;cursor:pointer;font:700 18px system-ui;min-height:48px;padding:11px 16px;touch-action:manipulation}button:enabled:hover{filter:brightness(.94)}button:focus-visible{outline:4px solid #4075c4}
+.paper{position:relative;border-radius:11px;background:linear-gradient(90deg,transparent 7%,#da797756 7%,#da797756 7.3%,transparent 7.3%),#fffffb;box-shadow:0 3px 0 #e7d2ab,0 6px 12px #92642321;border:1px solid #ddc69b;margin:14px auto;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+.stack{display:flex;justify-content:center;gap:10px;margin:12px auto}.stack button{flex:1;color:#283866;background:#edf2ff;border-color:#b9c9e6;padding:10px 6px}.stack span{display:block;font:normal 15px system-ui;margin-top:3px}
+#answers button{font:bold clamp(22px,3.8vw,30px) Arial;background:#fff2d6;color:#4b301c;border-color:#deb473}
+#answers .yes{border-color:#128245;background:#dff4e3}#answers .no{border-color:#cb3030;background:#ffe5de}
+#status{font-weight:bold}#change{background:none;color:#70432c;text-decoration:underline;font-size:16px}footer{margin:20px auto;font-size:14px}progress{width:95%;height:12px;accent-color:#196552}#step{font-weight:bold;color:#684624}#end img{width:140px}[hidden]{display:none!important}
+@media(max-width:620px){.stack{flex-direction:column;gap:8px}#levels button{display:flex;align-items:center;justify-content:space-between;padding:8px 15px}#answers button{font-size:24px}.paper{margin:12px auto}canvas{min-height:116px}h1{margin-top:5px}}
+#answers{flex-direction:column}
+#answers button{text-align:left;font:600 clamp(17px,3vw,21px)/1.3 system-ui;padding:12px 16px}
+#answers button:disabled{opacity:1}
+#answers button.no{text-decoration:line-through}
+#sentence{border-radius:15px;padding:18px 12px;background:repeating-linear-gradient(#fff 0 29px,#dcebf0 29px 30px);box-shadow:0 3px 0 #ddc69b;border:1px solid #e2c99b;font:600 clamp(19px,3vw,23px)/30px system-ui;color:#203e58;text-align:left}
+#tail{color:#086342;background:#d8f6db}#tail:empty:before{content:' …';color:#955119}
+#status:empty{display:none}#status{font-size:16px}
+#levels button{background:#e1f2e9;color:#164f43;border-color:#9bcebc}
+#levels button:nth-child(2){background:#fff0c7;color:#714115;border-color:#e9bf6b}
+#levels button:nth-child(3){background:#eee6fa;color:#56367e;border-color:#c8b1e1}
+h1{font-size:clamp(23px,5vw,36px)}
+
+dialog:has(.gift),#panel:has(.gift){text-align:center;background:linear-gradient(#fff0cc,#fffdf5);padding:14px}
+dialog:has(.gift){max-height:94dvh;width:min(94vw,440px);font-size:17px}
+.gift{position:relative;width:100%;height:174px;overflow:hidden;isolation:isolate}
+.gift>*{position:absolute;left:50%}
+.gift i{top:43%;color:#db8309;font:24px/1 Georgia;transform:translate(-50%,-50%) translate(var(--x),var(--y));animation:burst 1s calc(.48s + var(--d)) backwards}
+.gift i:nth-child(3n){color:#ba472a;font-size:17px}
+.gift i:nth-child(4n){color:#318069}
+.parcel,.lid{border:2px solid #852a19;background:linear-gradient(90deg,#bd3927,#e45335 39%,#ffcf51 39% 61%,#e45335 61%,#bd3927);box-shadow:inset 0 -5px #86201140}
+.parcel{width:102px;height:55px;bottom:6px;margin-left:-51px;border-radius:4px 4px 12px 12px}
+.lid{width:116px;height:21px;bottom:55px;margin-left:-58px;border-radius:6px;transform:translate(78px,22px) rotate(60deg);animation:openBox 1s both}
+.lid:before,.lid:after{content:'';position:absolute;width:24px;height:14px;border:6px solid #eba521;background:#fff0bd;bottom:100%;border-radius:60% 60% 0 60%;left:20px;transform:rotate(12deg)}
+.lid:after{left:54px;transform:scaleX(-1) rotate(12deg)}
+.gift+h2{font-size:clamp(23px,5vw,29px);margin:4px 0 8px;outline:none}
+.ribbon{display:inline-block;background:#ffe19a;padding:4px 14px;border-radius:18px;color:#69330b}
+.ribbon+p{margin:8px 0;line-height:1.35}
+dialog:has(.gift) button{padding:9px;margin:9px auto;min-height:44px}
+@keyframes openBox{0%,30%{transform:none}15%{transform:rotate(-5deg)}65%{transform:translate(68px,-58px) rotate(32deg)}100%{transform:translate(78px,22px) rotate(60deg)}}
+@keyframes burst{0%{transform:translate(-50%,35px) scale(0)}70%{transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(1.3) rotate(145deg)}}
+@media(prefers-reduced-motion:reduce){.gift>*{animation:none}}
+.gift{height:214px}
+.gift .elf{width:166px;bottom:48px;margin-left:-83px;transform-origin:50% 100%}
+.gift .lid{bottom:59px}
+@media(prefers-reduced-motion:no-preference){
+ .gift .elf{animation:surprise .85s .45s backwards}
+ @keyframes surprise{
+  0%{transform:translateY(25px) scale(.12)}
+  60%{transform:translateY(-4px) scale(1)}
+  80%{transform:translateY(5px) scale(.98)}
+  100%{transform:none}
+ }
+}
+ #sound{display:block;width:auto;min-width:0;margin:6px auto;padding:9px 16px;min-height:44px;background:#fff7dd;color:#503416;border:2px solid #bf8d47;border-radius:26px;font:bold 16px system-ui;cursor:pointer}
+#sound{margin:0}.line{display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.line button{color:#70432c;background:none;text-decoration:underline;font-size:16px;padding:4px}
+.go{background:#15614f}
+#note{font-size:16px;font-weight:bold;margin:10px auto;color:#a43422}#note.ok{color:#10664a}
+#panel{font-size:17px}
+#panel button{display:block;margin:10px auto;min-width:80%}
+@media(max-height:700px){.gift{zoom:.77}}
+
+.sky{isolation:isolate;position:relative;overflow:hidden;border:2px solid #deb473;border-radius:20px;margin:10px auto;background:linear-gradient(#a6dff8,#e8faff 85%);display:grid;grid-template-columns:repeat(3,1fr);align-content:space-evenly;justify-items:center;min-height:clamp(245px,44svh,410px);padding:16px 3px 28px;row-gap:36px}
+.sky.four{grid-template-columns:repeat(2,1fr);padding-inline:7%}
+.sky:before,.sky:after{content:'';position:absolute;z-index:-1;background:#fff9;top:24%;left:-22px;width:108px;height:24px;border-radius:30px;box-shadow:18px -20px 0 -3px #fff9,-20px -9px 0 #fff8,180px 95px 0 #ffffff60}
+.sky:after{left:auto;right:-15px;top:76%;transform:scaleX(-1)}
+.ball{position:relative;width:min(87%,15svh,131px);aspect-ratio: .86;min-height:0;padding:0;border-radius:50% 50% 49% 49% / 44% 44% 57% 57%;border:1px solid #733b3730;background:radial-gradient(ellipse 10% 12% at 29% 19%,#fffe,transparent),radial-gradient(ellipse at 42% 34%,#ffffffa6,transparent 65%),var(--c);box-shadow:inset -5px -9px 10px #78312128,inset 4px 3px 8px #fff8,0 6px 6px #36719221;color:#34211a;font:700 clamp(26px,7vw,41px) system-ui;animation:float 3s ease-in-out infinite alternate;animation-delay:var(--d);touch-action:manipulation}
+.ball:before{content:'';position:absolute;top:99%;left:calc(50% - 6px);border-bottom:8px solid var(--c);border-inline:6px solid transparent}
+.ball:after{content:'';position:absolute;top:calc(100% + 6px);left:48%;height:19px;width:7px;border-left:1.5px solid #765742;border-radius:50%;transform:rotate(12deg)}
+.ball:disabled{opacity:1;cursor:default;animation-play-state:paused}
+.ball.pop{animation:pop .32s ease-out forwards}
+.ball.right{outline:4px solid #14754a}
+.ball.wrong{outline:4px solid #bf3030}
+.burst{position:absolute;width:9px;height:9px;background:var(--c);border-radius:3px;pointer-events:none;animation:burstOut .53s ease-out forwards}
+@keyframes burstOut{to{transform:translate(var(--x),var(--y)) rotate(225deg);opacity:0}}
+@keyframes float{from{transform:translateY(-7px) rotate(-2deg)}to{transform:translateY(7px) rotate(2deg)}}
+@keyframes pop{40%{transform:scale(1.13)}to{transform:scale(.04);opacity:0}}
+#feedback{font:bold 18px system-ui;min-height:48px;display:flex;justify-content:center;align-items:center;gap:8px}
+#feedback b{font-size:35px}
+#change{display:block;margin:auto}
+#step{font-size:18px}
+@media(max-height:500px){.ball{width:min(85%,78px)}.sky{min-height:150px;grid-template-columns:repeat(6,1fr)}.sky.four{grid-template-columns:repeat(4,1fr)}.sky.three{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.ball,.ball.pop,.burst{animation:none}.burst{display:none}}
+
+.sky{display:block;height:clamp(315px,calc(100svh - 310px),530px);padding:0;min-height:0;touch-action:manipulation}
+.sky .ball{position:absolute;animation:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.sky .ball.pop{animation:pop .28s forwards;pointer-events:none}
+.sky .ball.wrong{opacity:.55}
+.sky .ball:after{height:12px}
+.sky.paused:after{content:'Szünet';inset:0;display:grid;place-items:center;transform:none;width:auto;height:auto;z-index:3;border-radius:0;font:bold 26px Georgia;color:#155746;background:#fff9e8dd}
+@media(max-height:500px){.sky{height:58svh}body:has(.sky) nav,body:has(.sky) h1{display:none}main{padding:5px}.sky{margin:4px auto}}
+@media(prefers-reduced-motion:reduce){.sky .ball.pop{animation:none;visibility:hidden}}
+</style>
+<nav><a style="color:inherit;font-size:18px" href="index.html#massalhangzok">‹ Játéktár</a><button id="sound">🔊 Hang be</button></nav><main></main><footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer>
+<script src="meres.js"></script><script src="ajandek.js"></script><script>
+const $=s=>document.querySelector(s),main=$('main'),sounds=['varazspalca-suhintasa.wav','visszafordulo-varazslat.wav'].map(x=>new Audio(x))
+let enabled=true
+$('#sound').onclick=()=>{enabled=!enabled;$('#sound').textContent=enabled?'🔊 Hang be':'🔇 Hang ki';sounds.forEach(a=>a.pause())}
+function play(i){sounds.forEach(a=>a.pause());if(enabled){sounds[i].currentTime=0;sounds[i].play().catch(()=>{})}}
+const vowels=[...'aáeéiíoóöőuúüű'],single=[...'bcdfghjklmnprstvz'],double='cs dz gy ly ny sz ty zs'.split(' ')
+const colors=['#ff958d','#ffcd57','#84deae','#c5a6fa','#72c9fc','#ffa9d7']
+function mix(xs){
+ const a=xs.slice()
+ for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+
+let sky,frame,points,errors,paused,last,clock,bag=[],slots=[],done
+const goal=20
+function nextLetter(){
+ if(!bag.length)bag=mix([...mix([...single,...double,'dzs']).slice(0,6),...mix(vowels).slice(0,5)])
+ return bag.pop()
+}
+function start(){
+ cancelAnimationFrame(frame)
+ points=errors=clock=0;paused=done=false;last=performance.now();bag=[]
+ main.innerHTML='<h1>Puszedli lufipukkasztója</h1><b>Pukkaszd ki a mássalhangzós lufikat!</b><div class="sky"></div><div class="line"><span id="step">⭐ 0 / 20</span><button id="pause" onclick="pause()">Szünet</button></div><div id="feedback" role="status"></div>'
+ sky=$('.sky');layout();scrollTo(0,0);frame=requestAnimationFrame(move)
+}
+function layout(){
+ if(!sky?.isConnected||done)return
+ sky.replaceChildren();slots=[]
+ const w=sky.clientWidth,h=sky.clientHeight,rows=h<300?2:h<385?3:4
+ const size=Math.floor(Math.min(104,(h/rows-24)*.86,w/3.6))
+ const count=Math.floor((w+size)/(size*1.52))
+ for(let i=0;i<rows;i++){
+  const speed=(w+size)/(5.3+Math.random()*1.9)
+  for(let j=0;j<count;j++){
+   let b=document.createElement('button')
+   b.className='ball';b.style.width=size+'px';b.style.fontSize=Math.min(36,size*.36)+'px'
+   let a={b,x:(j+.35+(i%2)*.45+Math.random()*.1)*(w+size)/count-size,y:(i+.5)*h/rows-size/.86/2-5,phase:Math.random()*6.28,speed}
+   b.onpointerdown=e=>{if(e.button===0)hit(a)}
+   b.onclick=e=>{if(!e.detail)hit(a)}
+   slots.push(a);sky.append(b);fill(a)
+  }
+ }
+}
+function fill(a){
+ a.used=false;a.b.disabled=false;a.b.className='ball';a.b.textContent=nextLetter()
+ a.b.style.setProperty('--c',colors[Math.floor(Math.random()*colors.length)])
+}
+function move(t){
+ if(done||paused)return
+ const dt=Math.max(0,Math.min(.045,(t-last)/1000));last=t;clock+=dt
+ const w=sky.clientWidth
+ for(const a of slots){
+  a.x+=a.speed*dt
+  if(a.x>w){a.x-=w+a.b.offsetWidth;fill(a)}
+  a.b.style.left=a.x+'px';a.b.style.top=a.y+Math.sin(clock*2.7+a.phase)*6+'px'
+ }
+ frame=requestAnimationFrame(move)
+}
+function pause(){
+ if(done)return
+ paused=!paused;$('#pause').textContent=paused?'Folytatás':'Szünet'
+ sky.classList.toggle('paused',paused)
+ if(!paused){last=performance.now();frame=requestAnimationFrame(move)}else cancelAnimationFrame(frame)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused&&!done)pause()})
+window.addEventListener('resize',layout)
+function hit(a){
+ if(a.used||paused||done)return
+ const b=a.b,l=b.textContent,ok=!vowels.includes(l)
+ b.disabled=a.used=true;play(ok?0:1)
+ if(ok){
+  points++;b.classList.add('pop')
+  for(let i=0;i<14;i++){
+   const c=document.createElement('span'),angle=i*Math.PI/7
+   c.className='burst'
+   c.style.cssText='left:'+(b.offsetLeft+b.offsetWidth/2)+'px;top:'+(b.offsetTop+b.offsetHeight/2)+'px;--c:'+colors[i%6]+';--x:'+Math.cos(angle)*52+'px;--y:'+Math.sin(angle)*52+'px'
+   sky.append(c);setTimeout(()=>c.remove(),600)
+  }
+ }else{errors++;b.classList.add('wrong')}
+ $('#step').textContent='⭐ '+points+' / '+goal
+ $('#feedback').style.color=ok?'#116230':'#ac2626'
+ $('#feedback').innerHTML=ok?'<b>✓</b> '+l+' – mássalhangzó':'<b>✕</b> '+l+' – magánhangzó'
+ if(points===goal){
+  done=true;window.tanodaBefejezes?.();$('#pause').disabled=true
+  setTimeout(()=>{
+   main.innerHTML='<section id="panel">'+ajandek('⭐','A lufipukkasztás mestere','20 mássalhangzós lufit pukkasztottál ki!',errors?'Téves koppintások száma: '+errors:'Hibátlanul játszottál!')+'<button onclick="start()">Még egy kör</button></section>'
+   scrollTo(0,0)
+  },760)
+ }
+}
+start()
+</script></html>

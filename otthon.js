@@ -24,18 +24,64 @@
  menu.onclick=()=>expand(!links.classList.contains('expanded'));
  links.onclick=()=>expand(false);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)});
- function route(){
- const id=location.hash.slice(1);
- const category=['nyelvtan','szovegertes','olvasas','iras','logika','maganhangzok','massalhangzok','villamolvasas','takarasos','betuk','irottszavak','mesek','reszgyakorlatok'].includes(id);
- const pages=[...document.querySelectorAll('[data-page]')];
- const page=category?'jatektar':pages.some(p=>p.dataset.page===id)?id:'kezdolap';
- pages.forEach(p=>p.hidden=p.dataset.page!==page);
- links.querySelectorAll('a').forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- expand(false);
- if(page!=='kezdolap')stopGreeting();
- if(page==='jatektar')window.showLibrary(id);
- window.scrollTo(0,0);
+ const grid=document.querySelector('.paths'),cards=[...grid.children]
+ const games=document.querySelector('[data-page="jatektar"]'),printables=document.querySelector('[data-page="nyomtathato"]')
+ const drawer=document.createElement('div'),topics=document.createElement('div')
+ drawer.id='drawer'; topics.id='topics'; drawer.hidden=true
+ grid.append(drawer);drawer.append(topics,games,printables)
+ const groups={nyelvtan:['maganhangzok','massalhangzok'],szovegertes:['mesek','reszgyakorlatok'],olvasas:['villamolvasas','takarasos'],iras:['betuk','irottszavak'],logika:[],nyomtathato:[]}
+ let current
+ function position(){
+  if(!current)return
+  const cols=matchMedia('(min-width:981px)').matches?6:2
+  drawer.style.gridRow=2+Math.floor(cards.indexOf(current)/cols)
  }
+ window.addEventListener('resize',position)
+ function route(){
+ const id=location.hash.slice(1)
+ const group=Object.keys(groups).find(g=>g===id||groups[g].includes(id))
+ current=cards.find(a=>a.hash==='#'+group)
+ const library=current||id==='jatektar'
+ const pages=[...document.querySelectorAll('main>[data-page]')]
+ const page=!library&&pages.some(p=>p.dataset.page===id)?id:'kezdolap'
+ pages.forEach(p=>p.hidden=p.dataset.page!==page)
+ links.querySelectorAll('a').forEach(a=>a.hash==='#'+(library?'jatektar':page)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+ expand(false);stopGreeting()
+ cards.forEach(a=>{a.setAttribute('aria-expanded',a===current);a.setAttribute('aria-controls','drawer')})
+ drawer.hidden=!current
+ if(current){
+  position()
+  const style=getComputedStyle(current)
+  drawer.style.setProperty('--wash',style.backgroundColor)
+  drawer.style.setProperty('--ink',style.color)
+  games.hidden=group==='nyomtathato';printables.hidden=!games.hidden
+  if(!games.hidden)window.showLibrary(id)
+  topics.replaceChildren(...groups[group].map(key=>{
+   const a=document.createElement('a')
+   a.href='#'+key
+   a.textContent=key==='massalhangzok'?'Mássalhangzók · j és ly':document.querySelector('#shelf a[href="#'+key+'"]').textContent
+   if(key===id)a.setAttribute('aria-current','true')
+   return a
+  }))
+ }
+ if(library){
+  const target=current||document.querySelector('.heading')
+  const box=target.getBoundingClientRect()
+  if(!current||box.top<0||box.bottom+150>innerHeight)window.scrollBy(0,box.top-18)
+ }else window.scrollTo(0,0)
+ }
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]')
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return
+  const id=a.hash.slice(1)
+  if(id!=='jatektar'&&!Object.keys(groups).some(k=>k===id||groups[k].includes(id)))return
+  e.preventDefault()
+  const closing=a===current,top=a.getBoundingClientRect().top
+  history.pushState(null,'',closing?'#jatektar':a.hash)
+  route()
+  if(closing)window.scrollBy(0,a.getBoundingClientRect().top-top)
+  else if(topics.contains(a)||a.parentNode===null)drawer.scrollIntoView({block:'start'})
+ })
  window.addEventListener('hashchange',route);
  window.addEventListener('DOMContentLoaded',route);
 })();

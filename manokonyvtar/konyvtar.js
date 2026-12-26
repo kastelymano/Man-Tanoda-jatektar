@@ -1,6 +1,6 @@
 const stage=document.querySelector('#stage'),back=document.querySelector('#back')
 const shelves={reszgyakorlatok:'Szövegértési gyakorlatok',mesek:'Mesék és történetek'}
-const art={} // Az eredeti képfájlok helye: outside, inside, cover
+const art={outside:'bejarat.png',inside:'belso.png',cover:'borito.png'}
 const pictures={'mondatok.html':'puszedli.png','mezeskalacs.html':'konyha.webp','karacsonyi_csillag.html':'csillag-1.webp'}
 const catalog=fetch('../index.html').then(async response=>{
  if(!response.ok)throw Error()
@@ -36,7 +36,7 @@ function scene(inside){
  const title=el('h1',inside?'Melyik polcról választasz?':'Manókönyvtár')
  stage.append(title,nav)
  img.onload=()=>title.replaceWith(box)
- if(inside?art.inside:art.outside)img.src=inside?art.inside:art.outside
+ img.src=inside?art.inside:art.outside
 }
 function shelf(key,books){
  const list=el('div','','books')
@@ -58,13 +58,12 @@ function shelf(key,books){
   a.append(el('small',book.levels),el('strong','Kinyitom →','read'))
   list.append(a)
  }
- if(art.cover)cover.src=art.cover
+ cover.src=art.cover
  if(!list.children.length)list.append(el('p','A könyvek most nem töltődtek be. Frissítsd az oldalt!'))
 }
 function render(books){
  const [key,file]=location.hash.slice(1).split('/')
  const book=books.find(b=>b.file===file&&b.topic===key)
- document.body.dataset.view=key
  stage.replaceChildren()
  back.hidden=!key
  back.href=book?'#'+key:key==='terem'?'#':'#terem'
@@ -90,27 +89,3 @@ catalog.then(books=>{
  window.addEventListener('hashchange',()=>render(books))
  render(books)
 })
-
-// A próba során a kiválasztott képek csak ebben a böngészőfülben láthatók.
-function localPictures(books){
- const controls=el('details')
- controls.append(el('summary','Kipróbálom a saját képeimmel'))
- controls.append(el('p','A képek a készülékeden maradnak. A választás az oldal újratöltéséig érvényes.'))
- for(const [key,name] of Object.entries({outside:'Bejárat',inside:'Könyvespolcok',cover:'Könyvborító'})){
-  const label=el('label',name)
-  const input=el('input')
-  input.type='file'
-  input.accept='image/png,image/jpeg,image/webp'
-  input.onchange=()=>{
-   const file=input.files[0]
-   if(!file)return
-   if(art[key]?.startsWith('blob:'))URL.revokeObjectURL(art[key])
-   art[key]=URL.createObjectURL(file)
-   render(books)
-  }
-  label.append(input)
-  controls.append(label)
- }
- document.body.append(controls)
-}
-if(!art.outside)catalog.then(localPictures)

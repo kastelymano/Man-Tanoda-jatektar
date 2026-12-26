@@ -39,3 +39,27 @@
  window.addEventListener('hashchange',route);
  window.addEventListener('DOMContentLoaded',route);
 })();
+;(()=>{
+ const star=document.getElementById('wish'),scene=star.parentElement
+ function glow(x,y,size){
+  const spark=document.createElement('span')
+  spark.className='dust'
+  spark.setAttribute('aria-hidden','true')
+  spark.textContent='✦'
+  spark.style.cssText='left:'+x+'%;top:'+y+'%;--size:'+size+'px;--delay:-'+Math.random()*5+'s'
+  scene.append(spark)
+  return spark
+ }
+ for(const p of [[8,23,17],[18,10,26],[4,84,21],[14,75,13],[89,48,18],[95,58,25],[91,89,16]])glow(...p)
+ star.onclick=()=>{
+  if(scene.querySelector('.burstStar'))return
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+  for(let i=0;i<24;i++){
+   const t=i/23,x=86-82*t,y=63-58*Math.sin(Math.PI*t)+6*Math.sin(i*2)
+   const s=glow(x,y,12+Math.random()*16)
+   s.classList.add('burstStar')
+   if(!still)s.animate([{left:'77%',top:'73%',opacity:0},{opacity:1,offset:.35},{left:x+'%',top:y+'%',opacity:0,transform:'rotate(180deg)'}],{duration:1100,delay:35*i,fill:'both'})
+   setTimeout(()=>s.remove(),still?1600:1120+i*35)
+  }
+ }
+})()

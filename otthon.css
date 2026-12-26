@@ -170,3 +170,33 @@ main{padding:0 12px}
 @media(max-width:800px){#topicBanner{padding:0 8px 0 12px}#buddy{width:53px}#content #trail{font-size:13px}#shelf>a,#shelf>details>summary{font-size:16px}}
 
 #shelf>details .branch{border-color:var(--accent)}#shelf>details .branch a[aria-current]{background:var(--deep)}
+
+.hero.winter{display:flex;justify-content:space-evenly;align-items:center;background:radial-gradient(circle at 74% 48%,#fffef2,#ffedc2 38%,#fff5dc 80%);padding:0;border:1px solid #edcd93;box-shadow:0 6px 0 #f7e6be;margin-bottom:26px}
+.hero.winter .welcomeText{width:53%;padding:28px 0 28px 3%;background:none}
+.winter h1{font-size:clamp(38px,4.7vw,56px);margin:14px 0}
+.winter p{font-size:18px;max-width:460px;margin:12px 0 18px}
+.winter #listen{background:#155846;color:white;padding:13px 22px;font-size:17px}
+.meet{display:block;color:#175746;font-weight:bold;margin-top:18px;text-underline-offset:4px}
+.winter .magic{position:relative;width:38%;max-width:390px;aspect-ratio:1}
+.magic img{position:relative;width:100%;display:block}
+.magic:before{content:"";position:absolute;inset:8% -3%;border:2px dashed #e6b45888;transform:rotate(-25deg);border-radius:50%;background:radial-gradient(#ffda79,transparent 71%)}
+.magic #wish{position:absolute;left:77%;top:73%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;background:radial-gradient(#fff9bb99,transparent 70%);border:none;cursor:pointer;border-radius:50%;padding:0}
+.dust{position:absolute;font-size:var(--size);color:#e7950a;text-shadow:0 0 6px white,0 0 12px gold;pointer-events:none;line-height:1}
+@media(prefers-reduced-motion:no-preference){
+.dust:not(.burstStar),#wish:after{animation:shine 2s var(--delay,0s) infinite alternate}
+@keyframes shine{from{opacity:.3;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}}
+#wish:after{content:"✦";color:white;font-size:clamp(21px,3vw,40px);display:block;text-shadow:0 0 12px yellow}
+@media(max-width:800px){
+.hero.winter{flex-direction:column-reverse;text-align:center;padding-top:10px}
+.hero.winter .welcomeText{width:100%;padding:10px 14px 19px}
+.winter .magic{width:min(60%,240px)}
+.winter h1 br{display:none}
+.winter h1{font-size:30px;margin:8px auto}
+.winter p{font-size:16px;margin:8px auto 10px;line-height:1.4}
+.meet{margin-top:13px;font-size:15px}}
+.winter+.heading{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px auto 14px}
+.winter+.heading:before,.winter+.heading:after{content:"✦";font-size:19px;color:#d59322}
+.paths a[href="#nyelvtan"]{background:#e1f1dc;color:#215c42}
+.paths a[href="#iras"]{background:#ffe1e7;color:#87344c}
+.paths a[href="#olvasas"]{background:#ede4fb;color:#603d82}
+.winter .magic #wish{box-shadow:none;background:radial-gradient(#fff9bb99,transparent 70%);border:0}

@@ -111,3 +111,19 @@ catalog.then(books=>{
  window.addEventListener('hashchange',()=>render(books))
  render(books)
 })
+stage.addEventListener('click',event=>{
+ const spot=event.target.closest('.spot')
+ if(!spot||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const r=spot.getBoundingClientRect()
+ const x=event.detail?event.clientX:r.left+r.width/2
+ const y=event.detail?event.clientY:r.top+r.height*.7
+ for(let i=0;i<8;i++){
+  const star=el('span','✦','spark')
+  star.setAttribute('aria-hidden','true')
+  star.style.left=x-10+'px'
+  star.style.top=y-10+'px'
+  document.body.append(star)
+  const angle=i*Math.PI/4,distance=i%2?42:66
+  star.animate([{transform:'scale(.4)'},{opacity:1,offset:.3},{opacity:0,transform:'translate('+Math.cos(angle)*distance+'px,'+Math.sin(angle)*distance+'px) scale(.8)'}],{duration:480}).onfinish=()=>star.remove()
+ }
+})

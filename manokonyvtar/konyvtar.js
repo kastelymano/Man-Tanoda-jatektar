@@ -24,23 +24,42 @@ function link(hash,text,cls){
 }
 function scene(inside){
  const options=inside?Object.entries(shelves):[['terem','Belépek a könyvtárba']]
- const nav=el('nav'),box=el('div','','scene'),img=new Image()
+ const box=el('div','','scene'),img=new Image()
  img.alt=inside?'A Manókönyvtár két könyvespolca':'A Manókönyvtár nyitott ajtaja'
  box.append(img)
  options.forEach(([key,label],i)=>{
   const a=link(key,'','spot '+(inside?i?'right':'left':'door'))
   a.setAttribute('aria-label',label)
   box.append(a)
-  nav.append(link(key,label,'choice'))
+
  })
  const title=el('h1',inside?'Melyik polcról választasz?':'Manókönyvtár')
- stage.append(title,nav)
+ stage.append(title)
+ img.onerror=()=>options.forEach(([key,label])=>stage.append(link(key,label,'choice')))
  img.onload=()=>title.replaceWith(box)
  img.src=inside?art.inside:art.outside
 }
-function shelf(key,books){
+function shelf(key,books,origin){
  const list=el('div','','books')
- stage.append(el('h1',shelves[key]),list)
+ const desk=el('div','','desk'),volume=el('div','','volume')
+ volume.append(el('h1',shelves[key]),list)
+ desk.append(volume)
+ stage.append(desk)
+ if(origin&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const front=el('div','','front')
+  front.setAttribute('aria-hidden','true')
+  front.append(el('b',shelves[key]))
+  const portrait=new Image()
+  portrait.src='../puszedli.png'
+  portrait.alt=''
+  front.append(portrait)
+  desk.append(front)
+  front.style.setProperty('--x',origin.x-innerWidth/2+'px')
+  front.style.setProperty('--y',origin.y-(innerHeight+64)/2+'px')
+  front.style.setProperty('--turn',key==='mesek'?'60deg':'-60deg')
+  front.onanimationend=()=>front.remove()
+  volume.classList.add('opening')
+ }
  const cover=new Image()
  cover.onload=()=>{
   list.style.setProperty('--cover','url("'+art.cover+'")')
@@ -64,10 +83,13 @@ function shelf(key,books){
 function render(books){
  const [key,file]=location.hash.slice(1).split('/')
  const book=books.find(b=>b.file===file&&b.topic===key)
+ const target=stage.querySelector('.spot[href="#'+(key==='mesek'?'mesek':'reszgyakorlatok')+'"]')
+ const rect=target?.getBoundingClientRect()
+ const origin=rect&&{x:rect.left+rect.width/2,y:rect.top+rect.height*.62}
  stage.replaceChildren()
  back.hidden=!key
  back.href=book?'#'+key:key==='terem'?'#':'#terem'
- back.textContent=book?'← A könyvekhez':key==='terem'?'← Kijárat':'← A polcokhoz'
+ back.textContent=book?'← A könyvhöz':key==='terem'?'← Kijárat':'← A polcokhoz'
  if(book){
   const frame=el('iframe')
   frame.title=book.title
@@ -80,7 +102,7 @@ function render(books){
    })
   }
   stage.append(frame)
- }else if(Object.hasOwn(shelves,key))shelf(key,books)
+ }else if(Object.hasOwn(shelves,key))shelf(key,books,origin)
  else scene(key==='terem')
  stage.focus()
  window.scrollTo(0,0)

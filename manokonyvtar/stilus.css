@@ -43,3 +43,31 @@ header:has([hidden]){justify-content:center}
 .cover .read{background:#582c12;color:#fff4d5;padding:1% 0;width:38%;border-radius:100px}
 .cover:focus-visible{outline-offset:-6px}
 @media(min-width:601px) and (orientation:landscape){.scene+nav{display:none}}
+main:has(.scene){min-height:calc(100dvh - 64px);display:grid;place-items:center;background:#392011}
+.scene{margin:auto}
+@media(orientation:portrait){
+main:has(.scene){background:radial-gradient(#a75f29,#391e10)}
+.scene:has(.door){width:100%}
+}
+.desk{position:relative;display:grid;place-items:center;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);background:linear-gradient(#301707ab,#301707ab),url(belso.png) center/cover;overflow:hidden;padding:18px 0;perspective:1600px}
+.volume{width:min(94%,1000px);background:linear-gradient(90deg,#ebd1a0,#fff7df 5%,#fff5dc 46%,#f4dfb9 49%,#b99364 50%,#f4dfb9 51%,#fff6de 54%,#fff8e6 95%,#ebd1a0);border:7px solid #783718;box-shadow:0 4px #e4b974,0 8px #733515,0 14px 36px #160903aa;border-radius:20px;padding:12px 0}
+.volume h1{font-size:clamp(23px,3vw,34px);background:#fff1ce;border:1px solid #cd9554;border-radius:28px;width:fit-content;padding:6px 20px;margin:6px auto 16px}
+.books{gap:26px;margin:6px auto 12px}
+.volume .book{width:min(44%,51dvh,370px)}
+.volume:has(.book:only-child){max-width:510px;background:#fff2d6}
+.volume .book:only-child{width:min(92%,54dvh,365px)}
+.front{position:absolute;top:calc(50dvh - 32px);left:50%;width:min(78vw,52dvh,420px);aspect-ratio:1102/1428;background:url(borito.png) center/contain no-repeat;pointer-events:none;transform-origin:left center;animation:fly 1.45s both;container-type:inline-size;border-radius:7%;box-shadow:0 6px 0 #76300e,0 16px 34px #220e06aa}
+.front>*{position:absolute;left:54%;transform:translate(-50%,-50%);width:62%;top:24%;font-size:6.5cqw;line-height:1.04}
+.front img{top:54%;height:36%;object-fit:contain}
+@keyframes fly{
+0%{transform:translate(var(--x),var(--y)) scale(.08) rotateY(var(--turn)) translate(-50%,-50%);opacity:.2}
+40%,60%{transform:translate(-50%,-50%) rotateY(0);opacity:1}
+90%,100%{transform:translate(-50%,-50%) rotateY(-135deg);opacity:0}}
+.opening{animation:openBook 1.45s both}
+@keyframes openBook{0%,56%{opacity:0;transform:scale(.48,.82)}80%{opacity:1}100%{opacity:1;transform:none}}
+@media(max-width:680px){
+.volume{background:#fff2d6}
+.volume .book{width:min(92%,340px)}
+.books{gap:15px}
+}
+@media(orientation:landscape) and (max-height:650px){.volume .book,.volume .book:only-child{width:min(42%,235px)}}

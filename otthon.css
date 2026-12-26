@@ -216,6 +216,3 @@ main{padding:0 12px}
 #topics a[aria-current],#topics a:hover{background:var(--ink);color:white}
 @media(max-width:600px){#topics a{width:100%}#drawer{padding:9px}}
 @media(prefers-reduced-motion:no-preference){#drawer:not([hidden]){animation:unfold .22s ease-out}@keyframes unfold{from{opacity:0;transform:translateY(-7px)}}}
-.paths>a[aria-expanded=true]{grid-column:1/-1;flex-direction:row;gap:12px;padding:10px;font-size:19px}
-.allSubjects{display:block;width:fit-content;margin:0 auto 12px;color:#195449;font:bold 16px Georgia;padding:10px 15px;border-radius:20px;background:#fff0ce;text-decoration:none}
-.allSubjects:hover{text-decoration:underline}

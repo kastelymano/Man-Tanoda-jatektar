@@ -25,6 +25,11 @@
  links.onclick=()=>expand(false);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)});
  const grid=document.querySelector('.paths'),cards=[...grid.children]
+ const back=document.createElement('a')
+ back.href='#jatektar'
+ back.className='allSubjects'
+ back.textContent='← Összes kategória'
+ grid.before(back)
  const games=document.querySelector('[data-page="jatektar"]'),printables=document.querySelector('[data-page="nyomtathato"]')
  const drawer=document.createElement('div'),topics=document.createElement('div')
  drawer.id='drawer'; topics.id='topics'; drawer.hidden=true
@@ -33,8 +38,7 @@
  let current
  function position(){
   if(!current)return
-  const cols=matchMedia('(min-width:981px)').matches?6:2
-  drawer.style.gridRow=2+Math.floor(cards.indexOf(current)/cols)
+   drawer.style.gridRow=2
  }
  window.addEventListener('resize',position)
  function route(){
@@ -47,7 +51,8 @@
  pages.forEach(p=>p.hidden=p.dataset.page!==page)
  links.querySelectorAll('a').forEach(a=>a.hash==='#'+(library?'jatektar':page)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
  expand(false);stopGreeting()
- cards.forEach(a=>{a.setAttribute('aria-expanded',a===current);a.setAttribute('aria-controls','drawer')})
+ back.hidden=!current
+ cards.forEach(a=>{a.hidden=!!current&&a!==current;a.setAttribute('aria-expanded',a===current);a.setAttribute('aria-controls','drawer')})
  drawer.hidden=!current
  if(current){
   position()
@@ -67,7 +72,7 @@
  if(library){
   const target=current||document.querySelector('.heading')
   const box=target.getBoundingClientRect()
-  if(!current||box.top<0||box.bottom+150>innerHeight)window.scrollBy(0,box.top-18)
+  if(!current||box.top<55||box.bottom+150>innerHeight)window.scrollBy(0,box.top-55)
  }else window.scrollTo(0,0)
  }
  document.addEventListener('click',e=>{
@@ -76,10 +81,10 @@
   const id=a.hash.slice(1)
   if(id!=='jatektar'&&!Object.keys(groups).some(k=>k===id||groups[k].includes(id)))return
   e.preventDefault()
-  const closing=a===current,top=a.getBoundingClientRect().top
+  const closing=a===current
   history.pushState(null,'',closing?'#jatektar':a.hash)
   route()
-  if(closing)window.scrollBy(0,a.getBoundingClientRect().top-top)
+  if(closing)a.focus({preventScroll:true})
   else if(topics.contains(a)||a.parentNode===null)drawer.scrollIntoView({block:'start'})
  })
  window.addEventListener('hashchange',route);

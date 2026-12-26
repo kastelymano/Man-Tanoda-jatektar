@@ -21,12 +21,32 @@ function draw(){
  $('stem').textContent=stem;$('tail').textContent=$('status').textContent='';
  $('answers').replaceChildren();
  let mistakes=0,solved=false;
+ const retry=$('retry');
+ retry.hidden=true;
+ retry.onclick=()=>{
+  if(solved)return;
+  retry.hidden=true;
+  $('status').textContent='Olvasd el újra a mondatot, majd válassz befejezést!';
+  for(const answer of $('answers').children){
+   answer.disabled=false;
+   answer.className='';
+  }
+  $('sentence').scrollIntoView({block:'start'});
+  $('answers').firstElementChild.focus({preventScroll:true});
+ };
  for(const choice of mix([right,b,c])){
   const btn=document.createElement('button');btn.textContent=choice;
   btn.onclick=()=>{
    if(solved||btn.disabled)return;
    solved=choice===right;btn.disabled=true;btn.className=solved?'yes':'no';jel.sound(solved);
-   if(!solved){mistakes++;jel.mark($('status'),false,hint);return}
+   if(!solved){
+    mistakes++;
+    jel.mark($('status'),false,hint+' Válassz másik befejezést!');
+    retry.hidden=false;
+    $('status').scrollIntoView({block:'nearest'});
+    return
+   }
+   retry.hidden=true;
    if(!mistakes)score++;
    $('tail').textContent=' '+right;$('bar').value=pos+1;
    jel.mark($('status'),true,mistakes?'Most már összeillik!':'Elsőre sikerült!');
@@ -36,6 +56,7 @@ function draw(){
   };
   $('answers').append(btn)
  }
+
 }
 $('next').onclick=()=>{
  if($('next').hidden)return;

@@ -92,7 +92,7 @@ main.copying #msg em{display:inline-block;margin-bottom:5px}
 </style>
 <main><header><a href="index.html#iras">‹ Vissza az Íráshoz</a></header>
 <div class="intro"><div id="pille" role="img" aria-label="Pille"></div><div><h1>Pille betűgyöngyei</h1><span id="instruction">Segíts nekem névkarkötőt készíteni! Húzd a gyöngyöket a zsinórra a név betűinek sorrendjében!</span></div></div>
-<nav aria-label="Nehézség"><button>Könnyű<small>Rövid nevek</small></button><button>Közepes<small>Hosszú nevek</small></button><button>Nehéz<small>Névfejtés</small></button></nav>
+<nav aria-label="Nehézség"><button>Könnyű<small>Rövid nevek</small></button><button>Közepes<small>Plusz gyöngyök</small></button><button>Nehéz<small>Névfejtés</small></button></nav>
 <div class="stats"><span id="counter"></span><div id="dots"></div></div>
 <h2 id="target"></h2>
 <div id="cord"></div><div id="tray"></div>
@@ -196,10 +196,14 @@ function show(){
  const name=words[round.id]
  $('target').hidden=level===2
  $('target').textContent=level===2?'':name
- $('instruction').textContent=level===2?'Melyik keresztnév bújt el a gyöngyök között? Fűzd fel az összes gyöngyöt a helyes sorrendben!':originalInstruction
+ $('instruction').textContent=level===2?'Melyik keresztnév bújt el a gyöngyök között? Fűzd fel az összes gyöngyöt a helyes sorrendben!':level===1?'Fűzd fel a kiírt név betűit a zsinórra! Figyelj, két gyöngy kimarad!':originalInstruction
  parts=name.match(/dzs|cs|dz|gy|ly|ny|sz|ty|zs|./giu)
  slots=parts.map(()=>null)
  const pool=[...parts]
+ if(level===1){
+  const extra=mix([...'aábcdeéfghiíjklmnoóöőprstuúüűvz'].filter(l=>!name.toLowerCase().includes(l)))
+  pool.push(...extra.slice(0,2))
+ }
  mix(pool)
  if(level===2){
   // A nagybetű kiemelése után is maradjon rendezési feladat.

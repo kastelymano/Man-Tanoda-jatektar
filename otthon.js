@@ -30,6 +30,8 @@
  drawer.id='drawer'; topics.id='topics'; drawer.hidden=true
  grid.append(drawer);drawer.append(topics,games,printables)
  const groups={nyelvtan:['maganhangzok','massalhangzok'],szovegertes:['mesek','reszgyakorlatok'],olvasas:['villamolvasas','takarasos'],iras:['betuk','irottszavak'],logika:[],nyomtathato:[]}
+ const subtopics={massalhangzok:['j-ly']}
+ const parentOf=id=>Object.keys(subtopics).find(k=>subtopics[k].includes(id))||id
  let current
  function position(){
   if(!current)return
@@ -39,7 +41,7 @@
  window.addEventListener('resize',position)
  function route(){
  const id=location.hash.slice(1)
- const group=Object.keys(groups).find(g=>g===id||groups[g].includes(id))
+ const group=Object.keys(groups).find(g=>g===id||groups[g].includes(parentOf(id)))
  current=cards.find(a=>a.hash==='#'+group)
  const library=current||id==='jatektar'
  const pages=[...document.querySelectorAll('main>[data-page]')]
@@ -59,10 +61,24 @@
   topics.replaceChildren(...groups[group].map(key=>{
    const a=document.createElement('a')
    a.href='#'+key
-   a.textContent=key==='massalhangzok'?'Mássalhangzók · j és ly':document.querySelector('#shelf a[href="#'+key+'"]').textContent
-   if(key===id)a.setAttribute('aria-current','true')
+   a.textContent=key==='massalhangzok'?'Mássalhangzók':document.querySelector('#shelf a[href="#'+key+'"]').textContent
+   if(key===parentOf(id))a.setAttribute('aria-current','true')
+   if(subtopics[key]){
+    a.setAttribute('aria-expanded',key===parentOf(id))
+    if(key===parentOf(id))a.href='#'+group
+   }
    return a
   }))
+  const children=subtopics[parentOf(id)]
+  if(children){
+   const row=document.createElement('div')
+   row.className='subtopics'
+   for(const slug of children){
+    const link=document.querySelector('#shelf a[href="#'+slug+'"]').cloneNode(true)
+    row.append(link)
+   }
+   topics.append(row)
+  }
  }
  if(library){
   const target=current||document.querySelector('.heading')
@@ -74,7 +90,7 @@
   const a=e.target.closest('a[href^="#"]')
   if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return
   const id=a.hash.slice(1)
-  if(id!=='jatektar'&&!Object.keys(groups).some(k=>k===id||groups[k].includes(id)))return
+  if(id!=='jatektar'&&!Object.keys(groups).some(k=>k===id||groups[k].includes(parentOf(id))))return
   e.preventDefault()
   const closing=a===current,top=a.getBoundingClientRect().top
   history.pushState(null,'',closing?'#jatektar':a.hash)

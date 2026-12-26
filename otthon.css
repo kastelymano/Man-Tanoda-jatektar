@@ -216,3 +216,9 @@ main{padding:0 12px}
 #topics a[aria-current],#topics a:hover{background:var(--ink);color:white}
 @media(max-width:600px){#topics a{width:100%}#drawer{padding:9px}}
 @media(prefers-reduced-motion:no-preference){#drawer:not([hidden]){animation:unfold .22s ease-out}@keyframes unfold{from{opacity:0;transform:translateY(-7px)}}}
+#topics{flex-wrap:wrap}
+#topics a[aria-expanded]:after{content:'⌄';margin-left:auto}
+#topics a[aria-expanded=true]:after{transform:rotate(180deg)}
+.subtopics{width:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+#topics .subtopics a{border:1px solid #80b481}
+@media(max-width:600px){.subtopics{padding-left:12px;border-left:2px solid #98c490;margin-left:12px}}

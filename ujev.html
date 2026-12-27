@@ -138,7 +138,23 @@ nav button:enabled:hover{color:white}
 #dots .ok{background:#318359;border-color:#20653c}
 #dots .here{outline:2px solid #643815;outline-offset:2px}
 @media(max-width:440px){.pager,.nums{gap:3px}.pager button{min-width:0;padding:0;width:11vw;max-width:42px;font-size:16px}.nums button{flex:1}.pager>button{width:8vw}}
-</style><style>#choices.order button{padding:9px 10px 9px 47px;position:relative;font-size:18px;line-height:1.35}#choices.order em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;color:#124935}#choices.order .good{opacity:1}#choices.order .good em{font-size:0}#choices.order .good em::after{content:attr(data-step);font-size:20px}</style></head><body>
+</style><style>#choices.order button{padding:9px 10px 9px 47px;position:relative;font-size:18px;line-height:1.35}#choices.order em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;color:#124935}#choices.order .good{opacity:1}#choices.order .good em{font-size:0}#choices.order .good em::after{content:attr(data-step);font-size:20px}</style><style>
+#panel.sort #question{font:700 17px/1.35 system-ui}
+#panel.sort #piece{border:2px solid #dca35b;box-shadow:0 3px #dfba82;user-select:none;-webkit-user-select:none;line-height:1.35}
+#panel.sort #piece:before{content:'✦ ';color:#a75c10}
+#panel.sort #choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#panel.sort .choice{display:flex;flex-direction:column;text-align:center;align-items:stretch;min-height:130px;border:2px dashed #b57d3d;padding:6px;margin:0;background:#fff2cb;opacity:1;gap:6px}
+#panel.sort .choice+button{background:#f2eaff;border-color:#9673b5}
+#panel.sort .choice strong{font: bold 22px Georgia;padding:7px;border-radius:10px;background:#ffe19a}
+#panel.sort .choice+button strong{background:#e2d0fa;color:#573979}
+#panel.sort .choice.over{outline:4px solid #285781}
+#panel.sort .choice span{background:#fffdf6;padding:7px;border-radius:9px;font:16px/1.35 system-ui;overflow-wrap:anywhere}
+#panel.sort .choice span.latest{background:#d7eafa;border:1px solid #285781}
+#panel.sort .latest:before{content:'✓ ';color:#166441;font-weight:bold}
+#panel.sort .choice strong:only-child:after{content:'↓';display:block;position:relative;top:56px;height:0}
+#panel.sort #piece[hidden]{display:none}
+@media(max-width:550px){#panel.sort #piece{font-size:17px}#panel.sort #choices{gap:6px}#panel.sort .choice{padding:4px}}
+</style></head><body>
 <a href="https://kastelymano.github.io/Man-Tanoda-jatektar/#mesek">‹ Játéktár</a>
 <main><header><h1>Puszedli és az újévi kívánságok</h1><div id="scene" aria-hidden="true"></div></header>
 <article id="panel"></article>
@@ -169,7 +185,7 @@ class Kor {
   if(!this.last){this.pos++;draw();return}
   const missed=this.ids.filter((_,i)=>!this.answers[i]);
   if(!missed.length){
-   if(!this.finished)window.tanodaBefejezes?.();
+   if(!this.finished)panel.classList.remove('sort');window.tanodaBefejezes?.();
    this.finished=true;
    finish(this.result);return
   }
@@ -303,7 +319,7 @@ const levels=['Könnyű','Közepes','Nehéz'],titles=['Figyelmes olvasó','Csill
 const elfNames=['Puszedli','Samu','Lili','Misi','Pille','Dió','Zizi','Beni','Csiling']
 const elf=id=>'<i aria-hidden="true" class="storyElf '+(id===8?'c':'')+'" style="background-position:'+(id===8?'center bottom':id%4*100/3+'% '+(id>=4?100:0)+'%')+'"></i>'
 const ask=(q,k,a,b,...h)=>({q,k:0,a:[k,a,b],h,piece:'',type:'one'})
-const tf=(q,k,...h)=>({q,k,a:['Igaz','Hamis'],h,piece:'',type:'one'})
+const tf=(q,k,...h)=>({q:'Húzd az állítást a megfelelő oszlopba, vagy koppints az oszlopra!',k,a:['Igaz','Hamis'],h,piece:q,type:'sort'})
 const who=(piece,id,ids,h,q='Húzd a csillagot a megfelelő manóhoz, vagy koppints rá!')=>({piece,q,a:ids.map(i=>elf(i)+elfNames[i]),type:'elves',k:ids.indexOf(id),h})
 const star=(id,k,a,b,...h)=>ask('Melyik mondat illik '+elfNames[id]+' csillagára?',k,a,b,...h)
 const sets=[
@@ -355,7 +371,7 @@ for(const list of games)for(const task of list)if(task.type==='one'&&task.a.leng
  const n=Math.floor(Math.random()*3);task.a.splice(n,0,task.a.shift());task.k=n
 }
 let level,pos,t,done,selection,errors
-function menu(){
+function menu(){panel.classList.remove('sort')
  $('#scene').innerHTML=[1,4,0,8,2].map(elf).join('')
  $('#scene').style.display='flex'
  panel.innerHTML='<div id="story">'+prose()+'</div><h2>Indulhat a játék?</h2><nav>'+levels.map((x,i)=>'<button onclick="start('+i+')">'+x+'</button>').join('')+'</nav>'
@@ -382,7 +398,7 @@ function go(i){
  group=i;pos=groupIds().find(k=>!states[k].ok)??groupIds().at(-1);draw()
 }
 function replay(i){solo=true;states=games[level].map(()=>({ok:false,partial:[]}));group=i;pos=groupIds()[0];draw()}
-function chooseOne(){
+function chooseOne(){panel.classList.remove('sort')
  panel.innerHTML='<h2>Válassz egy feladatot!</h2><p>'+levels[level]+' · '+titles[level]+'</p><div class="tiles">'+topics[level].map((x,i)=>'<button onclick="replay('+i+')">'+(i+1)+'. '+x[0]+'</button>').join('')+'</div><div class="row"><button onclick="start(level)">Újrajátszom</button><button onclick="menu()">Szintválasztás</button></div>'
  scrollTo(0,0)
 }
@@ -400,6 +416,7 @@ function start(i){level=i;group=0;solo=false;states=games[i].map(()=>({ok:false,
 function draw(){
  done=false;selection=[];t=games[level][pos]
  const kind=t.type
+ panel.classList.toggle('sort',kind==='sort')
  panel.innerHTML='<div id="bar"><button class="link" onclick="menu()">‹ Szintváltás</button><button class="link" onclick="read(false)">📖 Újraolvasom</button></div><div id="progress">'+titles[level]+' · '+(pos+1)+' / '+games[level].length+'</div><div class="pager" id="pages"></div><div id="dots" role="img"></div><h2 id="question">'+t.q+'</h2><div id="piece">'+t.piece+'</div><div id="choices" class="'+(['elves','places','pair'].includes(kind)?'row':kind==='mitt'||kind==='multi'?'multi':kind==='map'?'map':kind==='order'?'order':'')+'">'+t.a.map((a,i)=>{
  let pic=''
  return '<button class="choice" onclick="pick('+i+')">'+pic+a+'</button>'
@@ -416,6 +433,10 @@ function draw(){
  })
  if(kind==='multi'&&selection.length)$('#check').hidden=false
  if(state.ok)win([t.k].flat(),true)
+ }
+ if(kind==='sort'&&!done){
+  columns()
+  drag($('#piece'))
  }
  if(t.piece&&kind==='elves')drag($('#piece'))
  scrollTo(0,0)
@@ -442,6 +463,23 @@ function pick(i){
  win([i])
 }
 function verify(){if(selection.slice().sort().join()===t.k.join())win(selection);else {selection=[];buttons().forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')});$('#check').hidden=true;read(true)}}
+function columns(){
+ const item=$('#piece')
+ item.hidden=done
+ if(done)$('#question').textContent='Így rendezted az állításokat.'
+ buttons().forEach((b,i)=>{
+  b.innerHTML='<strong>'+t.a[i]+'</strong>'
+  for(const n of groupIds()){
+   const task=games[level][n]
+   if(states[n].ok&&task.k===i){
+    const card=document.createElement('span')
+    card.textContent=task.piece
+    if(n===pos)card.className='latest'
+    b.append(card)
+   }
+  }
+ })
+}
 function win(ids,restore=false){
  {states[pos]={ok:true,partial:selection.slice()};pager()}
  done=true;if(!restore)jel.sound(true);buttons().forEach((b,i)=>{b.disabled=true;if(ids.includes(i))b.classList.add('good')})
@@ -450,6 +488,18 @@ function win(ids,restore=false){
  const last=states.every(x=>x.ok)
  $('#next').hidden=false;$('#next').textContent=solo&&complete(groupIds())?'Feladatot választok':last?'Megvan minden csillag!':'Tovább →'
  $('#next').insertAdjacentHTML('afterend','<button id="againOne" class="link" onclick="repeatOne()">A teljes feladat újra</button>')
+ if(t.type==='sort'){
+  columns()
+  if(!restore&&!complete(groupIds())){
+   const next=$('#next')
+   next.hidden=true
+   $('#againOne').hidden=true
+   setTimeout(()=>{if(next.isConnected)advance()},720)
+   return
+  }
+  $('#choices').before($('#feedback'),$('#next'))
+  return
+ }
  if(!restore)$('#next').scrollIntoView({block:'nearest'})
 }
 function read(wrong){
@@ -469,7 +519,8 @@ function advance(){
  const target=(group+n)%count
  if(!complete(topics[level][target][1]))return go(target)
  }
- window.tanodaBefejezes?.();panel.innerHTML=ajandek('⭐',titles[level],'Minden feladatot megoldottál! Boldog új évet!','Megoldott feladatok: '+count+' / '+count)+'<div class="row"><button onclick="start(level)">Újrajátszom</button><button onclick="chooseOne()">Feladatot választok</button><button onclick="menu()">Szintválasztás</button></div>';scrollTo(0,0)
+ panel.classList.remove('sort');window.tanodaBefejezes?.();panel.innerHTML=ajandek('⭐',titles[level],'Minden feladatot megoldottál! Boldog új évet!','Megoldott feladatok: '+count+' / '+count)+'<div class="row"><button onclick="start(level)">Újrajátszom</button><button onclick="chooseOne()">Feladatot választok</button><button onclick="menu()">Szintválasztás</button></div>';scrollTo(0,0)
 }
 menu()
+if(location.hash==="#igaz-hamis"){start(0);go(1)}
 </script><script src="meres.js"></script></body></html>

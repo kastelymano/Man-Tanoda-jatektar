@@ -154,6 +154,15 @@ nav button:enabled:hover{color:white}
 #panel.sort .choice strong:only-child:after{content:'↓';display:block;position:relative;top:56px;height:0}
 #panel.sort #piece[hidden]{display:none}
 @media(max-width:550px){#panel.sort #piece{font-size:17px}#panel.sort #choices{gap:6px}#panel.sort .choice{padding:4px}}
+</style><style>
+#pencil{position:sticky;top:0;z-index:3;padding:8px;background:#fff7e2;border-bottom:3px solid #774298}
+#pencil #question{margin:0 0 4px}
+#pencil small{display:block;color:#63348a;font-weight:bold;line-height:1.35}
+#choices.passage .choice{font:inherit;line-height:1.65;display:block;margin:6px 0;padding:6px 4px;background:transparent;color:inherit;border:0;box-shadow:none;border-radius:6px;opacity:1;scroll-margin-top:155px}
+#choices.passage .choice:enabled:hover{background:#f4ebff}
+#choices.passage .choice.good{background:#f4ebff}
+#choices.passage .good span{text-decoration:underline solid #7932aa 3px;text-underline-offset:4px}
+@media(max-height:460px){#pencil #question{font-size:17px}#pencil small{font-size:14px}}
 </style></head><body>
 <a href="https://kastelymano.github.io/Man-Tanoda-jatektar/#mesek">‹ Játéktár</a>
 <main><header><h1>Puszedli és az újévi kívánságok</h1><div id="scene" aria-hidden="true"></div></header>
@@ -365,6 +374,11 @@ star(4,'Jó lenne tavasszal együtt virágokat ültetni!','Tavasszal mindenkitő
 star(2,'Mindig gondosan megoldom az otthoni feladataimat.','Csak a kedvenc feladataimat készítem el.','Minden nap új feladatokat találok ki.',11),
 star(1,'De jó lenne, ha én is tudnék korcsolyázni!','Megtanítom Benit korcsolyázni.','Új korcsolyát szeretnék venni.',6,7),
 star(0,'Egy hét sem telik el úgy, hogy ne kedveskednék valakinek.','Minden héten szeretnék meglepetést kapni.','Évente egyszer mindenkit meglepek.',12,13)]]]]
+sets[2].push(['Keresd meg a mesében!',[
+ ['Mit kívánt Csiling az új évre?',4],
+ ['Mit fogadott meg Lili?',11],
+ ['Mivel magyarázta Csiling, hogy teljesült a kívánsága?',18]
+].map(([q,k])=>({q,k,a:story,h:[k],piece:'',type:'underline'}))])
 const games=sets.map(s=>s.flatMap(x=>x[1]))
 const topics=sets.map(s=>{let i=0;return s.map(([name,qs])=>[name,qs.map(()=>i++)])})
 for(const list of games)for(const task of list)if(task.type==='one'&&task.a.length===3){
@@ -421,6 +435,18 @@ function draw(){
  let pic=''
  return '<button class="choice" onclick="pick('+i+')">'+pic+a+'</button>'
  }).join('')+'</div><button id="check" hidden onclick="verify()">Ellenőrzöm</button><div id="feedback" role="status"></div><button id="next" hidden onclick="advance()">Tovább →</button>'
+ if(kind==='underline'){
+  const pencil=document.createElement('div')
+  pencil.id='pencil'
+  $('#question').before(pencil)
+  pencil.append($('#question'))
+  pencil.insertAdjacentHTML('beforeend','<small>Koppints a válaszra a mesében, hogy lilával aláhúzd!</small>')
+  $('#choices').classList.add('passage')
+  buttons().forEach((b,i)=>{
+   const [words,speaker]=story[i].split(' – ')
+   b.innerHTML='<span>'+words+'</span>'+(speaker?' – '+speaker:'')
+  })
+ }
  pager()
  if(solo){const back=$('#bar button');back.textContent='‹ Feladatok';back.onclick=chooseOne}
  const state=states[pos]
@@ -488,6 +514,13 @@ function win(ids,restore=false){
  const last=states.every(x=>x.ok)
  $('#next').hidden=false;$('#next').textContent=solo&&complete(groupIds())?'Feladatot választok':last?'Megvan minden csillag!':'Tovább →'
  $('#next').insertAdjacentHTML('afterend','<button id="againOne" class="link" onclick="repeatOne()">A teljes feladat újra</button>')
+ if(t.type==='underline'){
+  const answer=buttons()[t.k]
+  $('#pencil small').hidden=true
+  answer.after($('#feedback'),$('#next'),$('#againOne'))
+  requestAnimationFrame(()=>{if(answer.isConnected)answer.scrollIntoView({block:'center'})})
+  return
+ }
  if(t.type==='sort'){
   columns()
   if(!restore&&!complete(groupIds())){
@@ -522,5 +555,6 @@ function advance(){
  panel.classList.remove('sort');window.tanodaBefejezes?.();panel.innerHTML=ajandek('⭐',titles[level],'Minden feladatot megoldottál! Boldog új évet!','Megoldott feladatok: '+count+' / '+count)+'<div class="row"><button onclick="start(level)">Újrajátszom</button><button onclick="chooseOne()">Feladatot választok</button><button onclick="menu()">Szintválasztás</button></div>';scrollTo(0,0)
 }
 menu()
+if(location.hash==="#lila"){start(2);go(3)}
 if(location.hash==="#igaz-hamis"){start(0);go(1)}
 </script><script src="meres.js"></script></body></html>

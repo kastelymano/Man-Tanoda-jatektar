@@ -33,8 +33,8 @@ footer{justify-content:center;gap:16px}
 #msg{margin:14px auto 10px;font-weight:600;min-height:1.3em}
 @media(max-width:540px){body{font-size:14px}nav button{font-size:14px}.card{padding-inline:6px}.left{padding-inline:1px 5px}.right{padding-left:13px}.long .right{font-size:clamp(14px,4vw,18px)}#board{row-gap:12px}.hero{gap:4px}.hero h1{font-size:20px}.card{min-height:64px}#board:not(.long) canvas{max-height:68px}canvas{max-height:96px}.hero img{height:72px}header #hangkapcsolo{font-size:14px;padding:4px 10px}}
 @media(max-width:540px){.long canvas{max-height:82px}.long .card{min-height:84px}#board.long{row-gap:9px}}
-</style>
-<main><header><a href="index.html#irottszavak">‹ Írás</a></header>
+</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
+<main><header><a href="index.html#irottszavak">‹ Játéktár</a></header>
 <div class="hero"><img src="csiling.webp" alt="Csiling"><div><h1>Csiling összekuszálódott levelei</h1>A szél összekeverte a postát! Húzz vonalat minden levéltől a párjáig!</div></div>
 <nav><button>Könnyű<small>3 pár</small></button><button>Közepes<small>4 pár</small></button><button>Nehéz<small>4 mondatpár</small></button></nav>
 <div class="info"><span id="page"></span><span id="count"></span></div>
@@ -196,7 +196,7 @@ function check(){
  go.textContent='Következő levelek →';go.onclick=()=>{index++;draw()};return
  }
  $('msg').textContent=(missed.length?'':'⭐ ')+total+' párból '+(total-missed.length)+' sikerült.'
- if(!missed.length){window.tanodaBefejezes?.();go.textContent='Új leveleket kérek!';go.onclick=()=>begin(level);return}
+ if(!missed.length){window.tanodaBefejezes?.();unnep('A levelek mestere','Minden levelet célba juttattál!', $('msg').textContent);go.textContent='Új leveleket kérek!';go.onclick=()=>begin(level);return}
  go.textContent='Gyakorlom tovább'
  go.onclick=()=>{
  const pool=mix([...missed]);pages=[]

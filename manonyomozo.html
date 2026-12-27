@@ -52,7 +52,7 @@ li.mark{background:#ffedc0}
 dialog{max-width:min(90vw,440px);padding:24px;text-align:center;color:#573018;background:#fff7e2;border:3px solid #b87a34;border-radius:24px}
 dialog::backdrop{background:#30200dcc}
 dialog .sprite{width:125px;margin:auto}
-.medal{width:142px;margin:0 auto 15px;border:6px double #935419;border-radius:50%;overflow:hidden;background:radial-gradient(#fff4c2,#ffc24a);box-shadow:0 3px #935419}
+.medal:not(.gift){width:142px;margin:0 auto 15px;border:6px double #935419;border-radius:50%;overflow:hidden;background:radial-gradient(#fff4c2,#ffc24a);box-shadow:0 3px #935419}
 .medal b{display:block;color:#ffda70;background:#73401d;letter-spacing:5px;margin-top:-17px;position:relative;padding:2px 0 10px 4px}
 dialog button{margin:6px}
 @media(max-width:620px){
@@ -65,7 +65,7 @@ dialog button{margin:6px}
  li{gap:7px;padding:6px 0}li:before{width:25px;line-height:25px}
  .foot{font-size:16px}.foot button{width:100%}
 }
-</style>
+</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
 <main>
 <nav><a href="index.html#logika">‹ Játéktár</a><strong id="round"></strong><span id="score"></span></nav>
 <div class="board">
@@ -189,6 +189,7 @@ $('next').onclick=()=>{
   $('winner').textContent=['Ügyes nyomkereső','Szemfüles nyomozó','Mesterdetektív'][level]+' lettél!';
   $('result').textContent=progress.every(s=>s.round===2&&s.done)?'Mind a kilenc ügyet megoldottad! Puszedli büszke rád.':'Három ügy, három csillag! Köszönöm, hogy segítettél. Puszedli';
   $('advance').textContent=level<2?'Következő szint':'Vissza a manókhoz';
+  $('award').querySelector('.medal').outerHTML=ajandek('⭐','','','').split('<h2')[0].replace('class="gift"','class="gift medal"');
   $('award').showModal();return;
  }
  state.round++;state.miss.clear();state.done=false;draw();

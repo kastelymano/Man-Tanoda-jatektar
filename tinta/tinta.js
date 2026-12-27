@@ -107,7 +107,7 @@ function draw(){
   $('answers').append(b)
  }
 }
-$('next').onclick=()=>kor.advance(draw,result=>{save(level,{words:plan.words,round:(plan.round+1)%5});$('result').textContent=result;screen('end')});
+$('next').onclick=()=>kor.advance(draw,result=>{save(level,{words:plan.words,round:(plan.round+1)%5});$('celebrate').innerHTML=ajandek('⭐','A szófejtés mestere','Minden szót megfejtettél!',result);screen('end')});
 $('again').onclick=()=>start(level);
 $('change').onclick=()=>screen('home');
 document.querySelectorAll('#levels button').forEach((b,i)=>b.onclick=()=>start(i));

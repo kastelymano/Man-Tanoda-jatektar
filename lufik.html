@@ -95,12 +95,15 @@ dialog:has(.gift) button{padding:9px;margin:9px auto;min-height:44px}
 .sky.paused:after{content:'Szünet';inset:0;display:grid;place-items:center;transform:none;width:auto;height:auto;z-index:3;border-radius:0;font:bold 26px Georgia;color:#155746;background:#fff9e8dd}
 @media(max-height:500px){.sky{height:58svh}body:has(.sky) nav,body:has(.sky) h1{display:none}main{padding:5px}.sky{margin:4px auto}}
 @media(prefers-reduced-motion:reduce){.sky .ball.pop{animation:none;visibility:hidden}}
-</style>
+</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script>
 <nav><a style="color:inherit;font-size:18px" href="index.html#massalhangzok">‹ Játéktár</a><button id="sound">🔊 Hang be</button></nav><main></main><footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer>
 <script src="meres.js"></script><script src="ajandek.js"></script><script>
 const $=s=>document.querySelector(s),main=$('main'),sounds=['varazspalca-suhintasa.wav','visszafordulo-varazslat.wav'].map(x=>new Audio(x))
 let enabled=true
-$('#sound').onclick=()=>{enabled=!enabled;$('#sound').textContent=enabled?'🔊 Hang be':'🔇 Hang ki';sounds.forEach(a=>a.pause())}
+try{enabled=localStorage.getItem('manoEffects')!=='off'}catch{}
+function syncSound(){ $('#sound').setAttribute('aria-pressed',String(enabled));$('#sound').textContent=enabled?'🔊 Hang be':'🔇 Hang ki' }
+syncSound()
+$('#sound').onclick=()=>{enabled=!enabled;syncSound();try{localStorage.setItem('manoEffects',enabled?'on':'off')}catch{};sounds.forEach(a=>a.pause())}
 function play(i){sounds.forEach(a=>a.pause());if(enabled){sounds[i].currentTime=0;sounds[i].play().catch(()=>{})}}
 const vowels=[...'aáeéiíoóöőuúüű'],single=[...'bcdfghjklmnprstvz'],double='cs dz gy ly ny sz ty zs'.split(' ')
 const colors=['#ff958d','#ffcd57','#84deae','#c5a6fa','#72c9fc','#ffa9d7']

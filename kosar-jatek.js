@@ -58,7 +58,7 @@ function finish(){
   };
  }else{
   window.tanodaBefejezes?.();
-  dialog.innerHTML=ajandek('⭐','A kosarak mestere',round?'Most már mind a 12 szó sikerült!':'Minden szó elsőre sikerült!',result)+'<button>Újabb 12 szó</button><a href="index.html#nyelvtan">Játéktár</a>';
+  dialog.innerHTML=ajandek('⭐','A kosarak mestere',round?'Most már mind a 12 szó sikerült!':'Minden szó elsőre sikerült!',result)+'<button>Újabb 12 szó</button><a href="index.html#maganhangzok">Játéktár</a>';
   dialog.querySelector('button').onclick=reset;
  }
  dialog.showModal();

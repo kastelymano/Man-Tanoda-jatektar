@@ -1,0 +1,7 @@
+.tanodaBar{display:flex;align-items:center;justify-content:space-between;width:min(94%,760px);margin:auto;padding:5px 0}
+body a.tanodaBack[href]{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;background:transparent!important;color:#155746!important;box-shadow:none!important;border:0!important;padding:0 3px!important;font:700 18px Georgia!important;text-decoration:underline;white-space:nowrap;margin:0!important}
+body #hangkapcsolo,body #sound{background:#fff7dd!important;color:#503416!important;border:2px solid #bf8d47!important;font:700 16px system-ui!important;min-height:44px;border-radius:26px!important;padding:9px 16px!important;white-space:nowrap;box-shadow:none!important;margin:0!important}
+.top:has(#sound){flex-wrap:wrap;gap:4px}
+@media(max-width:400px){.top:has(#sound) #score{padding:6px 9px;font-size:16px}.top:has(#sound) #sound{padding-inline:9px!important}}
+.top:has(#sound) #score{order:1}
+.top:has(#sound) #sound{order:2}

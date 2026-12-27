@@ -58,7 +58,7 @@ nav button{font-size:15px;padding:4px}
 .manoface{display:block;flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;background:#ffedc8}
 .manoface .sprite,#list.many .manoface .sprite{width:150%;margin:-8% 0 0 -25%}
 @media(max-width:500px){.manoface{width:54px;height:54px}}
-</style></head>
+</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script></head>
 <body><main>
 <div id="intro"><a href="index.html#logika" style="color:inherit;display:block;padding:10px">‹ Játéktár</a>
 <img class="cover" src="konyha.webp" alt="Puszedli süteményt készít a karácsonyi konyhában">
@@ -190,6 +190,7 @@ function draw(){
     if(s.index===2&&!s.finished){
      s.finished=true;
      window.tanodaBefejezes?.();
+     unnep('Sütinyomozó','Mindhárom rejtélyt megfejtetted!','3 / 3');
     }
     solved();
     return;

@@ -62,7 +62,7 @@ $('next').onclick=()=>{
  if($('next').hidden)return;
  $('next').hidden=true;
  if(++pos<12)return draw();
- $('result').textContent='12 mondatból '+score+' sikerült elsőre.';
+ $('celebrate').innerHTML=ajandek('⭐','A mondatok mestere','Minden mondatot befejeztél!','12 mondatból '+score+' sikerült elsőre.');
  window.tanodaBefejezes?.();
  screen('end')
 };

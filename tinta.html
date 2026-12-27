@@ -13,7 +13,7 @@ canvas{display:block;width:100%;height:auto}
 #answers .yes{border-color:#128245;background:#dff4e3}#answers .no{border-color:#cb3030;background:#ffe5de}
 #status{font-weight:bold}#change{background:none;color:#70432c;text-decoration:underline;font-size:16px}footer{margin:20px auto;font-size:14px}progress{width:95%;height:12px;accent-color:#196552}#step{font-weight:bold;color:#684624}#end img{width:140px}[hidden]{display:none!important}
 @media(max-width:620px){.stack{flex-direction:column;gap:8px}#levels button{display:flex;align-items:center;justify-content:space-between;padding:8px 15px}#answers button{font-size:24px}.paper{margin:12px auto}canvas{min-height:116px}h1{margin-top:5px}}
-</style>
+</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
 <nav><a style="color:inherit;font-size:18px" href="index.html#takarasos">‹ Játéktár</a></nav><main><small>OLVASÁSFEJLESZTÉS · 2. OSZTÁLY</small>
 <h1>Puszedli és a kiömlött tinta</h1>
 <section id="home"><div class="guide"><div class="elf"><img src="tinta/puszedli.png" alt="Tintapöttyös Puszedli"></div><p>Jaj, felborult a tintásüvegem! Segítesz kitalálni, melyik szót írtam a papírra?</p></div>
@@ -23,6 +23,6 @@ canvas{display:block;width:100%;height:auto}
 <small>5 kör · Körönként 12 szó · Nincs időkorlát</small></section>
 <section id="play" hidden><div id="step"></div><progress id="bar"></progress><p id="prompt">Melyik szó bújik meg a tinta alatt?</p><div class="paper"><canvas id="sheet" width="1000" height="340" aria-label="A részben eltakart szó"></canvas></div>
 <div class="stack" id="answers"></div><p id="status" role="status"></p><button id="next" hidden></button></section>
-<section id="end" hidden><img src="tinta/puszedli.png" alt="Puszedli"><h2>⭐ Megfejtetted a szavaimat!</h2><p id="result"></p><button id="again">Még egy kör</button></section>
+<section id="end" hidden><div id="celebrate"></div><button id="again">Még egy kör</button></section>
 <button id="change" hidden>Másik szintet választok</button></main><footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer>
-<script src="meres.js"></script><script src="gyakorlas.js"></script><script src="tinta/szavak.js?v=5"></script><script src="tinta/tinta.js?v=5"></script></html>
+<script src="meres.js"></script><script src="gyakorlas.js"></script><script src="tinta/szavak.js?v=5"></script><script src="tinta/tinta.js?v=unnep1"></script></html>

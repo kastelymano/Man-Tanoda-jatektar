@@ -112,7 +112,7 @@ function finish(){
  const end=el(parts?'panel':'end');
  if(parts)el('progress').textContent='Mind a 9 kérdést megoldottad!';
  end.innerHTML=ajandek('⭐',parts?'Karácsonyi nyomozó':'A mézeskalácsos mese mestere','Minden kérdést megoldottál! Köszönöm, hogy velem olvastál.','Elsőre '+total+' kérdésből '+kor.first+' sikerült.')+
- '<p><button>Újraolvasom a mesét</button></p><a class="home" href="index.html#szovegertes">Játéktár</a>';
+ '<p><button>Újraolvasom a mesét</button></p><a class="home" href="index.html#mesek">Játéktár</a>';
  end.querySelector('button').onclick=()=>{try{sessionStorage.removeItem(storageKey)}catch{}location.reload()};
  if(parts)end.scrollIntoView();else screenFor('end');
 }

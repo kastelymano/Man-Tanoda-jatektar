@@ -11,7 +11,7 @@ function reward(g,result){
  const [icon,,title,description]=missions[g];
  const dialog=document.createElement('dialog');
  dialog.innerHTML=ajandek(icon,title,description,'⭐ '+result);
- for(const [text,fn] of [['Újrajátszom',begin],['Szógyűjtemény',list],['Játéktár',()=>location.href='index.html#nyelvtan']]){
+ for(const [text,fn] of [['Újrajátszom',begin],['Szógyűjtemény',list],['Játéktár',()=>location.href='index.html#j-ly']]){
   const button=document.createElement('button');
   button.textContent=text;
   button.onclick=()=>{dialog.close();fn()};

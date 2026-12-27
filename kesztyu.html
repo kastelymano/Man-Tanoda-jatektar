@@ -111,10 +111,29 @@ nav button:enabled:hover{color:white}
 #feedback:empty{display:none}#feedback{margin:8px auto}#next,#check{background:#15584c}#next[hidden],#check[hidden]{display:none}
 .mitt{display:block;margin:auto;width:min(27vw,122px)}
 #choices.multi{display:grid;grid-template-columns:1fr 1fr;gap:9px}.multi .choice{margin:0;padding:10px;font-size:18px;text-align:center}
-button.choice.selected{background:#d7eafa;border-color:#285781}
+#choices.multi button.choice.selected{background:#d7eafa;border-color:#285781}
 #piece{font-weight:bold;background:#fff2cf;padding:10px;border-radius:12px;margin:12px auto;touch-action:none;cursor:grab}
 #piece:empty{display:none}.row button.over{outline:4px solid #af7723}
 @media(max-width:550px){#panel{padding:10px}nav button,.row .choice,.multi .choice{font-size:16px}nav,.row,.map{gap:6px}.row .choice{padding:6px 2px}.map .choice{flex-basis:45%}#scene i{width:24vw}.map i{width:18vw}#bar{font-size:15px}}
+</style><style>
+#panel{touch-action:pan-y pinch-zoom}
+.pager{display:flex;align-items:center;gap:4px;margin:9px auto;max-width:100%}
+.nums{display:flex;gap:5px;flex:1;min-width:0;justify-content:safe center;overflow-x:auto;padding:5px 2px;touch-action:pan-x pan-y;scrollbar-width:thin}
+.pager button,.tiles button{flex:none;padding:0;min-width:42px;height:44px;font:700 18px system-ui;border-radius:13px}
+.nums button,.tiles button{background:#ffedc5;color:#623615;box-shadow:0 2px #c7905c;border:2px solid #deb37c}
+.nums .solved{background:#dcefd3;color:#175d39;border-color:#76a56c}
+.nums button[aria-current]{background:#165948;color:white;border-color:#165948}
+.nums button:enabled:hover,.tiles button:enabled:hover{color:white}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:16px auto}
+.tiles button{height:auto;min-height:60px;font-size:16px;padding:6px}
+#againOne{display:block;margin:auto;font-size:16px}
+#panel:has(.gift){touch-action:auto}
+</style><style>
+#dots{display:flex;justify-content:center;gap:9px;margin:9px}
+#dots span{width:13px;height:13px;border:1px solid #977454;border-radius:50%;background:white}
+#dots .ok{background:#318359;border-color:#20653c}
+#dots .here{outline:2px solid #643815;outline-offset:2px}
+@media(max-width:440px){.pager,.nums{gap:3px}.pager button{min-width:0;padding:0;width:11vw;max-width:42px;font-size:16px}.nums button{flex:1}.pager>button{width:8vw}}
 </style></head><body>
 <a href="https://kastelymano.github.io/Man-Tanoda-jatektar/#mesek">‹ Játéktár</a>
 <main><header><h1>Az elveszett kesztyű</h1><div id="scene"><i class="storyElf"></i><i class="storyElf c"></i><i class="storyElf d"></i></div></header>
@@ -282,7 +301,7 @@ one('Ki mutatott a bokorra?',['Puszedli','Csiling','Dió'],2,[6,7],'elves'),
 one('Hol találták meg a kesztyűt?',['A bokor alatt','A tölgyfa legalsó ágán','A mókus odújában'],1,[8,9,10,11])
 ],[
 one('Érintsd meg a helyszíneket a mese sorrendjében!',['Dombtető','Bokor','Fahíd','Tölgyfa','Erdő széle'],[2,4,0,1,3],[2,3,4,7,8],'map'),
-one('Mi kerüljön a nyomozótáskába? Jelöld meg a három nyomot!',['Madártoll','Apró lábnyomok','Kék fonaldarab','Fenyőtoboz','Piros gomb','Megrágott mogyoróhéjak'],[1,2,5],[8],'multi'),
+one('Milyen nyomokat találtak a manók, miközben a kesztyűt keresték? Jelöld meg mindhármat!',['Madártoll','Apró lábnyomok','Kék fonaldarab','Fenyőtoboz','Piros gomb','Megrágott mogyoróhéjak'],[1,2,5],[8],'multi'),
 ...[['Megigazította a csengőjét.',1,[3]],['Megvizsgálta a havat.',2,[6]],['Ő kiáltotta, hogy „Megvan!”',0,[10]]].map(([p,k,h])=>one('Ki tette? Húzd a mondatot a manóhoz, vagy koppints rá!',['Puszedli','Csiling','Dió'],k,h,'elves',p)),
 ...[['A manók szánkózni indultak.',0,[0]],['Csiling a fahídnál vette észre, hogy eltűnt a kesztyűje.',1,[4,5]],['Dió szemüveget viselt.',0,[6]],['A bokortól lábnyomok vezettek a tölgyfához.',0,[8]],['A mókus a hóban üldögélt, amikor meglátták.',1,[9]]].map(([p,k,h])=>one('Igaz vagy hamis?',['Igaz','Hamis'],k,h,'pair',p)),
 ...[['Csiling levette a kesztyűjét.','A manók hógolyóztak.',1,[2,3]],['Dió a havat vizsgálta.','Megzörrentek az ágak.',0,[6,9]],['Csiling megölelte a barátait.','Puszedli meglátta a kesztyűt.',1,[10,11,12]]].map(([a,b,k,h])=>one('Mi történt előbb?',[a,b],k,h))
@@ -291,7 +310,14 @@ one('Miért húzta le Csiling a kesztyűjét?',['Mert átázott.','Hogy megigaz�
 one('Miért figyeltek fel a manók a fonaldarabra?',['Ugyanolyan színű volt, mint a kesztyű.','Dió kötni szeretett volna.','Tudták, hogy a mókus fonalat gyűjt.'],0,[1,8]),
 one('Melyik nyom utalt a mókusra, mielőtt meglátták?',['A friss hó.','A kék fonaldarab.','A megrágott mogyoróhéjak.'],2,[8,9]),
 one('Miről ismerhették fel Csiling kesztyűjét?',['Rajta volt a neve.','Kék volt és hópelyhes.','A mókus elárulta, kié.'],1,[1,11]),
-...[['A mókus vitte fel a kesztyűt a fára.',1,[9,10,11]],['Csiling zsebre tette a kesztyűjét.',0,[3]],['A tölgyfán mókus volt.',0,[8,9]],['A fonaldarab Csiling kesztyűjéből szakadt ki.',1,[1,8]],['A kesztyű kiesett Csiling zsebéből.',1,[3,4,5]],['A kesztyű a legalsó ágon lógott.',0,[11]]].map(([p,k,h])=>one('Mit tudunk a meséből?',['🔎 Biztosan tudjuk','🔍 Csak feltételezzük'],k,h,'pair',p)),
+...[
+['Csiling a zsebébe tette a kesztyűjét.',0,[3],'Mit tett Csiling, miután lehúzta a kesztyűt?','A mesében azt olvastuk, hogy Csiling a zsebébe csúsztatta a kesztyűt.'],
+['A mókus vitte fel a kesztyűt a fára.',1,[9,10,11],'Mit láttak a manók a fán? Látták azt is, hogyan került oda a kesztyű?','A mókust és a kesztyűt is látták a fán. Hogy a kesztyű hogyan került oda, arról nem szól a mese.'],
+['A bokor egyik ágán kék fonaldarab akadt fenn.',0,[7,8],'Mit vettek észre a bokor ágán?','A mese a fonaldarab színét és a helyét is megadja.'],
+['A mókus hagyta a hóban az apró lábnyomokat.',1,[8,9],'Hová vezettek a lábnyomok? Kiderül az is, hogy ki hagyta őket?','A nyomok a tölgyfához vezettek. Más állat is járhatott arra.'],
+['A mókus rágta meg a fa alatt talált mogyoróhéjakat.',1,[8,9],'Mit találtak a fa alatt? Látták a mókust mogyorót rágni?','A héjakat a fa alatt találták. A mókusról csak azt olvastuk, hogy lekukucskált.'],
+['A kesztyű a legalsó ágon lógott.',0,[11],'Melyik ágon himbálózott a kék ruhadarab?','A legalsó ágon himbálózott a hópelyhes, kék ruhadarab.']
+].map(([p,k,h,hint,why])=>({...one('Mit tudunk a meséből?',['🔎 Biztosan tudjuk','🔍 Csak feltételezzük'],k,h,'pair',p),hint,why})),
 one('Melyik három tulajdonság illik Puszedlire és Dióra?',['Segítőkészek','Közömbösek','Figyelmesek','Összetartók','Kárörvendők'],[0,2,3],[6,7,10,12,13],'multi')
 ]]
 let level,pos,t,done,selection,errors
@@ -302,14 +328,67 @@ function menu(){
  panel.innerHTML='<div id="story">'+prose()+'</div><h2>Indulhat a nyomozás?</h2><nav>'+levels.map((x,i)=>'<button onclick="start('+i+')">'+x+'</button>').join('')+'</nav>'
  scrollTo(0,0)
 }
-function start(i){level=i;pos=errors=0;$('#scene').style.display='none';draw()}
+let states=[],solo=false,swipe
+const topics=[
+ [['Képes kérdések',[0,2,4]],['Kérdések a meséről',[1,3,5]]],
+ [['Kövesd a nyomokat!',[0,1]],['Ki mit tett?',[2,3,4]],['Igaz vagy hamis?',[5,6,7,8,9]],['Mi történt előbb?',[10,11,12]]],
+ [['Gondolkodj és válassz!',[0,1,2,3]],['Tény vagy feltételezés?',[4,5,6,7,8,9]],['Milyenek a manók?',[10]]]
+]
+let group=0
+const groupIds=()=>topics[level][group][1]
+const complete=list=>list.every(k=>states[k].ok)
+function pager(){
+ const list=topics[level]
+ $('#progress').textContent=(solo?'Gyakorlás · ':'')+(group+1)+'. '+list[group][0]
+ const nums=list.map(([name,qs],i)=>{
+ const ok=complete(qs)
+ return '<button aria-label="'+(i+1)+'. '+name+(ok?', megoldva':'')+'" '+(i===group?'aria-current="step"':'')+' class="'+(ok?'solved':'')+'" onclick="go('+i+')">'+(i+1)+(ok?'✓':'')+'</button>'
+ }).join('')
+ $('#pages').innerHTML='<button aria-label="Előző feladat" onclick="go(group-1)" '+(!group?'disabled':'')+'>‹</button><div class="nums">'+nums+'</div><button aria-label="Következő feladat" onclick="go(group+1)" '+(group===list.length-1?'disabled':'')+'>›</button>'
+ $('#dots').innerHTML=groupIds().length===1?'':groupIds().map(i=>'<span class="'+(states[i].ok?'ok ':'')+(pos===i?'here':'')+'"></span>').join('')
+ $('#dots').setAttribute('aria-label','Megoldva: '+groupIds().filter(i=>states[i].ok).length+' / '+groupIds().length)
+}
+function go(i){
+ if(i<0||i>=topics[level].length||group===i)return
+ states[pos].partial=selection.slice()
+ group=i;pos=groupIds().find(k=>!states[k].ok)??groupIds().at(-1);draw()
+}
+function replay(i){solo=true;states=games[level].map(()=>({ok:false,partial:[]}));group=i;pos=groupIds()[0];draw()}
+function chooseOne(){
+ panel.innerHTML='<h2>Válassz egy feladatot!</h2><p>'+levels[level]+' · '+titles[level]+'</p><div class="tiles">'+topics[level].map((x,i)=>'<button onclick="replay('+i+')">'+(i+1)+'. '+x[0]+'</button>').join('')+'</div><div class="row"><button onclick="start(level)">Újrajátszom</button><button onclick="menu()">Szintválasztás</button></div>'
+ scrollTo(0,0)
+}
+panel.addEventListener('touchstart',e=>{
+ swipe=e.touches.length===1&&$('#pages')&&!e.target.closest('.pager,#piece')?e.touches[0]:null
+},{passive:true})
+panel.addEventListener('touchend',e=>{
+ if(!swipe||!$('#pages'))return
+ const p=e.changedTouches[0],x=p.clientX-swipe.clientX,y=p.clientY-swipe.clientY;swipe=null
+ if(Math.abs(x)>Math.max(45,Math.abs(y)*1.5)){if(e.cancelable)e.preventDefault();go(group+(x<0?1:-1))}
+},{passive:false})
+panel.addEventListener('touchcancel',()=>swipe=null)
+document.addEventListener('keydown',e=>{if(!reader.open&&$('#pages')&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();go(group+(e.key==='ArrowRight'?1:-1))}})
+function start(i){level=i;group=0;solo=false;states=games[i].map(()=>({ok:false,partial:[]}));pos=errors=0;$('#scene').style.display='none';draw()}
 function draw(){
  done=false;selection=[];t=games[level][pos]
  const kind=t.type
- panel.innerHTML='<div id="bar"><button class="link" onclick="menu()">‹ Szintváltás</button><button class="link" onclick="read(false)">📖 Újraolvasom</button></div><div id="progress">'+titles[level]+' · '+(pos+1)+' / '+games[level].length+'</div><h2 id="question">'+t.q+'</h2><div id="piece">'+t.piece+'</div><div id="choices" class="'+(['elves','places','pair'].includes(kind)?'row':kind==='mitt'||kind==='multi'?'multi':kind==='map'?'map':'')+'">'+t.a.map((a,i)=>{
+ panel.innerHTML='<div id="bar"><button class="link" onclick="menu()">‹ Szintváltás</button><button class="link" onclick="read(false)">📖 Újraolvasom</button></div><div id="progress">'+titles[level]+' · '+(pos+1)+' / '+games[level].length+'</div><div class="pager" id="pages"></div><div id="dots" role="img"></div><h2 id="question">'+t.q+'</h2><div id="piece">'+t.piece+'</div><div id="choices" class="'+(['elves','places','pair'].includes(kind)?'row':kind==='mitt'||kind==='multi'?'multi':kind==='map'?'map':'')+'">'+t.a.map((a,i)=>{
  let pic=kind==='mitt'?mitt(i):kind==='elves'?'<i class="storyElf '+['','c','d'][i]+'"></i>':kind==='places'?picture([0,4,2][i]):kind==='map'?picture([2,3,0,4,1][i]):''
  return '<button class="choice" onclick="pick('+i+')">'+pic+a+'</button>'
  }).join('')+'</div><button id="check" hidden onclick="verify()">Ellenőrzöm</button><div id="feedback" role="status"></div><button id="next" hidden onclick="advance()">Tovább →</button>'
+ pager()
+ if(solo){const back=$('#bar button');back.textContent='‹ Feladatok';back.onclick=chooseOne}
+ const state=states[pos]
+ {
+ selection=state.partial.slice()
+ selection.forEach((v,j)=>{
+ const b=buttons()[v]
+ if(kind==='map'){b.disabled=true;b.classList.add('good');b.innerHTML+='<em>👣 '+(j+1)+'</em>'}
+ if(kind==='multi'){b.classList.add('selected');b.setAttribute('aria-pressed','true')}
+ })
+ if(kind==='multi'&&selection.length)$('#check').hidden=false
+ if(state.ok)win([t.k].flat(),true)
+ }
  if(t.piece&&kind==='elves')drag($('#piece'))
  scrollTo(0,0)
 }
@@ -335,23 +414,34 @@ function pick(i){
  win([i])
 }
 function verify(){if(selection.slice().sort().join()===t.k.join())win(selection);else read(true)}
-function win(ids){
- done=true;jel.sound(true);buttons().forEach((b,i)=>{b.disabled=true;if(ids.includes(i))b.classList.add('good')})
+function win(ids,restore=false){
+ {states[pos]={ok:true,partial:selection.slice()};pager()}
+ done=true;if(!restore)jel.sound(true);buttons().forEach((b,i)=>{b.disabled=true;if(ids.includes(i))b.classList.add('good')})
  $('#check').hidden=true
- jel.mark($('#feedback'),true,'Ügyes vagy!')
- const last=pos===games[level].length-1
- $('#next').hidden=false;$('#next').textContent=last?'Megvan a kesztyű!':'Tovább →';$('#next').scrollIntoView({block:'nearest'})
+ jel.mark($('#feedback'),true,t.why||'Ügyes vagy!')
+ const last=states.every(x=>x.ok)
+ $('#next').hidden=false;$('#next').textContent=solo&&complete(groupIds())?'Feladatot választok':last?'Megvan a kesztyű!':'Tovább →'
+ $('#next').insertAdjacentHTML('afterend','<button id="againOne" class="link" onclick="repeatOne()">A teljes feladat újra</button>')
+ if(!restore)$('#next').scrollIntoView({block:'nearest'})
 }
 function read(wrong){
  if(wrong){errors++;jel.sound(false)}
- $('#utasitas').textContent=wrong?'Olvasd el újra a kiemelt részeket!':'Az elveszett kesztyű'
+ $('#utasitas').textContent=wrong?(t.hint||'Olvasd el újra a kiemelt részeket!'):'Az elveszett kesztyű'
  $('#kerdesem').textContent=t.piece||t.q
  let s=reader.querySelector('section');s.innerHTML=prose(wrong?t.h:[]);reader.showModal();s.scrollTop=0;s.querySelector('mark')?.scrollIntoView({block:'center'})
 }
+function repeatOne(){groupIds().forEach(k=>states[k]={ok:false,partial:[]});pos=groupIds()[0];draw()}
 function advance(){
  if(!done)return
- if(++pos<games[level].length)return draw()
- window.tanodaBefejezes?.();panel.innerHTML=ajandek('⭐',titles[level],'Megtaláltad Csiling kesztyűjét!','Megoldott feladatok: '+pos+' / '+pos)+'<div class="row"><button onclick="start(level)">Újrajátszom</button><button onclick="menu()">Szintválasztás</button></div>';scrollTo(0,0)
+ const pending=groupIds().find(k=>!states[k].ok)
+ if(pending!==undefined){pos=pending;return draw()}
+ if(solo)return chooseOne()
+ const count=topics[level].length
+ for(let n=1;n<count;n++){
+ const target=(group+n)%count
+ if(!complete(topics[level][target][1]))return go(target)
+ }
+ window.tanodaBefejezes?.();panel.innerHTML=ajandek('⭐',titles[level],'Megtaláltad Csiling kesztyűjét!','Megoldott feladatok: '+count+' / '+count)+'<div class="row"><button onclick="start(level)">Újrajátszom</button><button onclick="chooseOne()">Feladatot választok</button><button onclick="menu()">Szintválasztás</button></div>';scrollTo(0,0)
 }
 menu()
 </script><script src="meres.js"></script></body></html>

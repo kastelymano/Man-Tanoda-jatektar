@@ -1,0 +1,101 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Puszedli madármegfigyelője · Manó Tanoda</title>
+<link rel="stylesheet" href="tanoda.css"><link rel="stylesheet" href="jatekkeret.css"><style>
+*{box-sizing:border-box}body{margin:0;text-align:center;font-size:18px}main{max-width:920px;padding:0 9px}h1{font-size:clamp(26px,3.5vw,41px);margin:3px}p{margin:6px auto}button{border:none;cursor:pointer;padding:10px 16px;min-height:44px;font:bold 18px system-ui}
+#wood{margin:10px auto;position:relative;height:clamp(350px,60svh,575px);border:3px solid #ba8348;border-radius:26px;background:url(madarles/erdo.webp) center/100% 100%;box-shadow:0 4px #e0bd88;isolation:isolate}
+
+button.house,button.house:enabled:hover{--leather:#833e1b;position:absolute;top:6%;left:2%;width:min(46%,40svh,335px);aspect-ratio:1.42;background:var(--leather);box-shadow:0 4px #562907,0 8px 9px #47312255;padding:0;container-type:inline-size;border-radius:6% 6% 9% 9%;transform:rotate(-4deg);isolation:isolate}
+button.house:enabled:hover,.over{filter:drop-shadow(0 0 9px gold)}
+button.house:disabled{opacity:1;cursor:default}
+button#ly{--leather:#ef7b0b;left:auto;right:2%;transform:rotate(4deg)}
+.house:before,.house:after{content:'';position:absolute;inset:-1% 50% 10% 4%;background:linear-gradient(90deg,#ffedc5,#fffbeb 45%,#fff5d9 85%,#d1ae81);border-radius:8% 35% 12% 4% / 5% 12% 8% 5%;box-shadow:0 2px #cba576,0 4px #fff3d4,0 6px #ca9862;z-index:-1}
+.house:after{transform:scaleX(-1);left:50%;right:4%}
+.house b{position:absolute;top:42%;transform:translateY(-50%);left:8%;width:37%;font:bold 23cqw/1.35 Georgia;color:white;background:var(--leather);border-radius:50%;box-shadow:0 0 0 1cqw #fff4d4,0 0 0 1.5cqw #d2a360;padding-bottom:4%}
+#ly b{color:#402004}
+.slots{position:absolute;inset:6% 7% 15% 54%;display:grid;grid-template-columns:1fr 1fr;gap:1cqw;align-content:center}
+.slots span{display:block;aspect-ratio:1;border-radius:20%;outline:1px dashed #c7a672;background:#f6e4bd80}
+.slots span:has(i){outline:none;background:none}
+#wood #elf{width:min(27%,165px);left:-2%;border-radius:20%}
+#wood{overflow:hidden}
+@media(max-width:600px){main h1{font-size:clamp(20px,6.4vw,30px)}#wood #fly{bottom:22%}#wood #label{font-size:clamp(19px,5.6vw,27px);padding:5px 9px;left:55%}}
+#fly{position:absolute;width:min(42%,24svh,194px);aspect-ratio:1;left:50%;bottom:18%;translate:-50% 0;cursor:grab;touch-action:none;user-select:none;z-index:3}
+.bird{display:block;width:100%;aspect-ratio:1;background-image:url(madarles/madarak.webp);background-size:400% 300%;background-position:var(--pos)}
+.bird.vulture{background-image:url(madarles/keselyu.webp);background-size:300% 100%;background-position:100% 0}
+#fly i{filter:drop-shadow(0 4px 3px #19384338);animation:float 2s ease-in-out infinite alternate}
+@keyframes float{to{translate:0 -6px}}
+#label{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#fffaf0;border:2px solid #b67537;border-radius:20px;padding:5px 19px;font:bold clamp(25px,5vw,40px) Georgia;white-space:nowrap;box-shadow:0 3px #e4ba83}
+#elf{position:absolute;bottom:0;left:1%;width:min(18%,124px)}
+#count{font-weight:bold;color:#17574b}#next{background:#15584c}#book{background:transparent;color:#70432c;text-decoration:underline;box-shadow:none;font-size:16px}
+dialog{max-width:95vw;max-height:92svh;background:#fffbef;border:3px solid #c88d48;border-radius:22px;color:inherit;padding:12px}
+dialog::backdrop{background:#38251499}h2{font-size:24px;margin:6px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:clamp(14px,4vw,20px)}
+#grid section{background:#f9e6c9;border-radius:14px;padding:4px}#grid div{display:flex;align-items:center;gap:5px;padding:2px 4px;border-top:1px solid #bc864550}#grid i{width:min(11vw,9svh,66px)}
+footer{margin:10px;font-size:14px}
+@media(max-width:600px){p{font-size:16px}#wood{height:clamp(335px,108vw,55svh)}#fly{width:min(38%,20svh)}}
+@media(prefers-reduced-motion:reduce){#fly i{animation:none}}
+</style>
+<body><a href="index.html#j-ly">‹ Játéktár</a><main><h1>Puszedli madármegfigyelője</h1>
+<p>Húzd a madár képét a megfelelő könyvbe, vagy koppints a könyvre!</p>
+<div id="count"></div>
+<div id="wood"><button class="house" id="j"><b>j</b></button><button class="house" id="ly"><b>ly</b></button><img id="elf" alt="Puszedli távcsővel" src="madarles/puszedli.webp"><div id="fly"></div><div id="label" role="status"></div></div>
+<button id="book">Madárhatározóm</button> <button id="next" hidden>Tovább →</button>
+<footer>© Manó Tanoda · Csúcs Adrienn</footer></main>
+<dialog id="album"><h2>Másold le a madarak nevét!</h2><div id="grid"></div><button onclick="this.parentNode.close()">Vissza</button></dialog><dialog id="end"></dialog>
+<script src="gyakorlas.js"></script><script src="ajandek.js"></script><script src="jatekkeret.js"></script>
+<script>
+const $=s=>document.querySelector(s), names='jégmadár sirály bagoly varjú gólya szajkó harkály fürj héja sólyom fajd keselyű'.split(' '),boxes=Array.from(document.querySelectorAll('.house')),fly=$('#fly'),next=$('#next'),label=$('#label'),end=$('#end'),album=$('#album')
+const icon=i=>'<i aria-hidden="true" class="bird '+(i===11?'vulture':'')+'" style="--pos:'+i%4*100/3+'% '+Math.floor(i/4)*50+'%"></i>'
+const letter=w=>w.includes('ly')?'ly':'j'
+let kor,order,word,drag,ac
+const collected=new Set()
+function pages(){
+ for(const b of boxes){
+ const ids=[...collected].filter(i=>letter(names[i])===b.id)
+ b.innerHTML='<b>'+b.id+'</b><span class="slots">'+Array.from({length:6},(_,n)=>'<span>'+(n<ids.length?icon(ids[n]):'')+'</span>').join('')+'</span>'
+ b.setAttribute('aria-label',b.id+' betűs könyv, '+ids.length+' kép')
+ }
+}
+function start(){
+ collected.clear();
+ end.close();kor=new Kor(12,'madárból');order=names.map((_,i)=>i)
+ for(let i=11;i>0;i--){let n=Math.floor(Math.random()*(i+1));[order[i],order[n]]=[order[n],order[i]]}
+ draw()
+}
+function draw(){
+ pages();fly.style.visibility='visible';drag=null;fly.getAnimations().forEach(a=>a.cancel());fly.style.transform='';fly.style.pointerEvents=''
+ const id=order[kor.id];word=names[id];fly.innerHTML=icon(id)
+ label.textContent=word.replace(/ly|j/,'___');next.hidden=true;boxes.forEach(b=>b.disabled=false)
+ $('#count').textContent=kor.label+' · Helyes: '+kor.count
+}
+function chirp(){
+ if($('#hangkapcsolo').getAttribute('aria-pressed')!=='true'||!window.AudioContext)return
+ ac??=new AudioContext()
+ for(let n=0;n<2;n++){let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.18*n;o.frequency.setValueAtTime(2200+n*250,t);o.frequency.exponentialRampToValueAtTime(3550,t+.055);o.frequency.exponentialRampToValueAtTime(2350,t+.12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.025,t+.02);g.gain.linearRampToValueAtTime(0,t+.125);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)}
+}
+function choose(b){
+ if(kor.answered||drag)return
+ const ok=b.id===letter(word),from=fly.style.transform||'none';fly.style.transform='';fly.style.pointerEvents='none'
+ kor.answer(ok);boxes.forEach(x=>x.disabled=true);jel.mark(label,ok,word)
+ $('#count').textContent=kor.label+' · Helyes: '+kor.count
+ if(ok){
+ collected.add(order[kor.id])
+ const r=fly.getBoundingClientRect(),t=b.querySelector('.slots span:empty').getBoundingClientRect(),x=t.x+t.width/2-r.x-r.width/2,y=t.y+t.height/2-r.y-r.height/2
+ fly.animate([{transform:from},{transform:'translate('+x+'px,'+y+'px) scale('+t.width*.93/r.width+')'}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:550,easing:'ease-out',fill:'forwards'}).onfinish=()=>{if(kor.answered){pages();fly.style.visibility='hidden'}}
+ chirp()
+ }
+ next.hidden=false;next.textContent=kor.last?'Eredményem':'Tovább →'
+}
+boxes.forEach(b=>b.onclick=()=>choose(b))
+const hit=e=>boxes.find(b=>{const r=b.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom})
+fly.onpointerdown=e=>{if(kor.answered||drag||e.button)return;drag=e;fly.setPointerCapture(e.pointerId)}
+fly.onpointermove=e=>{if(drag?.pointerId!==e.pointerId)return;fly.style.transform='translate('+(e.clientX-drag.clientX)+'px,'+(e.clientY-drag.clientY)+'px)';boxes.forEach(b=>b.classList.toggle('over',hit(e)===b))}
+fly.onpointerup=fly.onpointercancel=e=>{if(drag?.pointerId!==e.pointerId)return;drag=null;boxes.forEach(b=>b.classList.remove('over'));let b=e.type==='pointerup'&&hit(e);if(b)choose(b);else fly.style.transform=''}
+next.onclick=()=>kor.advance(draw,result=>{
+ refresh();end.innerHTML=ajandek('⭐','Madárbarát','Mind a 12 madár képe bekerült a madárhatározódba!',result)+'<button onclick="start()">Újrajátszom</button> <button onclick="album.showModal()">Madárhatározóm</button>'
+ end.showModal()
+})
+function refresh(){ $('#grid').innerHTML=['j','ly'].map(l=>'<section><b>'+l+'</b>'+names.map((w,i)=>collected.has(i)&&letter(w)===l?'<div>'+icon(i)+w+'</div>':'').join('')+'</section>').join('')
+$('#album h2').textContent=collected.size?'Másold le a madarak nevét!':'Itt gyűlnek majd a madárképeid.'
+}
+$('#book').onclick=()=>{refresh();album.showModal()}
+start()
+</script><script src="meres.js"></script></body></html>

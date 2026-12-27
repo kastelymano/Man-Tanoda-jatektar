@@ -90,7 +90,7 @@ dialog:has(.gift) button{padding:9px;margin:9px auto;min-height:44px}
  .hello img{width:37%}
  .hello p:before{top:65%}
 }
-</style>
+dialog{max-height:94dvh;overflow:auto}#repeatSet{max-width:100%}</style>
 <style>
 *{box-sizing:border-box}
 body{margin:0;text-align:center;font:18px system-ui}
@@ -190,11 +190,25 @@ const intro=guide.innerHTML;
 const cookie=document.querySelector('#cookie'), feedback=document.querySelector('#feedback');
 const baskets=[...document.querySelectorAll('.basket')],dialog=document.querySelector('dialog[aria-labelledby=prize]');
 dialog.oncancel=e=>e.preventDefault();
-const tasks=[["szánkó he_e", "helye"], ["_égcsap", "jégcsap"], ["hópehe_", "hópehely"], ["_égvirág", "jégvirág"], ["meleg ká_ha", "kályha"], ["ünnepi _ókívánság", "jókívánság"], ["havas tá_", "táj"], ["karácsonyi gömbök sú_a", "súlya"], ["hosszú é_szaka", "éjszaka"], ["mesebeli kirá_", "király"], ["puha gombo_ag", "gombolyag"], ["ünnepi _elmez", "jelmez"]]
-function kovetkezoKor(){
- const a=tasks.slice()
+const tasks=[["szánkó he_e", "helye"], ["_égcsap", "jégcsap"], ["hópehe_", "hópehely"], ["_égvirág", "jégvirág"], ["meleg ká_ha", "kályha"], ["ünnepi _ókívánság", "jókívánság"], ["havas tá_", "táj"], ["karácsonyi gömbök sú_a", "súlya"], ["hosszú é_szaka", "éjszaka"], ["mesebeli kirá_", "király"], ["puha gombo_ag", "gombolyag"], ["ünnepi _elmez", "jelmez"], ["_áték", "játék"], ["_uh", "juh"], ["_ázmin", "jázmin"], ["_ármű", "jármű"], ["_árda", "járda"], ["_el", "jel"], ["ha_", "haj"], ["fe_", "fej"], ["szá_", "száj"], ["_uhar", "juhar"], ["bá_os", "bájos"], ["te_", "tej"], ["va_", "vaj"], ["sa_t", "sajt"], ["to_ás", "tojás"], ["te_föl", "tejföl"], ["fahé_", "fahéj"], ["dióhé_", "dióhéj"], ["ha_ó", "hajó"], ["tuta_", "tutaj"], ["ha_ós", "hajós"], ["var_ú", "varjú"], ["papagá_", "papagáj"], ["ma_om", "majom"], ["a_ándék", "ajándék"], ["_átékbolt", "játékbolt"], ["fe_pánt", "fejpánt"], ["ha_pánt", "hajpánt"], ["a_tó", "ajtó"], ["a_tókilincs", "ajtókilincs"], ["za_", "zaj"], ["ba_", "baj"], ["_ókedv", "jókedv"], ["é_szakai", "éjszakai"], ["sóha_", "sóhaj"], ["vihar_el", "viharjel"], ["ú_ság", "újság"], ["ra_z", "rajz"], ["re_tvény", "rejtvény"], ["ra_zlap", "rajzlap"], ["ú_ságíró", "újságíró"], ["fe_törő", "fejtörő"], ["_anuár", "január"], ["_únius", "június"], ["_úlius", "július"], ["má_us", "május"], ["é_fél", "éjfél"], ["ha_nal", "hajnal"], ["_uhász", "juhász"], ["_éghegy", "jéghegy"], ["_égkocka", "jégkocka"], ["_égkrém", "jégkrém"], ["napte_", "naptej"], ["madárte_", "madártej"], ["bago_", "bagoly"], ["gó_a", "gólya"], ["sirá_", "sirály"], ["harká_", "harkály"], ["só_om", "sólyom"], ["pu_ka", "pulyka"], ["biva_", "bivaly"], ["mo_", "moly"], ["hangyabo_", "hangyaboly"], ["se_em", "selyem"], ["pehe_", "pehely"], ["fo_ó", "folyó"], ["_uk", "lyuk"], ["mé_", "mély"], ["seké_", "sekély"], ["tava_", "tavaly"], ["veszé_", "veszély"], ["moso_", "mosoly"], ["kasté_", "kastély"], ["erké_", "erkély"], ["osztá_", "osztály"], ["szabá_", "szabály"], ["pá_a", "pálya"], ["bé_eg", "bélyeg"], ["kristá_", "kristály"], ["kehe_", "kehely"], ["sú_", "súly"], ["szemé_", "személy"], ["osztá_társ", "osztálytárs"], ["ünnepé_", "ünnepély"], ["ibo_a", "ibolya"], ["gereb_e", "gereblye"], ["go_ó", "golyó"], ["korcso_a", "korcsolya"], ["perse_", "persely"], ["furu_a", "furulya"], ["fo_osó", "folyosó"], ["szabá_os", "szabályos"], ["székhe_", "székhely"], ["tűzhe_", "tűzhely"], ["műhe_", "műhely"], ["hálóhe_", "hálóhely"], ["akadá_", "akadály"], ["fo_adék", "folyadék"], ["go_óstoll", "golyóstoll"], ["hógo_ó", "hógolyó"], ["hó_ag", "hólyag"], ["kö_ök", "kölyök"], ["gó_afészek", "gólyafészek"], ["kulcs_uk", "kulcslyuk"], ["fo_ópart", "folyópart"], ["uszá_", "uszály"], ["szegé_", "szegély"], ["engedé_", "engedély"]];
+
+function shuffle(list){
+ const a=list.slice();
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a
+}
+let deck=[],current=[],number=0;
+function advance(){
+ if(!deck.length){
+  const groups=['j','ly'].map(l=>{
+   const pool=shuffle(tasks.filter(t=>letter(t)===l));
+   return pool.filter(t=>!current.includes(t)).concat(pool.filter(t=>current.includes(t)))
+  })
+  for(let i=0;i<groups[0].length;i+=6)deck.push(shuffle(groups.flatMap(g=>g.slice(i,i+6))))
+  number=0
+ }
+ current=deck.shift();number++;
+ reset()
 }
 function letter(t){return t[1].includes('ly')?'ly':'j'}
 function paint(t,solved=false){
@@ -208,10 +222,9 @@ function paint(t,solved=false){
 const collection=document.querySelector('#collection');
 const openWords=document.querySelector('#openWords');
 if(openWords) openWords.onclick=()=>collection.showModal();
-collection.querySelector('.columns').innerHTML=['j','ly'].map(l=>'<div><b>'+l+'</b><br>'+tasks.filter(t=>letter(t)===l).map(t=>t[1]).join('<br>')+'</div>').join('')
 let index,locked,drag,timer;
 function score(){
- document.querySelector('#score').textContent=(round?'Javítás':'Szavak')+' · '+index+' / '+words.length;
+ document.querySelector('#score').textContent=(round?'Javítás':number+'. kör')+' · '+index+' / '+words.length;
 }
 function show(){
  locked=false;
@@ -226,7 +239,9 @@ function reset(){
  clearTimeout(timer);
  cancelDrag();
  dialog.close();
- words=kovetkezoKor();
+ words=shuffle(current);
+ collection.querySelector('.columns').innerHTML=['j','ly'].map(l=>'<div><b>'+l+'</b><br>'+current.filter(t=>letter(t)===l).map(t=>t[1]).join('<br>')+'</div>').join('')
+
  round=0;
  result='';
  missed=[];
@@ -251,9 +266,15 @@ function finish(){
   };
  }else{
   window.tanodaBefejezes?.();
-  dialog.innerHTML=ajandek('⭐','Az ajándékzsákok mestere',round?'Most már mind a 12 szó sikerült!':'Minden szó elsőre sikerült!',result)+'<button>Még egy kör</button><a href="index.html#j-ly">Játéktár</a>';
-  dialog.querySelector('button').onclick=reset;
+  dialog.innerHTML=ajandek('⭐','Az ajándékzsákok mestere',round?'Most már mind a 12 szó sikerült!':'Minden szó elsőre sikerült!',result)+'<button id="newSet">Új kör más szavakkal</button><button id="repeatSet">Ugyanezt gyakorlom még egyszer</button><a href="index.html#j-ly">Vissza a játéktárba</a>';
+  dialog.querySelector('#newSet').onclick=advance;dialog.querySelector('#repeatSet').onclick=reset;
  }
+ openWords.disabled=false;
+ const review=document.createElement("button");
+ review.id="reviewWords";
+ review.textContent=openWords.textContent;
+ review.onclick=()=>collection.showModal();
+ dialog.querySelector("button").before(review);
  dialog.showModal();
 }
 const sounds=[new Audio("varazspalca-suhintasa.wav"),new Audio("visszafordulo-varazslat.wav")];
@@ -333,7 +354,7 @@ cookie.onpointerup=e=>{
 cookie.onlostpointercapture=cookie.onpointercancel=cancelDrag;
 baskets.forEach(b=>b.onclick=()=>choose(b));
 document.querySelector('#reset').onclick=reset;
-reset();
+advance();
 </script><script>(()=>{
  const link=document.querySelector('a[href^="index.html#"]')
  const sound=document.querySelector('#hangkapcsolo,#sound')

@@ -134,7 +134,7 @@ nav button:enabled:hover{color:white}
 #dots .ok{background:#318359;border-color:#20653c}
 #dots .here{outline:2px solid #643815;outline-offset:2px}
 @media(max-width:440px){.pager,.nums{gap:3px}.pager button{min-width:0;padding:0;width:11vw;max-width:42px;font-size:16px}.nums button{flex:1}.pager>button{width:8vw}}
-</style></head><body>
+</style><style>#choices.order button{padding:9px 10px 9px 47px;position:relative;font-size:18px;line-height:1.35}#choices.order em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;color:#124935}#choices.order .good{opacity:1}#choices.order .good em{font-size:0}#choices.order .good em::after{content:attr(data-step);font-size:20px}</style></head><body>
 <a href="https://kastelymano.github.io/Man-Tanoda-jatektar/#mesek">‹ Játéktár</a>
 <main><header><h1>Az elveszett kesztyű</h1><div id="scene"><i class="storyElf"></i><i class="storyElf c"></i><i class="storyElf d"></i></div></header>
 <article id="panel"></article>
@@ -320,6 +320,8 @@ one('Miről ismerhették fel Csiling kesztyűjét?',['Rajta volt a neve.','Kék 
 ].map(([p,k,h,hint,why])=>({...one('Mit tudunk a meséből?',['🔎 Biztosan tudjuk','🔍 Csak feltételezzük'],k,h,'pair',p),hint,why})),
 one('Melyik három tulajdonság illik Puszedlire és Dióra?',['Segítőkészek','Közömbösek','Figyelmesek','Összetartók','Kárörvendők'],[0,2,3],[6,7,10,12,13],'multi')
 ]]
+games[2].push(one('Érintsd meg a mondatokat a mese sorrendjében!',["Dió megigazította a szemüvegét.", "Csiling a zsebébe csúsztatta a kesztyűt.", "Puszedli megpillantotta a kesztyűt.", "A manók a fahídnál hógolyóztak.", "Csiling a domb tetején ijedten felkiáltott."],[3,1,4,0,2],[2,3,4,5,6,10],'order'),
+...[["Csiling a hógolyózás után vette le a kesztyűjét.", 0, [2, 3]], ["Csiling a dombtetőn húzta le a kesztyűjét.", 1, [3, 4, 5]], ["Dió még azelőtt szólt a többieknek, hogy meglátták a mókust.", 0, [7, 8, 9]], ["A manók a tölgyfától követték a nyomokat a bokorig.", 1, [7, 8]], ["Csiling azután ölelte át társait, hogy Puszedli felkiáltott.", 0, [10, 11, 12]]].map(([p,k,h])=>one('Igaz vagy hamis?',['Igaz','Hamis'],k,h,'pair',p)))
 let level,pos,t,done,selection,errors
 const picture=i=>'<i class="place" style="--xy:'+i%3*50+'% '+Math.floor(i/3)*100+'%"></i>'
 function mitt(i){return '<svg class="mitt" viewBox="0 0 110 126" aria-hidden="true"><path fill="'+(i===1?'#bd3745':'#2876b5')+'" stroke="#43342d" stroke-width="2" d="M29 100Q14 91 8 68Q5 48 26 59V35C26 -6 92 -6 92 35L89 81Q89 92 82 100Z"/><rect x="25" y="96" width="62" height="23" rx="6" fill="'+(i===1?'#93223c':'#164b86')+'"/><text x="59" y="72" font-size="52" text-anchor="middle" fill="white">'+['★','❄︎','❄︎','≡'][i]+'</text></svg>'}
@@ -332,7 +334,7 @@ let states=[],solo=false,swipe
 const topics=[
  [['Képes kérdések',[0,2,4]],['Kérdések a meséről',[1,3,5]]],
  [['Kövesd a nyomokat!',[0,1]],['Ki mit tett?',[2,3,4]],['Igaz vagy hamis?',[5,6,7,8,9]],['Mi történt előbb?',[10,11,12]]],
- [['Gondolkodj és válassz!',[0,1,2,3]],['Tény vagy feltételezés?',[4,5,6,7,8,9]],['Milyenek a manók?',[10]]]
+ [['Gondolkodj és válassz!',[0,1,2,3]],['Az események sorrendje',[11]],['Igaz vagy hamis?',[12,13,14,15,16]],['Tény vagy feltételezés?',[4,5,6,7,8,9]],['Milyenek a manók?',[10]]]
 ]
 let group=0
 const groupIds=()=>topics[level][group][1]
@@ -372,7 +374,7 @@ function start(i){level=i;group=0;solo=false;states=games[i].map(()=>({ok:false,
 function draw(){
  done=false;selection=[];t=games[level][pos]
  const kind=t.type
- panel.innerHTML='<div id="bar"><button class="link" onclick="menu()">‹ Szintváltás</button><button class="link" onclick="read(false)">📖 Újraolvasom</button></div><div id="progress">'+titles[level]+' · '+(pos+1)+' / '+games[level].length+'</div><div class="pager" id="pages"></div><div id="dots" role="img"></div><h2 id="question">'+t.q+'</h2><div id="piece">'+t.piece+'</div><div id="choices" class="'+(['elves','places','pair'].includes(kind)?'row':kind==='mitt'||kind==='multi'?'multi':kind==='map'?'map':'')+'">'+t.a.map((a,i)=>{
+ panel.innerHTML='<div id="bar"><button class="link" onclick="menu()">‹ Szintváltás</button><button class="link" onclick="read(false)">📖 Újraolvasom</button></div><div id="progress">'+titles[level]+' · '+(pos+1)+' / '+games[level].length+'</div><div class="pager" id="pages"></div><div id="dots" role="img"></div><h2 id="question">'+t.q+'</h2><div id="piece">'+t.piece+'</div><div id="choices" class="'+(['elves','places','pair'].includes(kind)?'row':kind==='mitt'||kind==='multi'?'multi':kind==='map'?'map':kind==='order'?'order':'')+'">'+t.a.map((a,i)=>{
  let pic=kind==='mitt'?mitt(i):kind==='elves'?'<i class="storyElf '+['','c','d'][i]+'"></i>':kind==='places'?picture([0,4,2][i]):kind==='map'?picture([2,3,0,4,1][i]):''
  return '<button class="choice" onclick="pick('+i+')">'+pic+a+'</button>'
  }).join('')+'</div><button id="check" hidden onclick="verify()">Ellenőrzöm</button><div id="feedback" role="status"></div><button id="next" hidden onclick="advance()">Tovább →</button>'
@@ -383,7 +385,7 @@ function draw(){
  selection=state.partial.slice()
  selection.forEach((v,j)=>{
  const b=buttons()[v]
- if(kind==='map'){b.disabled=true;b.classList.add('good');b.innerHTML+='<em>👣 '+(j+1)+'</em>'}
+ if(['map','order'].includes(kind)){b.disabled=true;b.classList.add('good');b.innerHTML+='<em data-step="'+(j+1)+'">👣 '+(j+1)+'</em>'}
  if(kind==='multi'){b.classList.add('selected');b.setAttribute('aria-pressed','true')}
  })
  if(kind==='multi'&&selection.length)$('#check').hidden=false
@@ -406,9 +408,9 @@ function pick(i){
  selection=selection.includes(i)?selection.filter(x=>x!==i):selection.concat(i)
  b.classList.toggle('selected',selection.includes(i));b.setAttribute('aria-pressed',selection.includes(i));$('#check').hidden=!selection.length;return
  }
- if(t.type==='map'){
- if(i!==t.k[selection.length])return read(true)
- selection.push(i);b.disabled=true;b.classList.add('good');b.innerHTML+='<em>👣 '+selection.length+'</em>'
+ if(['map','order'].includes(t.type)){
+ if(i!==t.k[selection.length]){if(t.type==='order')t.h=[[2],[3],[4,5],[6],[10,11]][selection.length];return read(true)}
+ selection.push(i);b.disabled=true;b.classList.add('good');b.innerHTML+='<em data-step="'+selection.length+'">👣 '+selection.length+'</em>'
  if(selection.length<5){jel.sound(true);return}
  }else if(i!==t.k)return read(true)
  win([i])

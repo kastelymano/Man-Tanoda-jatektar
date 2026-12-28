@@ -22,9 +22,39 @@ manoKep($('pille'),4)
 const intro=$('say').textContent
 // A sor első szava kerül a kosárra.
 const banks=[
-['eper alma banán körte','vaj kifli tej sajt','alma dió méz szilva','répa hagyma uborka paprika','kenyér tojás vaj sajt','málna körte barack dió','citrom füge narancs szőlő','liszt cukor tojás vaj','borsó répa karalábé tök'],
-['banán bab barack dió körte','kifli kalács kenyér tej vaj','sajt saláta só szőlő tej','tej tea tojás kenyér méz','meggy málna mangó narancs dió','karfiol káposzta kelbimbó hagyma répa','szilva szeder szőlő körte alma','paprika paradicsom padlizsán borsó répa','csoki cukor csokoládé citrom keksz'],
-['almalé alma almakompót almapüré almaszörp ananász','tejföl tej tejbegríz tejpor tejszín tejkaramella','sárgadinnye sárgabarack sárgarépa sajt só saláta','kukoricaliszt kukorica kukoricadara kukoricapehely káposzta kifli','málnaszörp málna málnalekvár málnalé méz meggy','túrókrém túró túrógombóc túrótorta tej tojás','eperlé eper eperlekvár eperszörp dió füge','baracklé barack baracklekvár barackbefőtt banán bab','sajtkrém sajt sajttorta sajtszósz só saláta']
+ [
+  "banán körte eper alma",
+  "kifli tej sajt vaj",
+  "dió méz szilva zab",
+  "paprika répa hagyma uborka",
+  "sonka vajkrém kenyér tojás",
+  "kivi barack szeder málna",
+  "citrom füge narancs szőlő",
+  "olaj liszt cukor kakaó",
+  "karalábé tök borsó retek"
+ ],
+ [
+  "bab babérlevél bazsalikom bors burgonya",
+  "köles kenyérliszt kakaópor keksz kalács",
+  "szörp saláta só sóska szalámi",
+  "tejital tészta torma tojáskrém tea",
+  "mazsola mogyoró meggy mandula mangó",
+  "karfiol káposzta kelbimbó kelkáposzta krumpli",
+  "szőlőlé szederlekvár szilvalekvár szilvalé szegfűszeg",
+  "paszternák paradicsom padlizsán petrezselyem póréhagyma",
+  "csokoládé cékla cseresznye citromlé csemege"
+ ],
+ [
+  "almapüré almaszörp ananász almakarika almalé almakompót",
+  "tejszín tejturmix tejcsokoládé tejföl tejbegríz tejpor",
+  "salátalevél sajtszelet sárgadinnye sárgabarack sárgarépa spenót",
+  "kömény kukoricaliszt kukorica kukoricadara kukoricapehely kókusz",
+  "málnaszörp málnalekvár málnalé málnahab mák mézeskalács",
+  "túró túrókrém túrótorta túróhab túrófánk túrógombóc",
+  "eperszörp eperhab eperjoghurt ecet eperlé eperlekvár",
+  "barackmag banánpüré bableves baracklé baracklekvár barackbefőtt",
+  "sajtgolyó sajtkocka sajtkrém sajttorta sajtszósz sajttekercs"
+ ]
 ]
 const pools=[[],[],[]]
 let level,round,stage,order,pos

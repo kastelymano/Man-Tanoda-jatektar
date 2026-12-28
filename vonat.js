@@ -1,9 +1,39 @@
 const $=id=>document.getElementById(id)
 document.querySelector('nav').append($('hangkapcsolo'))
 const bank=[
-['alma dió körte szilva','busz hajó autó vonat','kutya egér macska róka','cipő kalap zokni nadrág','béka csiga nyúl süni','füzet könyv radír toll','lepke gólya pók tyúk','erdő tó patak hegy','dob furulya gitár zongora'],
-['kakas kutya kecske róka rigó','alma asztal ablak bolt baba','csiga csésze csónak cukor cipő','táska toll tükör labda lufi','madár mese mókus dió daru','híd hajó ház vonat villám','süni sárga sapka szél szoba','pohár patak párna bögre baba','zebra zene zokni zsák zseb'],
-['karom karika karó kapu kanál kastély','falat falka falu fazék fa fakanál','malom mama madár majom makaróni malac','kerek kerék keret kert keres kenyér','toll tollas tollam tollat torna torta','csiga csikó csillag csipke csibe csizma','barack barna barát barlang barkács bárány','haj hajó hajnal hajam hajt hajós','szál száll szalag szalma szalámi szappan']
+ [
+  "vasút mozdony sín alagút",
+  "busz komp autó vonat",
+  "kutya egér macska róka",
+  "cipő kalap zokni nadrág",
+  "béka hangya nyúl süni",
+  "füzet könyv radír olló",
+  "lepke gólya pók tyúk",
+  "erdő tó patak hegy",
+  "dob furulya gitár zongora"
+ ],
+ [
+  "kakas kacsa kecske rák rigó",
+  "ajtó asztal ablak bolt baba",
+  "csengő csésze csónak cica ceruza",
+  "táska tinta tükör labda lufi",
+  "matrica mese mókus darumadár delfin",
+  "híd homok ház vödör villám",
+  "sátor sárga sapka szél szoba",
+  "pohár palack párna bögre batyu",
+  "zebra zene zongorista zsák zseb"
+ ],
+ [
+  "karom karika karó kapu kanál kastély",
+  "fal falka falu fazék fa fakanál",
+  "malom mama madár majom mackó malac",
+  "kerek kerék keret kert keres kerítés",
+  "toll tollas tolltartó tollhegy torna torony",
+  "csiga csikó csillag csipke csibe csizma",
+  "barka barna barát barlang barkács bárány",
+  "haj hajó hajnal hajpánt hajt hajós",
+  "szál száll szalag szalma szalvéta szappan"
+ ]
 ]
 const colors=['#dd7952','#56af98','#edad43','#7faadb','#b994cc','#afd071']
 const levels=[...document.querySelectorAll('.levels button')]

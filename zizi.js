@@ -21,9 +21,40 @@ function shuffle(a){
 manoKep($('zizi'),6)
 const intro=$('say').textContent
 const banks=[
-['eper banán körte alma','nyúl béka lepke cica','hajó busz repülő autó','tányér kés villa pohár','fű labda kapu pad','csillag hold nap felhő','süni tyúk őz egér','toll könyv füzet radír','rózsa pipacs tulipán ibolya'],
-['cica cukor csiga csónak ceruza','baba bögre banán bika bot','hajó híd hattyú hal hólyag','szél sapka szív sün szoba','daru dió dinnye dob domb','gomba gyerek gólya gyűrű gitár','láb létra lakat labda levél','macska mese málna mókus mező','nyár nap nyúl név nyak'],
-['karika kalap kastély kanál kavics kapu','csibe csiga csikó csillag csipke csizma','barack barna barát barlang barkács bárány','szél szék szép széna szekér szelet','falat falka falu fa fazék fakanál','kerek kerék keres kert keret kenyér','tollam toll tollas tollat torna torta','cipő cipész cica citrom cinke cipó','malac majom madár makaróni malom mama']]
+ [
+  "hinta csúszda mászóka pad",
+  "nap felhő eső szivárvány",
+  "póló ing ruha sál",
+  "bálna cápa polip teknős",
+  "fésű kád szivacs törölköző",
+  "rózsa pipacs tulipán ibolya",
+  "bőrönd térkép iránytű kulacs",
+  "festék ecset kréta vászon",
+  "tigris oroszlán elefánt zsiráf"
+ ],
+ [
+  "bélyeg boríték bicikli bot bohóc",
+  "lila lámpa levél lakat létra",
+  "gomba gyerek gödör gyűrű gyertya",
+  "kavics korona kosár kendő kukac",
+  "nyár napló nyak nyíl név",
+  "csata csapat csomag cím címer",
+  "posta papír pénz pipa pocsolya",
+  "sas sár sínpár szív sziget",
+  "daru denevér domb dobókocka divat"
+ ],
+ [
+  "virág virágzó vidám villa világ vitorla",
+  "lovas ló lovag lovarda lomb lopakodik",
+  "iskola iskolás iskolatáska ital igaz izom",
+  "napfény nappal napraforgó napsugár napernyő naplemente",
+  "hóvirág homokozó hold holnap holmi horgász",
+  "kéz képeslap kép képkeret kéreg kérdés",
+  "szélmalom széna szekér szék szép szelet",
+  "játék játszik játszótér járda járat jár",
+  "tenger tenyér tengeri tenisz terem terítő"
+ ]
+]
 const pools=[[],[],[]],inks=['#ff916f','#65d7c8','#f9c550','#b5a2ff','#ff94c5','#79bcfc']
 let level,round,stage,order,pos
 function select(i){level=i;levels.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}

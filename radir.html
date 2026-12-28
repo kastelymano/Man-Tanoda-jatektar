@@ -1,0 +1,36 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puszedli és a huncut radír · Manó Tanoda</title>
+<style>
+@font-face{font-family:Tanoda;src:url(iras-betuk/tt17.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#fff0cf,transparent 70%),#fffaf1;color:#164e49;text-align:center;font:17px/1.35 system-ui;min-height:100vh}
+main{width:min(94%,740px);margin:auto;padding-bottom:24px}
+header,nav,.intro,.stats,#cord,#tray{display:flex;align-items:center;justify-content:space-between;gap:8px}
+a,button{color:inherit;text-decoration:none;font:inherit;font-weight:bold;cursor:pointer}
+header #hangkapcsolo{margin:6px 0}
+.intro{text-align:left;justify-content:center;gap:13px;margin:2px auto 12px}
+#pille{flex:none;width:clamp(72px,17vw,100px);aspect-ratio:3/4}
+h1{font:bold clamp(24px,6.4vw,36px) Georgia;margin:0 0 5px}
+button{touch-action:manipulation;border:2px solid #e4cda2;background:white;border-radius:17px;box-shadow:0 3px #dfc89f;padding:9px 16px}
+button:focus-visible{outline:3px solid #225fbb;outline-offset:3px}
+nav button{flex:1;padding:6px 1px}
+nav [aria-pressed=true],#go{background:#176552;color:white;border-color:#176552;box-shadow:0 3px #0e463c}
+small{display:block;font-weight:500}
+.stats{margin:17px 4px 4px;font-weight:bold}
+</style><link rel="stylesheet" href="jatekkeret.css"><link rel="stylesheet" href="unnep.css"><link rel="stylesheet" href="radir.css">
+<script defer src="jatekkeret.js"></script>
+<main><header><a href="index.html#betuk">‹ Játéktár</a></header>
+<div class="intro"><img src="puszedli.png" alt="Puszedli"><div><h1>Puszedli és a huncut radír</h1><span id="hint">A huncut radír eltüntette a nevek kezdőbetűit. Segítesz visszatenni őket?</span></div></div>
+<nav aria-label="Nehézség"><button>Könnyű<small>4 név</small></button><button>Közepes<small>5 név</small></button><button>Nehéz<small>5 név · 8 betű</small></button></nav>
+<section id="play" hidden><div class="stats"><span id="count"></span><span id="stars"></span></div>
+<div id="book"><div id="rows"></div></div>
+<div id="tools"><div id="msg" role="status"></div><div id="tray"></div></div></section>
+<button id="go" disabled>Indulhat a játék!</button>
+<section id="finish" hidden>
+<h2>Megvan minden kezdőbetű!</h2>
+<button id="openNames">📖 Szógyűjtemény</button>
+<button id="again">Ezt a kört újra</button><button id="more">Új kör más nevekkel</button></section>
+<dialog id="collection" aria-labelledby="bookTitle"><header><h2 id="bookTitle">Szógyűjtemény</h2><button id="closeNames" aria-label="Bezárás" autofocus>×</button></header>
+<strong>Másold le a neveket a füzetedbe!</strong><div id="names"></div></dialog>
+<footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer></main>
+<script src="ajandek.js"></script><script src="unnep.js"></script><script src="gyakorlas.js"></script><script src="radir.js"></script></html>

@@ -1,0 +1,117 @@
+const $=id=>document.getElementById(id)
+document.querySelector('nav').append($('hangkapcsolo'))
+const levels=[...document.querySelectorAll('.levels button')]
+const alpha='a á b c cs d dz dzs e é f g gy h i í j k l ly m n ny o ó ö ő p q r s sz t ty u ú ü ű v w x y z zs'
+$('abc').textContent=alpha
+const letters=s=>s.match(/dzs|cs|dz|gy|ly|ny|sz|ty|zs|./gu)
+const rank=c=>'a b c cs d dz dzs e f g gy h i j k l ly m n ny o ö p q r s sz t ty u ü v w x y z zs'.split(' ').indexOf('áéíóőúű'.includes(c)?'aeioöuü'['áéíóőúű'.indexOf(c)]:c)
+function difference(a,b){
+ const x=letters(a),y=letters(b)
+ let accent
+ for(let i=0;i<Math.min(x.length,y.length);i++){
+  if(rank(x[i])!==rank(y[i]))return [rank(x[i])-rank(y[i]),x[i],y[i]]
+  if(x[i]!==y[i]&&!accent)accent=[alpha.split(' ').indexOf(x[i])-alpha.split(' ').indexOf(y[i]),x[i],y[i]]
+ }
+ return x.length!==y.length?[x.length-y.length]:accent||[0]
+}
+function shuffle(a){
+ for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+manoKep($('pille'),4)
+const intro=$('say').textContent
+// A sor első szava kerül a kosárra.
+const banks=[
+['eper alma banán körte','vaj kifli tej sajt','alma dió méz szilva','répa hagyma uborka paprika','kenyér tojás vaj sajt','málna körte barack dió','citrom füge narancs szőlő','liszt cukor tojás vaj','borsó répa karalábé tök'],
+['banán bab barack dió körte','kifli kalács kenyér tej vaj','sajt saláta só szőlő tej','tej tea tojás kenyér méz','meggy málna mangó narancs dió','karfiol káposzta kelbimbó hagyma répa','szilva szeder szőlő körte alma','paprika paradicsom padlizsán borsó répa','csoki cukor csokoládé citrom keksz'],
+['almalé alma almakompót almapüré almaszörp ananász','tejföl tej tejbegríz tejpor tejszín tejkaramella','sárgadinnye sárgabarack sárgarépa sajt só saláta','kukoricaliszt kukorica kukoricadara kukoricapehely káposzta kifli','málnaszörp málna málnalekvár málnalé méz meggy','túrókrém túró túrógombóc túrótorta tej tojás','eperlé eper eperlekvár eperszörp dió füge','baracklé barack baracklekvár barackbefőtt banán bab','sajtkrém sajt sajttorta sajtszósz só saláta']
+]
+const pools=[[],[],[]]
+let level,round,stage,order,pos
+function select(i){level=i;levels.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+levels.forEach((b,i)=>b.onclick=()=>select(i));select({'#szint=2':1,'#szint=3':2}[location.hash]||0)
+function screen(name){
+ for(const id of ['home','game','end'])$(id).hidden=id!==name
+ $('back').hidden=name==='home'
+}
+const sorted=s=>s.split(' ').sort((a,b)=>difference(a,b)[0])
+function start(replay=false){
+ if(!replay){
+  if(!pools[level].length)pools[level]=shuffle([...banks[level]])
+  round=pools[level].splice(0,3)
+ }
+ screen('game');stage=0;show()
+}
+function score(n){$('score').textContent=(stage+1)+'. feladvány · '+'⭐'.repeat(n)+'☆'.repeat(3-n)}
+let target,rest,drag
+function show(){
+ score(stage);$('next').hidden=true
+ order=sorted(round[stage]);target=round[stage].split(' ')[0];pos=order.indexOf(target)
+ rest=order.filter(w=>w!==target)
+ $('say').textContent='Húzd a kimaradt szót a helyére, vagy koppints a megfelelő + jelre!'
+ $('ticket').textContent=target;$('ticket').disabled=false
+ $('paper').classList.remove('complete')
+ $('paper').replaceChildren()
+ for(let i=0;i<order.length;i++){
+  const b=document.createElement('button')
+  b.className='slot';b.dataset.i=i;b.innerHTML='<span>+</span>'
+  b.setAttribute('aria-label',i===0?rest[0]+' elé':i===rest.length?rest[i-1]+' után':rest[i-1]+' és '+rest[i]+' közé')
+  b.onclick=()=>place(i)
+  $('paper').append(b)
+  if(rest[i])$('paper').append(item(rest[i]))
+ }
+ $('market').scrollIntoView({block:'nearest'})
+}
+function item(w){
+ const el=document.createElement('div');el.className='item';el.textContent=w;return el
+}
+function place(i){
+ if(!$('next').hidden)return
+ jel.sound(i===pos)
+ if(i!==pos){
+  $('say').textContent=i<pos?'Kicsit lejjebb keresd a helyét!':'Kicsit feljebb keresd a helyét!'
+  return
+ }
+ score(stage+1);$('paper').classList.add('complete')
+ $('paper').replaceChildren(...order.map(item));$('paper').children[i].classList.add('done')
+ $('ticket').disabled=true;$('ticket').textContent='A kosárban ✓'
+ $('say').textContent='Pont ide való! Most már minden szó betűrendben van.'
+ $('next').hidden=false;$('next').textContent=stage===2?'Eredményem':'Jöhet az új lista!'
+ $('next').scrollIntoView({block:'nearest'})
+}
+const ticket=$('ticket')
+ticket.onclick=()=>{if(!ticket.disabled)$('paper').querySelector('button').focus()}
+ticket.onpointerdown=e=>{
+ if(drag||e.button!==0)return
+ ticket.setPointerCapture(e.pointerId)
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+}
+const slot=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('.slot')
+ticket.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return
+ if(!drag.copy){
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return
+  drag.copy=document.createElement('div');drag.copy.className='copy';drag.copy.textContent=target
+  document.body.append(drag.copy)
+ }
+ drag.copy.style.left=e.clientX+'px';drag.copy.style.top=e.clientY+'px'
+ document.querySelector('.over')?.classList.remove('over');slot(e)?.classList.add('over')
+}
+ticket.onpointerup=ticket.onpointercancel=e=>{
+ if(!drag||drag.id!==e.pointerId)return
+ const b=slot(e)
+ if(drag.copy){
+  drag.copy.remove();document.querySelector('.over')?.classList.remove('over')
+  if(e.type==='pointerup'&&b)place(+b.dataset.i)
+ }
+ drag=null
+}
+$('next').onclick=()=>{
+ if(++stage<3){show();return}
+ window.tanodaBefejezes?.();screen('end');$('say').textContent='Mindhárom csillagot megszerezted! Játsszunk még egyet?'
+ $('list').innerHTML=round.map(s=>'<p>'+sorted(s).join(' · ')+'</p>').join('')
+ unnep('A betűrend mestere','Mindhárom bevásárlólistát kiegészítetted!','⭐ ⭐ ⭐')
+}
+$('back').onclick=()=>{screen('home');$('say').textContent=intro}
+$('start').onclick=$('more').onclick=()=>start()
+$('repeat').onclick=()=>start(true)

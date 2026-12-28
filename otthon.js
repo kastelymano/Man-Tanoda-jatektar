@@ -29,7 +29,7 @@
  const drawer=document.createElement('div'),topics=document.createElement('div')
  drawer.id='drawer'; topics.id='topics'; drawer.hidden=true
  grid.append(drawer);drawer.append(topics,games,printables)
- const groups={nyelvtan:['maganhangzok','massalhangzok'],szovegertes:['mesek','reszgyakorlatok'],olvasas:['villamolvasas','takarasos'],iras:['betuk','irottszavak'],logika:[],nyomtathato:[]}
+ const groups={nyelvtan:['maganhangzok','massalhangzok'],szovegertes:['mesek','ismeretterjeszto','reszgyakorlatok'],olvasas:['villamolvasas','takarasos'],iras:['betuk','irottszavak'],logika:[],nyomtathato:[]}
  const subtopics={massalhangzok:['j-ly']}
  const parentOf=id=>Object.keys(subtopics).find(k=>subtopics[k].includes(id))||id
  let current

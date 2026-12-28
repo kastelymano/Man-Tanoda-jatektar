@@ -55,10 +55,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="puszedli-180.png">
 <meta name="apple-mobile-web-app-title" content="Manó Tanoda">
 <link rel="manifest" href="mano.webmanifest">
-<link rel="stylesheet" href="otthon.css?v=20"></head><body><main>
+<link rel="stylesheet" href="otthon.css?v=20"><link rel="stylesheet" href="unnep.css"><link rel="stylesheet" href="heti.css?v=heti1"><script defer src="ajandek.js"></script><script defer src="heti.js?v=heti1"></script></head><body><main>
 <div class="bar"><a class="brand" href="#kezdolap"><img src="puszedli.png" width="46" alt="">Manó Tanoda</a>
 <button id="menu" aria-controls="links" aria-expanded="false">☰ Menü</button>
-<nav id="links" aria-label="Főmenü"><a href="#kezdolap">Kezdőlap</a><a href="#jatektar">Játéktár</a><a href="#rolam">Rólam</a><a href="#manok">Manóink</a><a href="#nyomtathato">Feladatlapok</a><a href="#kapcsolat">Kapcsolat</a></nav></div>
+<nav id="links" aria-label="Főmenü"><a href="#kezdolap">Kezdőlap</a><a href="#jatektar">Játéktár</a><a id="albumLink" href="#wkJournal" aria-haspopup="dialog">📒 Manónaplóm</a><a href="#rolam">Rólam</a><a href="#manok">Manóink</a><a href="#nyomtathato">Feladatlapok</a><a href="#kapcsolat">Kapcsolat</a></nav></div>
 <div data-page="kezdolap">
 <header class="hero welcomeHome"><div class="welcomeText"><small>2. osztály　✦　Magyar nyelv és irodalom</small>
 <h1>Szia, Puszedli <br>manó vagyok!</h1>
@@ -94,6 +94,26 @@
 <a class="meet" href="#manok">Ismerd meg a többi manót →</a>
 </div><div class="magic"><img src="puszedli.png" alt="Puszedli manó aranycsillaggal a kezében integet.">
 <button id="wish" aria-label="Varázsolj Puszedli csillagával!"></button></div></header>
+<section id="heti" aria-labelledby="wkTitle">
+<button id="weekFold" aria-expanded="false" aria-controls="weekGames">
+<span class="weekText"><b id="wkTitle">Puszedli heti manóküldetése</b><span class="wkIntro" aria-live="polite"></span></span>
+<span class="weekScore"><span id="weekStars" aria-hidden="true"></span> <span class="wkCount"></span></span>
+<span id="weekAction"></span></button>
+<div id="weekGames" hidden>
+<div id="weekGuide"><img src="puszedli.png" alt="Puszedli">
+<div><button type="button" class="cta" id="weekListen">🔊 Hallgasd meg a küldetést!</button>
+<details id="weekRead"><summary>Elolvasom az útmutatót</summary>
+<p>Szia, kis barátom!</p>
+<p>Ezen a héten három izgalmas kalandra hívlak! Olvassunk, játsszunk a szavakkal, és nyomozzunk együtt!</p>
+<p>Te döntöd el, melyik kalanddal kezded. Ahol lehet, válaszd azt a nehézségi szintet, amelyik neked a legjobb!</p>
+<p>Minden teljesített kalandért kapsz egy csillagot. Ha mindhárom csillagot összegyűjtötted, egy különleges manómatricával ajándékozlak meg. A matricáidat a saját Manónaplódban gyűjtheted.</p>
+<p>Nem kell mindent egyszerre megoldanod. A héten bármikor visszatérhetsz hozzám!</p>
+<p>Kalandra fel! Kezdődjön a csillaggyűjtés!</p>
+</details><span role="status" id="weekNotice"></span></div></div><div class="wkGrid"></div>
+<div class="wkFoot"><p class="wkNote"></p><button class="wkOpen" aria-haspopup="dialog">Manónaplóm</button></div>
+</div></section>
+<dialog id="wkJournal" aria-labelledby="wkJournalTitle"><h2 id="wkJournalTitle">Manónaplóm</h2><div id="wkEntries"></div><p class="wkNote"></p><small>A webhelyadatok törlésével a napló is törlődik.</small><button>Vissza a küldetéshez</button></dialog>
+<dialog id="wkAward" aria-labelledby="prize"></dialog>
 <h2 class="heading">Játéktár</h2>
 <div class="paths"><a href="#nyelvtan"><span aria-hidden="true" style="display:grid;place-items:center;height:48px"><svg width="42" height="42" viewBox="0 0 48 48"><g transform="translate(14 3) rotate(-7 10 10)"><rect y="2" width="20" height="20" rx="4" fill="#95361c"/><rect width="20" height="20" rx="4" fill="#cd4930"/><rect x="2" y="2" width="16" height="16" rx="2" fill="#fff1ce"/><text x="10" y="15" text-anchor="middle" style="font:bold 14px Arial" fill="#95361c">A</text></g><g transform="translate(3 23) rotate(-3 10 10)"><rect y="2" width="20" height="20" rx="4" fill="#194767"/><rect width="20" height="20" rx="4" fill="#236e9b"/><rect x="2" y="2" width="16" height="16" rx="2" fill="#fff1ce"/><text x="10" y="15" text-anchor="middle" style="font:bold 14px Arial" fill="#194767">B</text></g><g transform="translate(25 23) rotate(5 10 10)"><rect y="2" width="20" height="20" rx="4" fill="#8d4006"/><rect width="20" height="20" rx="4" fill="#bb640c"/><rect x="2" y="2" width="16" height="16" rx="2" fill="#fff1ce"/><text x="10" y="15" text-anchor="middle" style="font:bold 14px Arial" fill="#8d4006">C</text></g></svg></span>Nyelvtan</a><a href="#szovegertes"><span>📖</span>Szövegértés</a><a href="#olvasas"><span>⚡</span>Olvasásfejlesztés</a><a href="#iras"><span>✍️</span>Írás</a><a href="#logika"><span>🔎</span>Logikai feladványok</a><a href="#nyomtathato"><span>✎</span>Feladatlapok</a></div>
 <div class="sign">A Manó Tanoda megálmodója <a href="#rolam">Csúcs Adrienn – Adri néni →</a></div>

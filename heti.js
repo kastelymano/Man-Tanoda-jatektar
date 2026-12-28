@@ -106,36 +106,33 @@ function render(){
  }
 }
 const wide=matchMedia('(min-width: 760px)');
-let collection=[],sample=false,page=0;
+let collection=[],page=0;
 journal.innerHTML=`
 <div class="albumHead"><h2 id="wkJournalTitle">Manónaplóm</h2><button aria-label="Bezárás" id="bookClose">×</button></div>
 <div class="albumStatus" aria-live="polite"></div>
 <div id="wkEntries"></div>
 <div class="wkTurn"><button aria-label="Előző oldal">‹</button><span></span><button aria-label="Következő oldal">›</button></div>
-<button id="sampleBook"></button>
 <small>A saját matricáidat ez a böngésző őrzi. A webhelyadatok törlésével a napló is törlődik.</small>`;
-const pages=journal.querySelector('#wkEntries'),toggle=journal.querySelector('#sampleBook');
+const pages=journal.querySelector('#wkEntries');
 const [prev,next]=journal.querySelectorAll('.wkTurn button');
 function drawBook(last=false){
- const list=sample?Array.from({length:11},(_,i)=>current-(10-i)*7*day):collection;
+ const list=collection;
  const step=wide.matches?2:1, total=step*Math.max(1,Math.ceil(list.length/(4*step)));
  page=last?total-step:Math.min(total-step,Math.floor(page/step)*step);
- journal.querySelector('.albumStatus').textContent=sample?'Mintafüzet · Ezek próbamatricák.':list.length?list.length+' saját matrica · Szép gyűjtemény!':'Teljesítsd a három kihívást az első matricádért!';
- toggle.textContent=sample?'Vissza a saját füzetemhez':'Megnézem a mintafüzetet';
+ journal.querySelector('.albumStatus').textContent=list.length?list.length+' saját matrica · Szép gyűjtemény!':'Teljesítsd a három kihívást az első matricádért!';
  prev.disabled=page===0;next.disabled=page+step>=total;
  journal.querySelector('.wkTurn span').textContent=(page+1)+(step===2?'–'+(page+2):'')+' / '+total;
  pages.innerHTML=Array.from({length:step},(_,j)=>{
   const start=(page+j)*4;
-  return '<section class="wkSheet"><header>✦ &nbsp; '+(sample?'Mintafüzet':'Manómatricáim')+' &nbsp; ✦</header><div class="wkSlots">'+Array.from({length:4},(_,i)=>{
+  return '<section class="wkSheet"><header>✦ &nbsp; Manómatricáim &nbsp; ✦</header><div class="wkSlots">'+Array.from({length:4},(_,i)=>{
    const n=start+i,t=list[n];
    return t?'<div class="sticker" style="--h:'+([35,170,274,349,202][n%5])+'">'+medal(t)+'</div>':'<div class="wkEmpty" aria-label="Üres matricahely"><span>☆</span>'+(n===list.length?'Ide kerül majd':'')+'</div>';
   }).join('')+'</div><footer>– '+(page+j+1)+' –</footer></section>';
  }).join('');
 }
-function openBook(){sample=false;drawBook(true);journal.showModal();journal.scrollTop=0}
+function openBook(){drawBook(true);journal.showModal();journal.scrollTop=0}
 home.querySelector('.wkOpen').onclick=openBook;
 journal.querySelector('#bookClose').onclick=()=>journal.close();
-toggle.onclick=()=>{sample=!sample;page=0;drawBook(!sample);journal.scrollTop=0};
 function turn(d){if((d<0?prev:next).disabled)return;page+=d*(wide.matches?2:1);drawBook()}
 prev.onclick=()=>turn(-1);next.onclick=()=>turn(1);
 journal.onkeydown=e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)};

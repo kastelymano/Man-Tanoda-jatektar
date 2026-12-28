@@ -65,7 +65,6 @@
 .wkTurn{margin:13px auto 5px;font-weight:bold}
 #wkJournal button:disabled{opacity:.35;cursor:default}
 #wkJournal .wkTurn button{font:30px Georgia;padding:0;width:50px}
-#wkJournal #sampleBook{margin:auto;background:none;color:#185448;text-decoration:underline}
 #wkJournal>small{display:block;font:13px system-ui}
 @media(max-width:759px){
 #wkJournal{max-width:min(97vw,460px);padding:7px}

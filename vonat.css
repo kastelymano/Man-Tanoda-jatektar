@@ -1,0 +1,50 @@
+main{max-width:1060px;padding:clamp(12px,2vw,24px)}
+#sky{height:clamp(142px,19vw,194px);overflow:hidden;border-radius:20px;position:relative;background:#b9e8f4;border:2px solid #deb273}
+#sky:after,#yard:before{content:"";position:absolute;inset:auto 0 0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 7px,#83532e 7px 21px,transparent 21px 28px);border-top:5px solid #463832}
+#train{position:absolute;bottom:15px;left:calc(50% - 88px);height:148px;width:177px;transform-origin:bottom center}
+#train img{position:absolute;top:31px;left:96px;width:63px;height:58px;object-fit:cover;object-position:top}
+#train i,.wagon:before,.wagon:after{box-sizing:border-box;position:absolute;bottom:0;left:19px;width:32px;height:32px;border-radius:50%;background:radial-gradient(#ffe072 19%,#593821 22% 30%,transparent 33%),repeating-conic-gradient(#efb346 0 12deg,#a64129 12deg 45deg);border:4px solid #482f20}
+#train i+i{left:58px}#train i+i+i{left:108px;width:51px;height:51px}
+#train em{position:absolute;left:34px;top:22px;border-radius:50%;width:18px;height:18px;background:#fff;animation:puff 2s infinite}
+@keyframes puff{to{transform:translate(31px,-22px) scale(2);opacity:0}}
+.running #train{left:-190px;transition:left 2.3s ease-in}
+.running i{animation:roll .5s linear infinite}
+@keyframes roll{to{transform:rotate(-360deg)}}
+#cars{position:absolute;display:flex;left:175px;bottom:0;gap:6px;transform:scale(.62);transform-origin:left bottom}
+#cars .wagon{min-width:135px;text-align:center;padding:12px 4px}
+#yard{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;position:relative;padding:0 3px 14px}
+.wagon{position:relative;color:#372317;border:3px solid #683d22;background:var(--paint);padding:10px 4px 12px;border-radius:12px 12px 6px 6px;box-shadow:inset 0 4px #ffffff57,inset 0 -5px #0002,0 4px #75452a;font:bold clamp(18px,2vw,23px) Arial;margin:0 0 23px;touch-action:none;user-select:none;cursor:grab}
+.wagon span{display:block;background:#fff5d5;border:2px solid #854c24;border-radius:8px;padding:7px 0}
+.wagon:before,.wagon:after{content:'';bottom:-26px;left:9%;height:28px;width:28px}
+.wagon:after{left:auto;right:9%}
+.wagon[aria-pressed=true],.over{outline:4px solid #245aac;transform:translateY(-5px)}
+.ghost{position:fixed;opacity:.94;pointer-events:none;z-index:10;transform:rotate(-4deg)}
+#progress,summary{font-weight:bold;color:#195447;margin:12px 0}
+#note{font-weight:bold;color:#74401b}
+summary{cursor:pointer;padding:6px}
+#abc{font-weight:bold;word-spacing:6px;line-height:1.9}
+#back{color:#623817;background:#fff2d6;border-color:#deb273;margin:8px}
+#end button{margin:4px}
+@media(max-width:880px){#train{scale:.82}#yard{grid-template-columns:repeat(3,1fr);row-gap:15px;background:repeating-linear-gradient(transparent 0 89px,#725436 89px 94px,transparent 94px 109px)}#yard:before{display:none}.wagon{height:71px;font-size:19px}#yard{padding-bottom:0}}
+@media(max-width:570px){#yard{grid-template-columns:repeat(2,1fr)}#guide{font-size:16px}#sky{height:141px}main.play #sky{height:104px}main.play #train{scale:.59}.levels button{padding:10px 20px}.wagon{padding-inline:1px}}
+@media(prefers-reduced-motion:reduce){#train em,.running i{animation:none}.running #train{transition:none}}
+.running #train{left:-820px}
+#cars{pointer-events:none}
+#track{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#sky:after{pointer-events:none}
+main.play #sky{position:sticky;top:0;z-index:3}
+main.play #train{left:10px;scale:1;transform-origin:bottom left;transform:scale(.88)}
+main.play .running #train{left:-1100px}
+#cars{transform:scale(.93);align-items:flex-end;bottom:-1px}
+#cars .wagon{min-width:132px;padding:8px 3px;white-space:nowrap;cursor:default}
+#plus{font:bold 46px/1 system-ui;display:grid;place-items:center;min-width:114px;height:76px;border:4px dashed #126050;border-radius:14px;color:#125047;background:#fff9de;margin:0 10px 8px 3px}
+#yard{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;padding:0}
+#yard:before{display:none}
+#yard .wagon,.ghost{width:min(220px,82%);height:46px;padding:3px 6px 6px;margin-bottom:15px;box-shadow:inset 0 3px #fff5,0 3px #75452a}
+#yard .wagon span,.ghost span{padding:1px}
+#yard .wagon:before,#yard .wagon:after,.ghost:after,.ghost:before{width:19px;height:19px;bottom:-18px;border-width:2px}
+#note:empty{display:none}
+#progress{margin:6px}
+@media(max-width:880px){main.play #train{transform:scale(.73)}}
+@media(max-width:570px){main.play #train{transform:scale(.57)}#cars{transform:scale(1.05)}#cars .wagon{font-size:25px;min-width:188px}#plus{min-width:132px}#guide{margin:6px auto}}
+#plus{pointer-events:auto}#sky.over{transform:none}

@@ -28,13 +28,15 @@ button:focus-visible,a:focus-visible{outline:4px solid #e98117;outline-offset:2p
 <header><a href="index.html#irottszavak">‹ Játéktár</a></header>
 <div class="intro"><span id="lili" role="img" aria-label="Feladó"></span><div><h1>Manóposta</h1><span id="prompt"></span></div></div>
 <nav><button>Könnyű</button><button>Közepes</button><button>Nehéz</button></nav>
-<div id="progress"></div><section>
+<div id="progress"></div><link rel="stylesheet" href="envelopes.css">
+<div id="inbox"><h2 id="question"></h2><div id="tray"></div><div id="arrows"><button aria-label="Előző" onclick="center((focusSlot[level]+2)%3)">‹</button><span id="position"></span><button aria-label="Következő" onclick="center((focusSlot[level]+1)%3)">›</button></div><button hidden id="new">Új kört kérek</button></div>
+<div id="work" hidden><button id="return">‹ Borítékok</button><section>
 <div class="stats"><span id="route"></span><span id="score"></span></div>
 <div id="paper"><canvas width="1480" height="1510"></canvas></div>
 </section>
 <footer><div role="status" id="msg">Betöltöm a levelet…</div><div id="bank"></div></footer>
 <div id="done" hidden><button id="copy">Lemásolom a füzetembe</button> <button id="again">Új levelet kérek</button></div>
-<dialog><h2>Másold le a levelet!</h2><img alt="A kész levél"><button onclick="this.parentNode.close()">Vissza</button></dialog>
+</div><dialog><h2>Másold le a levelet!</h2><img alt="A kész levél"><button onclick="this.parentNode.close()">Vissza</button></dialog>
 </main>
 <style>
 section{max-width:510px;margin:auto;background:#ffedc5;padding:6px;border:1px solid #c99854;border-radius:15px;box-shadow:0 4px 0 #c99756}
@@ -90,13 +92,73 @@ const mail=[
 ]
 const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),paper=$('#paper'),bank=$('#bank'),msg=$('#msg')
 let full,blank;let level=0,round=[0,0,0],holes,pick,target,total
-function start(l){
+const pools=[[0,1,6,9,10,11,12,13,14],[2,3,7,15,16,17,18,19,20],[4,5,8,21,22,23,24,25,26,27,28,29]]
+const completed=[new Set(),new Set(),new Set()],tray=$('#tray'),focusSlot=[1,1,1]
+let slot=0,timer
+function center(i){
+ const b=tray.children[i]
+ tray.scrollLeft=b.offsetLeft+b.offsetWidth/2-tray.clientWidth/2
+ sync()
+}
+function sync(){
+ const mid=tray.getBoundingClientRect().left+tray.clientWidth/2
+ const distances=[...tray.children].map(b=>Math.abs(b.getBoundingClientRect().left+b.offsetWidth/2-mid))
+ const i=distances.indexOf(Math.min(...distances))
+ if(i<0)return
+ focusSlot[level]=i
+ Array.from(tray.children).forEach((b,k)=>b.classList.toggle('center',k===i))
+ $('#position').textContent=(i+1)+' / 3'
+}
+tray.style.position='relative'
+tray.onscroll=sync
+function inbox(l){
+ clearTimeout(timer);level=l
+ $('#work').hidden=true;$('#inbox').hidden=false
  $('main').classList.remove('finished')
- $('#progress').textContent=(1+Math.floor(round[l]/3))+'. kör · '+(1+round[l]%3)+'. levél a háromból'
+ manoKep($('#lili'),0)
+ $('#prompt').textContent='Három levél érkezett. Segítesz eltüntetni a tintapacákat?'
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===l))
+ const done=completed[l]
+ $('#progress').textContent=(1+round[l]/3)+'. kör · '+done.size+' / 3 levél kész'
+ $('#question').textContent=done.size===3?'Mindhárom levél elkészült!':done.size?'Melyik legyen a következő?':'Melyik levelet bontod ki először?'
+ $('#new').hidden=done.size!==3
+ tray.replaceChildren()
+ for(let i=0;i<3;i++){
+ const [from,to]=mail[pools[l][(round[l]+i)%pools[l].length]]
+ const b=document.createElement('button')
+ b.className='env'+(done.has(i)?' opened':'')
+ b.innerHTML='<span class="wrap"><span class="flap"></span><span class="note"></span><span class="front"></span><span class="stamp"><i></i></span><span class="seal">♥</span><span class="address">'+names[to]+' részére</span>'+(done.has(i)?'<span class="star">★</span>':'')+'</span>'+names[from]+' levele'
+ manoKep(b.querySelector('i'),from)
+ b.setAttribute('aria-label',names[from]+' levele, címzett '+names[to]+(done.has(i)?', kész, újraolvasás':''))
+ b.onclick=()=>{
+ if(timer)return
+ slot=i;focusSlot[l]=i
+ b.classList.add('opened')
+ timer=setTimeout(()=>{
+ timer=null;$('#inbox').hidden=true;$('#work').hidden=false;start(l)
+ if(done.has(i)){
+ ctx.putImageData(full,0,0);paper.replaceChildren(c);bank.replaceChildren();holes=[]
+ $('#score').textContent='⭐ Kész';$('#done').hidden=false;msg.textContent='Ezt a levelet már megoldottad.'
+ $('#again').textContent='Vissza a levelekhez';$('#again').onclick=()=>inbox(level)
+ }
+ scrollTo(0,0)
+ },done.has(i)||matchMedia('(prefers-reduced-motion: reduce)').matches?0:680)
+ }
+ tray.append(b)
+ }
+ timer=null;center(focusSlot[l]);scrollTo(0,0)
+}
+$('#return').onclick=()=>inbox(level)
+$('#new').onclick=next
+
+function start(l){
+ $('#return').hidden=false
+ $('main').classList.remove('finished')
+ $('#progress').textContent=(1+Math.floor(round[l]/3))+'. kör · '+(1+completed[l].size)+'. levél a háromból'
  level=l;pick=target=null;holes=[];bank.replaceChildren();paper.replaceChildren(c);$('#done').hidden=true
  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===l))
- const pool=[[0,1,6,9,10,11,12,13,14],[2,3,7,15,16,17,18,19,20],[4,5,8,21,22,23,24,25,26,27,28,29]][l]
- const [from,to,body,extra='']=mail[pool[round[l]%pool.length]]
+ const pool=pools[l]
+ const [from,to,body,extra='']=mail[pool[(round[l]+slot)%pool.length]]
  const rows=body.split('|')
  c.height=250+180*rows.length
  $('section').style.setProperty('--ratio',1480/c.height)
@@ -153,17 +215,18 @@ function check(){
  if(!holes.length){
  bank.replaceChildren();$('#done').hidden=false;msg.textContent='Minden a helyén van!'
  $('main').classList.add('finished')
- const last=round[level]%3===2
- $('#again').textContent=last?'Elolvastam a levelet':'Következő levél'
- $('#again').onclick=last?reward:next
+ completed[level].add(slot);const last=completed[level].size===3;$('#return').hidden=last
+ $('#again').textContent=last?'Elolvastam a levelet':'Vissza a levelekhez'
+ $('#again').onclick=last?reward:()=>inbox(level)
  $('section').scrollIntoView({block:'center'})
  }
  }else msg.textContent='Olvasd el újra a sort, és próbáld meg még egyszer!'
  pick=target=null
 }
 $('#copy').onclick=()=>{$('dialog img').src=c.toDataURL();$('dialog').showModal()}
-function next(){round[level]++;start(level);scrollTo(0,0)}
+function next(){round[level]+=3;completed[level].clear();inbox(level)}
 function reward(){
+ $('#return').hidden=false
  const label='Új kört kérek'
  $('#again').textContent=label
  $('#again').onclick=next
@@ -174,5 +237,5 @@ function reward(){
  const back=document.createElement('button')
  back.textContent='Vissza a levélhez';back.onclick=()=>d.close();d.append(back)
 }
-document.fonts.load('120px Tanoda').then(()=>{document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>start(i));if(location.search==='?hetvege'){round[2]=9;start(2);return}start(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)})
+document.fonts.load('120px Tanoda').then(()=>{document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>inbox(i));if(location.search==='?hetvege'){round[2]=9;inbox(2);return}inbox(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)})
 </script>

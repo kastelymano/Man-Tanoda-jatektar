@@ -1,0 +1,32 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rendezd be Manófalut! · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui;text-align:center}main,nav{max-width:780px;width:94%;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#195447;font:bold 21px Georgia}#hangkapcsolo{margin:0!important}
+main{background:#fffcf3;border:2px solid #deb273;border-radius:28px;padding:clamp(14px,4vw,36px);box-shadow:0 6px #cc9757}h1{font: bold clamp(26px,5vw,42px)/1.15 Georgia;color:#194e43;margin:10px auto 16px}small{font-size:14px;font-weight:700;color:#925323}p{margin:10px auto}button{font:bold 18px system-ui;cursor:pointer;background:#15604f;color:white;border:2px solid transparent;padding:12px 19px;border-radius:20px;touch-action:manipulation}button:focus-visible{outline:4px solid #4285bf}button:enabled:hover{filter:brightness(.93)}.guide{display:flex;align-items:center;justify-content:center;max-width:530px;margin:auto}.guide img{width:32%;max-width:140px}.guide p{background:#fff0c8;border:1px solid #ebc479;text-align:left;border-radius:18px;padding:13px;font-size:clamp(16px,3vw,19px)}.levels,#choices{display:flex;gap:12px;justify-content:center;margin:15px auto;flex-wrap:wrap}.levels button,#choices button{color:#57311a;background:#fff2d6;border-color:#deb273;flex:1}.levels button[aria-pressed=true]{color:white;background:#15604f;border-color:#15604f}.levels span{display:block;font-size:15px;font-weight:500}#panel{display:grid;place-items:center;min-height:145px;background:#fff3d4;border:2px solid #e8c68b;border-radius:22px;margin:12px auto;font:bold clamp(28px,6.6vw,66px)/1.2 Arial;color:#143f36;overflow-wrap:anywhere}#choices button{font: bold clamp(21px,3.8vw,32px) Arial;padding:14px 10px}#choices .good{border-color:green;background:#daf2da}#choices .bad{border-color:#b54331;background:#ffe0dc}#status{font-weight:bold}#change{background:transparent;color:#76421b;text-decoration:underline;font-size:16px;margin-top:8px}footer{margin:22px auto;font-size:14px}progress{width:90%;height:13px;accent-color:#197054}[hidden]{display:none!important}
+@media(max-width:550px){.levels,#choices{flex-direction:column;gap:8px}.levels button{display:flex;justify-content:space-between;align-items:center}#panel{min-height:108px}#choices button{font-size:24px;padding:10px}h1{margin:6px auto 10px}}
+</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
+<nav><a style="color:inherit;font-size:18px" href="index.html#logika">‹ Játéktár</a></nav>
+<main><small>LOGIKA　✦　2. OSZTÁLY</small>
+<link rel="stylesheet" href="falu.css">
+<h1>Rendezd be Manófalut!</h1>
+<div class="levels"><button>Könnyű<span>3 házikó</span></button><button>Közepes<span>4 házikó</span></button><button>Nehéz<span>5 házikó</span></button></div>
+<div id="score"></div>
+<div id="guide" aria-live="polite"><div id="sample"></div><div id="text"></div></div>
+<div id="field" aria-label="Manófalu">
+<svg id="garden" viewBox="0 0 600 600" aria-hidden="true">
+<defs>
+<radialGradient id="lawn"><stop stop-color="#f8ef91"/><stop offset=".78" stop-color="#add968"/><stop offset="1" stop-color="#76b55b"/></radialGradient>
+<pattern id="stones" width="32" height="22" patternUnits="userSpaceOnUse"><rect width="32" height="22" fill="#db9951"/><path stroke="#ffe0a2" stroke-linecap="round" stroke-width="9" d="M5 5h21M-8 16h18m12 0h18"/></pattern>
+<path id="paths" d="M-5 200H605M-5 400H605M200 -5V605M400 -5V605M300 200V400M200 300H400"/>
+<g id="flower"><path fill="#477b40" d="M0 10Q-18 10 -16 -3Q0 -2 0 10Q9 -8 19 -3Q15 12 0 10"/><path fill="currentColor" d="M0 -5C-12 -21 -16 -1 -7 0C-22 8 -4 17 0 7C7 17 19 6 8 0C20 -9 4 -18 0 -5"/><circle r="5" fill="#ffb528"/></g>
+</defs>
+<rect width="600" height="600" fill="url(#lawn)"/>
+<g id="grass"></g>
+<g fill="none"><use href="#paths" stroke="#82984b" stroke-width="36"/><use href="#paths" stroke="#fff1bc" stroke-width="30"/><use href="#paths" stroke="url(#stones)" stroke-width="25"/></g>
+<g id="blooms"></g></svg>
+<div id="plots"></div></div>
+<div id="tray"></div>
+<div id="msg" role="status"></div>
+<button id="next" hidden>Tovább</button>
+<div id="end" hidden><button id="again">Ezt a kört újra</button> <button id="more">Új kör</button></div>
+</main><footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer>
+<script src="gyakorlas.js"></script><script src="otthonok.js"></script><script src="falu.js?v=2"></script></html>

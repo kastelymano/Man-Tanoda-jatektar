@@ -41,11 +41,13 @@ button:focus-visible,a:focus-visible{outline:4px solid #e98117;outline-offset:2p
 <style>
 section{max-width:510px;margin:auto;background:#ffedc5;padding:6px;border:1px solid #c99854;border-radius:15px;box-shadow:0 4px 0 #c99756}
 .stats{padding:3px 0 7px;font-size:clamp(14px,4vw,18px)}
-#paper{position:relative;box-shadow:0 1px 5px #85532444}
+#paper{container-type:inline-size;position:relative;box-shadow:0 1px 5px #85532444}
 canvas,dialog img{width:100%;display:block}
 #paper button{position:absolute;background:transparent;border:0;padding:0;transform:translate(-50%,-50%);min-height:32px;min-width:32px;touch-action:manipulation}
 #paper button:after{content:'';position:absolute;inset:7% 3%;background:radial-gradient(ellipse at 32% 30%,#37548c,#13255c 77%);border-radius:58% 42% 65% 35%/47% 60% 40% 53%;box-shadow:3px -3px 0 -2px #172e66,-5px 4px 0 -3px #162960;transform:rotate(-3deg)}
 #paper button:before{content:'';position:absolute;left:1%;top:0;width:5px;height:5px;background:#172e66;border-radius:50%}
+#paper button.part:after{width:var(--ink);left:50%;right:auto;translate:-50% 0;inset-block:14%;box-shadow:1px 1px 0 #152952}
+#paper button.part:before{left:calc(50% - var(--ink)/2);width:3px;height:3px;top:7%}
 #paper .sel:after{outline:3px solid #ffb526}
 footer{position:sticky;bottom:0;background:#fff9eafb;margin:9px auto 0;border-radius:16px;max-width:590px;padding:5px;z-index:2}
 #msg{font-weight:bold;font-size:16px}
@@ -61,40 +63,40 @@ h2{font:bold 20px Georgia;margin:5px}
 const mail=[
 [8,0,'Kedves [P]uszedli!|[Gy]ere el hozzám|délután egy csésze|teára! [S]ütök neked|almás pitét is.|Szeretettel:|[Cs]iling'],
 [7,1,'Szia, [S]amu!|[T]alálkozzunk ma|a játszótéren!|[H]ozd a labdádat!|Focizzunk együtt!|Barátod:|[B]eni'],
-[4,2,'Kedves Lili!|Sok [almát] szedtem|a kertben. Sütök|belőle egy [pitét].|Kérsz egy [szeletet]?|Ölellek:|Pille','ablakban kéken'],
-[1,5,'Szia, Dió!|Építsünk együtt|egy [várat] a parton!|A [vödröt] töltsd|tele [homokkal]!|Barátod:|Samu','vidáman reggel'],
-[6,3,'Szia, [M]isi!|Ma sok [hó] esett.|Építsünk hóembert[!]|Hozz egy répát|az o[rr]ának! Én|viszem a [kalapot].|Zizi','? ll'],
-[2,8,'Kedves [Cs]iling!|Köszönöm szépen|a [könyvet]! Már|o[l]vasom. Ki írta[?]|A [borítón] csak|a címet látom.|Lili','! sz'],
+[4,2,'Kedves Lili!|Sok almát szedtem|a ke[rt]ben. Sütök|belőle egy pi[té]t.|Kérsz egy sze[le]tet?|Ölellek:|Pille'],
+[1,5,'Szia, Dió!|Építsünk együtt|egy vá[ra]t a pa[rt]on!|A vödröt töltsd|tele ho[mo]kkal!|Barátod:|Samu'],
+[6,3,'Szia, Misi!|Ma sok hó esett.|É[pít]sünk hó[em]bert!|Hozz egy répát|az o[rr]ának! Én|viszem a ka[la]pot.|Zizi'],
+[2,8,'Kedves Csiling!|Kö[szö]nöm szépen|a kö[ny]vet! Már|ol[va]som. Ki írta?|A bo[rí]tón csak|a címet látom.|Lili'],
 [0,4,'Kedves [P]ille!|[A] kertben sok|virág nyílik.|[Gy]ere el hozzám!|Várlak délután!|[S]zeretettel:|Puszedli'],
-[5,7,'Szia, Beni!|A [fészekben] három|kis fióka csipog.|Az anyjuk [kukacot]|hoz nekik. Nézzük|őket [csendben]!|Dió','tollal kéket'],
-[3,6,'Szia, [Z]izi!|Merre jár a cicám[?]|Reggel a [kertben]|lá[tt]am. Ha hallod,|hogy [nyávog], szólj|nekem is!|Misi','! pp']
-,[2,6,'Kedves [Z]izi!|[M]a bábozunk.|[T]e leszel a nyuszi.|Én leszek a róka.|Hozd a bábodat!|Ölellek:|[L]ili'],
+[5,7,'Szia, Beni!|A fé[sz]ekben három|kis fióka csi[po]g.|Az anyjuk ku[ka]cot|hoz nekik. Nézzük|őket csendben!|Dió'],
+[3,6,'Szia, Zizi!|Me[rr]e jár a cicám?|Re[gg]el a kertben|lá[tt]am. Ha hallod,|hogy ny[áv]og, szólj|nekem is!|Misi'],
+[2,6,'Kedves [Z]izi!|[M]a bábozunk.|[T]e leszel a nyuszi.|Én leszek a róka.|Hozd a bábodat!|Ölellek:|[L]ili'],
 [3,7,'Szia, [B]eni!|[K]ész a kis tutaj.|[Gy]ere a patakhoz!|Vajon úszik majd|a vízen?|Barátod:|[M]isi'],
 [5,8,'Kedves [Cs]iling!|[H]allod a zenét?|[A] téren ma este|a manók táncolnak.|Te is eljössz?|Barátod:|[D]ió'],
 [6,2,'Szia, [L]ili!|[M]a van a cicám|születésnapja.|[Gy]ere át hozzánk!|Lesz torta is.|Ölellek:|[Z]izi'],
 [1,0,'Szia, [P]uszedli!|[A] fa alatt egy|kis sün szuszog.|[N]ézzük meg őt!|Halkan gyere!|Barátod:|[S]amu'],
 [4,3,'Szia, [M]isi!|[T]aláltam egy szép|kék tollat.|[V]ajon kié lehet?|Mit gondolsz?|Üdvözöl:|[P]ille'],
-[8,1,'Szia, Samu!|Kis [halak] úsznak|a tóban. A [parton]|egy béka ül.|Hallod, milyen|hangosan [brekeg]?|Csiling','száll kendőt'],
-[7,4,'Kedves Pille!|A [szél] ma erősen|fúj. Hozd a színes|[sárkányodat]!|Lássuk, milyen|magasra [repül]!|Beni','rajzol csészében'],
-[0,6,'Szia, Zizi!|A [sütőben] már sül|a kalács. Érzed|az édes [illatát]?|Egy szelet rád is|[vár] a konyhában.|Puszedli','labdát ugrik'],
-[3,8,'Kedves Csiling!|Eltört a [ceruzám]|hegye. Nálad van|a [hegyezőm]? Még|egy [házat] akarok|rajzolni.|Misi','lakik papíron'],
-[2,0,'Szia, Puszedli!|Nyílik a [rózsa]|a kertben. Egy|[méhecske] zümmög|a szirmok között.|Gyere, [nézd] meg!|Lili','cipőt futnak'],
-[6,5,'Kedves Dió!|A [postás] ma egy|csomagot hozott.|A dobozban egy|[sapka] lapult.|Te [kötötted] nekem?|Zizi','úsztál fáról'],
-[1,2,'Kedves [L]ili!|Holna[p] a tónál|leszek. Hozd a|[távcsövedet] is!|Vajon látunk majd|egy gólyát[?]|Samu','! r'],
-[4,7,'Szia, [B]eni!|A kis [nyuszim]|a fűben ü[l].|Hozz neki egy|[répát], ha jössz[!]|Várlak!|Pille','? n'],
-[5,1,'Kedves [S]amu!|Ki hagyta i[tt] a|[labdáját] a padon[?]|A nevedet látom|rajta. Nálam van|a [labda].|Dió','! pp'],
-[8,4,'Szia, [P]ille!|Hol a kulcsom[?]|Tegnap ná[l]ad|voltam. Nézz be|a [szőnyeg] alá is!|Köszönöm!|Csiling','! t'],
-[0,5,'Szia, [D]ió!|Ma e[s]ik az eső.|Hozd a [csizmádat]!|A nagy tócsában|úszik a [hajóm].|Gyere gyorsan[!]|Puszedli','? ll'],
-[7,3,'Szia, [M]isi!|Miért ugat a|[kutyád] a kapunál[?]|Egy ci[c]a lapul|a [bokor] alatt.|Talán őt látja.|Beni','! b']
-,[2,4,'Kedves [P]ille!|Szombaton|pizsamapartit|tartok. Szeretettel|várlak[!]|Hozd magaddal|a [pizsamádat] és|a kedvenc|plü[ss]állatodat!|Este [mesét]|olvasunk, és sokat|nevetünk.|Ölellek:|Lili','? zz']
-,[7,1,'Szia, [S]amu!|Van kedved ma|délután e[gy]ütt|elkészíteni|a [hétvégi] házi|feladatot[?]|Hozd magaddal|a füzeteidet és|a [tolltartódat]!|Ha végzünk, még|focizhatunk is.|Barátod:|Beni','! ny']
-,[4,8,'Kedves [Cs]iling!|Vasárnap délután|társasjátékozni|hívlak. Új [játékot]|kaptam a|[nagymamámtól].|Puszedli és Zizi|is velünk já[t]szik|majd.|Ugye te is eljössz[?]|Ölellek:|Pille','! d']
-,[2,6,'Szia, Zizi!|Puszedlitől|hallottam, hogy|megbetegedtél.|Nagyon [hiányzol]!|Pihenj sokat, és|igyál finom, mézes|[teát]! Remélem,|hamarosan újra|együtt [játszhatunk].|Gyógyulj meg|mielőbb!|Ölellek:|Lili','sétál ablakban']
-,[1,3,'Szia, Misi!|Van kedved|szombat délután|[mozizni] nálam?|Egy nagyon vicces|mesefilmet|szeretnék|megmutatni neked.|Készítek|pattogatott|[kukoricát] is.|Hozd magaddal|a kedvenc|[párnádat]!|Barátod:|Samu','erdőben nevet']
-,[8,4,'Kedves Pille!|Ma délután|[korcsolyázni]|megyünk Benivel.|Van kedved velünk|tartani?|A jégpálya|[bejáratánál]|találkozunk három|órakor. Öltözz|melegen, és a|[kesztyűdet] se|felejtsd otthon!|Szeretettel:|Csiling','szánkó réten']
-,[3,1,'Szia, [S]amu!|[H]allottam, hogy|fáj a lábad.|[Sz]ívesen segítek|bevásárolni.|[Cs]ak szólj, ha|szükséged van|valamire!|Barátod:|Misi']
-,[6,8,'Kedves [Cs]iling!|[H]allottad, hogy|holnap milyen|meleg lesz?|[E]lmehetnénk|a strandra.|[M]it szólsz hozzá?|Ölellek:|Zizi']
-,[5,0,'Kedves [P]uszedli!|[H]a a napokban|erre jársz,|szeretettel várlak|egy csésze teára.|[J]ó lenne egy|kicsit beszélgetni!|Szeretettel:|[D]ió']
+[8,1,'Szia, Samu!|Kis ha[la]k úsznak|a tó[ba]n. A parton|egy béka ül.|Hallod, milyen|hangosan bre[ke]g?|Csiling'],
+[7,4,'Kedves Pille!|A szél ma e[rő]sen|fúj. Hozd a színes|sár[ká]nyodat!|Lássuk, milyen|ma[ga]sra repül!|Beni'],
+[0,6,'Szia, Zizi!|A sü[tő]ben már sül|a kalács. Érzed|az édes il[la]tát?|Egy szelet rád is|vár a ko[ny]hában.|Puszedli'],
+[3,8,'Kedves Csiling!|Eltört a ce[ru]zám|hegye. Nálad van|a he[gy]ezőm? Még|egy házat akarok|raj[zo]lni.|Misi'],
+[2,0,'Szia, Puszedli!|Nyílik a ró[zs]a|a kertben. Egy|mé[he]cske zümmög|a szi[rm]ok között.|Gyere, nézd meg!|Lili'],
+[6,5,'Kedves Dió!|A postás ma egy|cso[ma]got hozott.|A do[bo]zban egy|sa[pk]a lapult.|Te kötötted nekem?|Zizi'],
+[1,2,'Kedves Lili!|Ho[ln]ap a tónál|le[sz]ek. Hozd a|tá[vcs]övedet is!|Vajon látunk majd|egy gó[ly]át?|Samu'],
+[4,7,'Szia, Beni!|A kis nyu[sz]im|a fűben ül.|Hozz ne[k]i egy|ré[pá]t, ha jössz!|Vá[rl]ak!|Pille'],
+[5,1,'Kedves Samu!|Ki ha[gy]ta itt a|la[bd]áját a padon?|A ne[ve]det látom|rajta. Ná[la]m van|a labda.|Dió'],
+[8,4,'Szia, Pille!|Hol a ku[lcs]om?|Te[gn]ap nálad|voltam. Nézz be|a sző[ny]eg alá is!|Kö[szö]nöm!|Csiling'],
+[0,5,'Szia, Dió!|Ma esik az eső.|Hozd a csi[zm]ádat!|A nagy tó[csá]ban|úszik a ha[jó]m.|Gyere gyo[rs]an!|Puszedli'],
+[7,3,'Szia, Misi!|Miért ugat a|ku[ty]ád a ka[pu]nál?|Egy cica lapul|a bo[ko]r a[la]tt.|Talán őt látja.|Beni'],
+[2,4,'Kedves Pille!|Szo[mba]ton|pi[zsa]mapartit|tartok. Szeretettel|várlak!|Hozd ma[ga]ddal|a pizsamádat és|a kedvenc|plüssállatodat!|Este mesét|olvasunk, és sokat|ne[ve]tünk.|Ölellek:|Lili'],
+[7,1,'Szia, Samu!|Van kedved ma|dé[lut]án e[gyü]tt|elkészíteni|a hétvégi házi|fe[la]datot?|Hozd magaddal|a füzeteidet és|a to[ll]tartódat!|Ha végzünk, még|focizhatunk is.|Barátod:|Beni'],
+[4,8,'Kedves Csiling!|Va[sár]nap délután|tár[sas]játékozni|hívlak. Új játékot|kaptam a|na[gy]mamámtól.|Puszedli és Zizi|is ve[lün]k játszik|majd.|Ugye te is eljössz?|Ölellek:|Pille'],
+[2,6,'Szia, Zizi!|Puszedlitől|ha[ll]ottam, hogy|megbetegedtél.|Nagyon hiányzol!|Pi[he]nj sokat, és|igyál finom, mézes|teát! Remélem,|ha[ma]rosan újra|együtt játszhatunk.|Gyógyulj meg|mielőbb!|Ölellek:|Lili'],
+[1,3,'Szia, Misi!|Van kedved|szombat délután|mo[zi]zni nálam?|Egy nagyon vicces|me[se]filmet|szeretnék|megmutatni neked.|Készítek|pattogatott|ku[ko]ricát is.|Hozd magaddal|a kedvenc|párnádat!|Barátod:|Samu'],
+[8,4,'Kedves Pille!|Ma délután|ko[rc]solyázni|megyünk Benivel.|Van kedved velünk|tartani?|A jég[pá]lya|bejáratánál|találkozunk három|órakor. Öltözz|me[le]gen, és a|kesztyűdet se|felejtsd otthon!|Szeretettel:|Csiling'],
+[3,1,'Szia, [S]amu!|[H]allottam, hogy|fáj a lábad.|[Sz]ívesen segítek|bevásárolni.|[Cs]ak szólj, ha|szükséged van|valamire!|Barátod:|Misi'],
+[6,8,'Kedves [Cs]iling!|[H]allottad, hogy|holnap milyen|meleg lesz?|[E]lmehetnénk|a strandra.|[M]it szólsz hozzá?|Ölellek:|Zizi'],
+[5,0,'Kedves [P]uszedli!|[H]a a napokban|erre jársz,|szeretettel várlak|egy csésze teára.|[J]ó lenne egy|kicsit beszélgetni!|Szeretettel:|[D]ió']
 ]
 const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),paper=$('#paper'),bank=$('#bank'),msg=$('#msg')
 let full,blank;let level=0,round=[0,0,0],holes,pick,target,total
@@ -169,7 +171,7 @@ function start(l){
  c.height=250+180*rows.length
  $('section').style.setProperty('--ratio',1480/c.height)
  manoKep($('#lili'),from);$('#route').textContent='✉ '+names[from]+' → '+names[to]
- $('#prompt').textContent=['Pótold a kezdőbetűket!','Pótold a hiányzó szavakat!','Egészítsd ki a levelet!'][l]
+ $('#prompt').textContent=['Pótold a kezdőbetűket!','Figyeld a betűk kapcsolódását! Pótold a hiányzó szórészeket!','Melyik szórész illik a paca alá? Figyeld a betűket mindkét oldalon!'][l]
  ctx.font='120px Tanoda';ctx.fillStyle='#fffefa';ctx.fillRect(0,0,1480,c.height)
  for(let y=90;y<c.height;y+=60){let base=y%180===30;ctx.fillStyle=base?'#78aed7':'#c6dcef';ctx.fillRect(0,y,1480,base?4:2)}
  ctx.fillStyle='#90bbdf';for(let x of [130,1400])ctx.fillRect(x,0,3,c.height)
@@ -180,8 +182,10 @@ function start(l){
  ctx.fillStyle='#16356b';ctx.fillText(text,x,y)
  if(x+width(text)>1395)console.warn(text,x+width(text))
  for(const m of line.matchAll(/\[(.*?)\]/g)){
- let a=m[1],left=x+width(line.slice(0,m.index).replace(/[\[\]]/g,'')),w=width(a),b=document.createElement('button')
- b.style.cssText='left:'+(left+w/2)/14.8+'%;top:'+(y-38)*100/c.height+'%;height:'+14500/c.height+'%;width:'+Math.max(145,w+65)/14.8+'%'
+ const a=m[1],prefix=line.slice(0,m.index).replace(/[\[\]]/g,''),left=x+width(prefix),w=l?width(prefix+a)-width(prefix):width(a),b=document.createElement('button')
+ if(l)b.className='part'
+ b.style.cssText='left:'+(left+w/2)/14.8+'%;top:'+(y-38)*100/c.height+'%;height:'+14500/c.height+'%;width:'+(l?w+8:Math.max(145,w+65))/14.8+'%'
+ if(l)b.style.setProperty('--ink',(w+8)/14.8+'cqw')
  b.setAttribute('aria-label',(holes.length+1)+'. tintapaca');b.answer=a;b.box=[Math.floor(left),y-121,Math.ceil(w),179];b.onclick=()=>{target=b;check()}
  holes.push(b);paper.append(b)
  }

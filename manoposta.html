@@ -89,10 +89,13 @@ const mail=[
 ,[2,4,'Kedves [P]ille!|Szombaton|pizsamapartit|tartok. Szeretettel|várlak[!]|Hozd magaddal|a [pizsamádat] és|a kedvenc|plü[ss]állatodat!|Este [mesét]|olvasunk, és sokat|nevetünk.|Ölellek:|Lili','? zz']
 ,[7,1,'Szia, [S]amu!|Van kedved ma|délután e[gy]ütt|elkészíteni|a [hétvégi] házi|feladatot[?]|Hozd magaddal|a füzeteidet és|a [tolltartódat]!|Ha végzünk, még|focizhatunk is.|Barátod:|Beni','! ny']
 ,[4,8,'Kedves [Cs]iling!|Vasárnap délután|társasjátékozni|hívlak. Új [játékot]|kaptam a|[nagymamámtól].|Puszedli és Zizi|is velünk já[t]szik|majd.|Ugye te is eljössz[?]|Ölellek:|Pille','! d']
+,[2,6,'Szia, Zizi!|Puszedlitől|hallottam, hogy|megbetegedtél.|Nagyon [hiányzol]!|Pihenj sokat, és|igyál finom, mézes|[teát]! Remélem,|hamarosan újra|együtt [játszhatunk].|Gyógyulj meg|mielőbb!|Ölellek:|Lili','sétál ablakban']
+,[1,3,'Szia, Misi!|Van kedved|szombat délután|[mozizni] nálam?|Egy nagyon vicces|mesefilmet|szeretnék|megmutatni neked.|Készítek|pattogatott|[kukoricát] is.|Hozd magaddal|a kedvenc|[párnádat]!|Barátod:|Samu','erdőben nevet']
+,[8,4,'Kedves Pille!|Ma délután|[korcsolyázni]|megyünk Benivel.|Van kedved velünk|tartani?|A jégpálya|[bejáratánál]|találkozunk három|órakor. Öltözz|melegen, és a|[kesztyűdet] se|felejtsd otthon!|Szeretettel:|Csiling','szánkó réten']
 ]
 const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),paper=$('#paper'),bank=$('#bank'),msg=$('#msg')
 let full,blank;let level=0,round=[0,0,0],holes,pick,target,total
-const pools=[[0,1,6,9,10,11,12,13,14],[2,3,7,15,16,17,18,19,20],[4,5,8,21,22,23,24,25,26,27,28,29]]
+const pools=[[0,1,6,9,10,11,12,13,14],[2,3,7,15,16,17,18,19,20,30,31,32],[4,5,8,21,22,23,24,25,26,27,28,29]]
 const completed=[new Set(),new Set(),new Set()],tray=$('#tray'),focusSlot=[1,1,1]
 let slot=0,timer
 function center(i){
@@ -237,5 +240,5 @@ function reward(){
  const back=document.createElement('button')
  back.textContent='Vissza a levélhez';back.onclick=()=>d.close();d.append(back)
 }
-document.fonts.load('120px Tanoda').then(()=>{document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>inbox(i));if(location.search==='?hetvege'){round[2]=9;inbox(2);return}inbox(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)})
+document.fonts.load('120px Tanoda').then(()=>{document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>inbox(i));if(location.search==='?kozepes4'){round[1]=9;inbox(1);return}if(location.search==='?hetvege'){round[2]=9;inbox(2);return}inbox(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)})
 </script>

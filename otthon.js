@@ -1,7 +1,7 @@
 (()=>{
  const bios=[
  'Én vagyok a Manó Tanoda főszereplője és emblémája. Látod az aranycsillagot a kezemben? A lap tetején is én integetek neked vele! Gyere, megmutatom, kikkel szoktam mesét olvasni, rejtvényt fejteni és néha egy eltűnt süti után nyomozni.',
- 'Ha eltévedünk az erdőben, előveszem a térképemet. A kedvenc jelem rajta a pici házikó. Ott lakunk!',
+ 'Ha eltévedünk az erdőben, előveszem a térképemet. A kedvenc jelem rajta a szélmalom. Ott lakom!',
  'Apró leveleket írok a barátaimnak. Néha képrejtvénybe rejtem az üzenetet. Te kinek írnál?',
  'Mindenben ritmust hallok. Ha kopog az eső, a nevemet tapsolom hozzá. Mi-si! A tiéd hány taps?',
  'A felhőkben meséket látok. Tegnap egy nyúl úszott az égen, ma meg egy óriási répa. Vajon utolérik egymást?',
@@ -17,6 +17,15 @@
    card.className='leadElf';
    card.innerHTML='<img src="puszedli.png" alt="Puszedli aranycsillaggal integet"><div><h2>Szia, '+name+' vagyok!</h2><p>'+bios[i]+'</p><a href="#jatektar">Játssz velem! →</a></div>';
  }else manoKep(card.firstChild,i);
+ const [, ,sheet,x,y]=homes.find(h=>h[0]===i);
+ const scene=document.createElement('div'),home=document.createElement('span');
+ scene.className='elfHome';
+ home.className='cottage h'+i;
+ home.style.backgroundImage='url(otthon-'+sheet+'.webp)';
+ home.style.backgroundSize=sheet==='uj'?'200% 200%':'300% 200%';
+ home.style.backgroundPosition=x+'% '+y+'%';
+ scene.append(card.firstChild,home);
+ card.prepend(scene);
  document.querySelector('#friends').append(card)
  });
  const menu=document.querySelector('#menu'),links=document.querySelector('#links');

@@ -222,3 +222,11 @@ main{padding:0 12px}
 .subtopics{width:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
 #topics .subtopics a{border:1px solid #80b481}
 @media(max-width:600px){.subtopics{padding-left:12px;border-left:2px solid #98c490;margin-left:12px}}
+#friends .elfHome{position:relative;width:100%;max-width:320px;margin:auto;isolation:isolate}
+#friends .leadElf .elfHome{flex:0 0 39%;max-width:370px}
+#friends .elfHome .cottage{display:block;width:72%;margin-left:auto;aspect-ratio:1;background-repeat:no-repeat;filter:drop-shadow(0 3px 2px #67371433)}
+#friends .elfHome :is(.elfPic,img){position:absolute;z-index:1;bottom:1%;left:0;width:40%;margin:0;filter:drop-shadow(0 2px 2px #fff)}
+#friends .elfHome img{width:43%}
+.elfHome :is(.h0,.h8,.h6){clip-path:inset(0 0 4% 0)}
+.elfHome .h1{clip-path:inset(0 3% 0 0)}
+#friends .elfHome .h5{background-size:200% 195%!important}

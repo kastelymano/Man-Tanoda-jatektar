@@ -41,7 +41,7 @@ section{max-width:510px;margin:auto;background:#ffedc5;padding:6px;border:1px so
 .stats{padding:3px 0 7px;font-size:clamp(14px,4vw,18px)}
 #paper{position:relative;box-shadow:0 1px 5px #85532444}
 canvas,dialog img{width:100%;display:block}
-#paper button{position:absolute;background:transparent;border:0;padding:0;transform:translate(-50%,-50%);height:9.6%;min-height:32px;min-width:32px;touch-action:manipulation}
+#paper button{position:absolute;background:transparent;border:0;padding:0;transform:translate(-50%,-50%);min-height:32px;min-width:32px;touch-action:manipulation}
 #paper button:after{content:'';position:absolute;inset:7% 3%;background:radial-gradient(ellipse at 32% 30%,#37548c,#13255c 77%);border-radius:58% 42% 65% 35%/47% 60% 40% 53%;box-shadow:3px -3px 0 -2px #172e66,-5px 4px 0 -3px #162960;transform:rotate(-3deg)}
 #paper button:before{content:'';position:absolute;left:1%;top:0;width:5px;height:5px;background:#172e66;border-radius:50%}
 #paper .sel:after{outline:3px solid #ffb526}
@@ -50,10 +50,10 @@ footer{position:sticky;bottom:0;background:#fff9eafb;margin:9px auto 0;border-ra
 #bank{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:5px auto}
 #bank button{font:clamp(23px,6.6vw,32px)/1.45 Tanoda;padding:3px 10px;touch-action:none;color:#183666;background:#fff;border:2px solid #cb9a58;border-radius:13px;user-select:none;box-shadow:0 2px #bd894b}
 #bank .sel{background:#ffdf8a}
-dialog{width:min(97vw,590px,76dvh);padding:8px;border:2px solid #cc9658;border-radius:16px;color:inherit}
+dialog{max-height:96dvh;overflow:auto;width:min(97vw,590px,76dvh);padding:8px;border:2px solid #cc9658;border-radius:16px;color:inherit}
 dialog::backdrop{background:#39200c99}
 h2{font:bold 20px Georgia;margin:5px}
-#progress{font-weight:bold;margin:5px}#done{margin:8px}#done button{margin:4px}main.finished footer{position:static}main.finished section{max-width:min(510px,78dvh)}
+#progress{font-weight:bold;margin:5px}#done{margin:8px}#done button{margin:4px}main.finished footer{position:static}main.finished section{max-width:min(510px,calc(78dvh * var(--ratio)))}
 </style>
 <script src="manok.js"></script><script>
 const mail=[
@@ -84,6 +84,9 @@ const mail=[
 [8,4,'Szia, [P]ille!|Hol a kulcsom[?]|Tegnap ná[l]ad|voltam. Nézz be|a [szőnyeg] alá is!|Köszönöm!|Csiling','! t'],
 [0,5,'Szia, [D]ió!|Ma e[s]ik az eső.|Hozd a [csizmádat]!|A nagy tócsában|úszik a [hajóm].|Gyere gyorsan[!]|Puszedli','? ll'],
 [7,3,'Szia, [M]isi!|Miért ugat a|[kutyád] a kapunál[?]|Egy ci[c]a lapul|a [bokor] alatt.|Talán őt látja.|Beni','! b']
+,[2,4,'Kedves [P]ille!|Szombaton|pizsamapartit|tartok. Szeretettel|várlak[!]|Hozd magaddal|a [pizsamádat] és|a kedvenc|plü[ss]állatodat!|Este [mesét]|olvasunk, és sokat|nevetünk.|Ölellek:|Lili','? zz']
+,[7,1,'Szia, [S]amu!|Van kedved ma|délután e[gy]ütt|elkészíteni|a [hétvégi] házi|feladatot[?]|Hozd magaddal|a füzeteidet és|a [tolltartódat]!|Ha végzünk, még|focizhatunk is.|Barátod:|Beni','! ny']
+,[4,8,'Kedves [Cs]iling!|Vasárnap délután|társasjátékozni|hívlak. Új [játékot]|kaptam a|[nagymamámtól].|Puszedli és Zizi|is velünk já[t]szik|majd.|Ugye te is eljössz[?]|Ölellek:|Pille','! d']
 ]
 const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),paper=$('#paper'),bank=$('#bank'),msg=$('#msg')
 let full,blank;let level=0,round=[0,0,0],holes,pick,target,total
@@ -92,26 +95,30 @@ function start(l){
  $('#progress').textContent=(1+Math.floor(round[l]/3))+'. kör · '+(1+round[l]%3)+'. levél a háromból'
  level=l;pick=target=null;holes=[];bank.replaceChildren();paper.replaceChildren(c);$('#done').hidden=true
  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===l))
- const [from,to,body,extra='']=mail[[[0,1,6,9,10,11,12,13,14],[2,3,7,15,16,17,18,19,20],[4,5,8,21,22,23,24,25,26]][l][round[l]%9]]
+ const pool=[[0,1,6,9,10,11,12,13,14],[2,3,7,15,16,17,18,19,20],[4,5,8,21,22,23,24,25,26,27,28,29]][l]
+ const [from,to,body,extra='']=mail[pool[round[l]%pool.length]]
+ const rows=body.split('|')
+ c.height=250+180*rows.length
+ $('section').style.setProperty('--ratio',1480/c.height)
  manoKep($('#lili'),from);$('#route').textContent='✉ '+names[from]+' → '+names[to]
  $('#prompt').textContent=['Pótold a kezdőbetűket!','Pótold a hiányzó szavakat!','Egészítsd ki a levelet!'][l]
- ctx.font='120px Tanoda';ctx.fillStyle='#fffefa';ctx.fillRect(0,0,1480,1510)
- for(let y=90;y<1510;y+=60){let base=y%180===30;ctx.fillStyle=base?'#78aed7':'#c6dcef';ctx.fillRect(0,y,1480,base?4:2)}
- ctx.fillStyle='#90bbdf';for(let x of [130,1400])ctx.fillRect(x,0,3,1510)
- blank=ctx.getImageData(0,0,1480,1510)
+ ctx.font='120px Tanoda';ctx.fillStyle='#fffefa';ctx.fillRect(0,0,1480,c.height)
+ for(let y=90;y<c.height;y+=60){let base=y%180===30;ctx.fillStyle=base?'#78aed7':'#c6dcef';ctx.fillRect(0,y,1480,base?4:2)}
+ ctx.fillStyle='#90bbdf';for(let x of [130,1400])ctx.fillRect(x,0,3,c.height)
+ blank=ctx.getImageData(0,0,1480,c.height)
  const width=t=>ctx.measureText(t).width
- body.split('|').forEach((line,i)=>{
- const text=line.replace(/[\[\]]/g,''),x=i===6?1210-width(text):line.endsWith(':')?1330-width(text):i===0?215:158,y=210+i*180
+ rows.forEach((line,i)=>{
+ const text=line.replace(/[\[\]]/g,''),x=i===rows.length-1?1210-width(text):line.endsWith(':')?1330-width(text):i===0?215:158,y=210+i*180
  ctx.fillStyle='#16356b';ctx.fillText(text,x,y)
  if(x+width(text)>1395)console.warn(text,x+width(text))
  for(const m of line.matchAll(/\[(.*?)\]/g)){
  let a=m[1],left=x+width(line.slice(0,m.index).replace(/[\[\]]/g,'')),w=width(a),b=document.createElement('button')
- b.style.cssText='left:'+(left+w/2)/14.8+'%;top:'+(y-38)/15.1+'%;width:'+Math.max(145,w+65)/14.8+'%'
+ b.style.cssText='left:'+(left+w/2)/14.8+'%;top:'+(y-38)*100/c.height+'%;height:'+14500/c.height+'%;width:'+Math.max(145,w+65)/14.8+'%'
  b.setAttribute('aria-label',(holes.length+1)+'. tintapaca');b.answer=a;b.box=[Math.floor(left),y-121,Math.ceil(w),179];b.onclick=()=>{target=b;check()}
  holes.push(b);paper.append(b)
  }
  })
- full=ctx.getImageData(0,0,1480,1510)
+ full=ctx.getImageData(0,0,1480,c.height)
  for(const h of holes)ctx.putImageData(blank,0,0,...h.box)
  total=holes.length;$('#score').textContent='☆ 0 / '+total
  const words=holes.map(h=>h.answer).concat(extra.split(' ').filter(Boolean))
@@ -167,5 +174,5 @@ function reward(){
  const back=document.createElement('button')
  back.textContent='Vissza a levélhez';back.onclick=()=>d.close();d.append(back)
 }
-document.fonts.load('120px Tanoda').then(()=>{document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>start(i));start(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)})
+document.fonts.load('120px Tanoda').then(()=>{document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>start(i));if(location.search==='?hetvege'){round[2]=9;start(2);return}start(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)})
 </script>

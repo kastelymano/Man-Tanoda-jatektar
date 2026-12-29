@@ -1,0 +1,25 @@
+[hidden]{display:none!important}
+.land{position:relative;overflow:hidden;border:2px solid #deb473;border-radius:20px;background:linear-gradient(#92d9ff77,transparent 58%),url(erdo.webp) center 72%/cover;height:clamp(130px,21svh,200px);container-type:inline-size}
+.land i{position:absolute;display:grid;place-items:center;aspect-ratio:1;width:min(28%,132px);border:2px solid white;border-radius:50%;font:bold clamp(18px,4cqw,26px) system-ui;color:#153950;background:radial-gradient(circle at 30% 16%,white 2%,transparent 7%),radial-gradient(circle at 48% 47%,#fffef9fa 25%,#ecffffde 49%,#b4eaf6a3 59%,#fce5ff 66%,#91dcff);box-shadow:inset 4px 4px 9px #8cdcff,inset -5px -5px 10px #ffbfea,0 3px 6px #23698744;text-shadow:0 1px white}
+.land i:before{content:'';position:absolute;inset:7%;border-top:5px solid white;border-radius:50%;transform:rotate(-32deg)}
+#home i{left:5%;top:60%;transform:translateY(-50%)}
+#home i:nth-child(2){left:36%;top:43%}
+#home i:last-child{left:67%;top:58%}
+select{font:bold 17px system-ui;color:#195447;padding:8px 14px;border:2px solid #d5ab71;border-radius:18px;background:#fff}
+#go{display:block;margin:14px auto 0}
+#field{height:clamp(280px,53svh,540px);margin:8px auto}
+#field i{top:100%;left:50%;width:min(60%,22svh,222px);font-size:clamp(21px,min(7.1cqw,3svh),32px)}
+#points,#status{font-weight:bold;color:#185446}
+#points{font-size:21px}
+#strip,#answers,#actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto}
+#strip b{font-size:clamp(16px,4.6vw,23px);color:#144943;border-radius:16px;background:#e2f4ff;padding:10px 6px;min-width:24%}
+#strip .now{outline:3px solid #d79532;background:#fff4ce}
+#answers button{font-size:clamp(19px,5vw,25px);padding:10px 14px}
+#answers button:disabled{opacity:.52}
+#settings,#undo,#replay{background:#fff2d6;color:#57311a;border-color:#deb273;font-size:16px;padding:8px 12px}
+main.running{padding:10px}
+.running h1,.running small,.running #intro{display:none}
+#status{min-height:1.6em}
+@media(max-width:550px){.levels button{padding:7px 12px}.levels{margin:10px auto}main{padding:10px}#home i{max-width:18svh}}
+#field:before{content:'';position:absolute;bottom:2%;left:0;width:min(19%,100px);aspect-ratio:3/4;background:url(nyomozok.webp) 66.667% 100%/400% 200% no-repeat}
+#field:after{content:'';position:absolute;left:min(16%,85px);bottom:min(16%,80px);height:18px;width:13px;border:3px solid #d88a30;border-radius:50%;box-shadow:inset 2px 2px #fff9;background:linear-gradient(45deg,#acf8,#fce9);transform:rotate(22deg)}

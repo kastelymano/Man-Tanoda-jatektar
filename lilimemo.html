@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lili szópárosító memóriája | Manó Tanoda</title>
+
+<style>
+@font-face{font-family:Tanoda;src:url(iras-betuk/tt17.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#fff2ce,transparent 65%),#fffaf0;color:#174e43;text-align:center;font:17px/1.35 system-ui}
+main{width:min(96%,780px);margin:auto;padding-bottom:24px}
+header,.intro,nav,.stats{display:flex;align-items:center;justify-content:center;gap:10px}
+header,.stats{justify-content:space-between;margin:0 auto;width:96%}
+header #hangkapcsolo{margin:6px 0}
+a,button{font:inherit;font-weight:700;color:inherit;cursor:pointer}
+a{text-decoration:none}
+.intro img{width:clamp(72px,19vw,108px)}
+h1{font: bold clamp(22px,4.7vw,36px) Georgia;margin:0 0 6px}
+.intro div{text-align:left}
+nav{margin:12px auto}
+button{border:2px solid #d9c89e;border-radius:20px;background:#fffef9;padding:7px 14px}
+nav button{flex:1;max-width:175px}
+small{display:block;font-weight:500}
+[aria-pressed=true]:not(#hangkapcsolo),#again{background:#195f50;color:white;border-color:#195f50}
+button:focus-visible,a:focus-visible{outline:4px solid #e98117;outline-offset:2px}
+.stats{max-width:580px;font-weight:bold}
+#reset{border:none;background:none;padding:6px}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.4vw,14px);width:min(100%,max(350px,77vh),600px);margin:8px auto 16px}
+.card{padding:0;position:relative;aspect-ratio:1.13;border:2px solid #125648;box-shadow:0 4px #12493e;border-radius:13%;background:radial-gradient(#ffffff25 1px,transparent 1.5px) 0 0/12px 12px,linear-gradient(145deg,#348e77,#126356);display:grid;place-items:center}
+.card:before{content:'';position:absolute;inset:6%;border:1.5px dashed #fff2bfaa;border-radius:11%}
+.card svg{width:58%;filter:drop-shadow(0 3px 1px #13463870)}
+.card canvas{display:none;width:100%;border-radius:11%}
+.open{background:#fff;border-color:#dfad54;box-shadow:0 4px #cca057}
+.open:before,.open svg{display:none}
+.open canvas{display:block}
+.good,.bad{border-color:var(--ink);box-shadow:0 4px var(--ink)}
+.good{--ink:#168341;background:#f2ffea;cursor:default}
+.bad{--ink:#bd3039;background:#fff4f3}
+.good:after,.bad:after{content:'✓';position:absolute;right:-3%;top:-6%;background:var(--ink);color:white;border-radius:50%;font:bold clamp(18px,3vw,26px)/1.22 Arial;width:1.22em}
+.bad:after{content:'×'}
+#message{font-weight:bold}
+#again{margin-top:10px}
+@media(max-width:520px){body{font-size:14px}nav{gap:5px}nav button{padding:7px 2px}.intro{gap:3px}.intro div{font-size:14px}header #hangkapcsolo{font-size:14px;padding:5px 10px}}
+</style><link rel="stylesheet" href="lili.css"><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
+<main>
+<header><a href="index.html#irottszavak">‹ Játéktár</a></header>
+<div class="intro"><span id="lili" role="img" aria-label="Lili"></span><div><h1>Lili szópárosító memóriája</h1><span id="prompt"></span></div></div>
+<nav aria-label="Nehézség"><button>Könnyű<small>3 pár</small></button><button>Közepes<small>6 pár</small></button><button>Nehéz<small>6 pár</small></button></nav>
+<div class="stats"><span id="pairs"></span><span id="turns"></span><button id="reset">↻ Újrakezdés</button></div>
+<div id="board"></div>
+<div role="status" id="message">Betöltöm a betűket…</div>
+<div id="end" hidden><button id="copy"></button> <button id="again">Új kör</button> <button id="same">Ezt a kört újra</button></div>
+<dialog id="book"><h2 id="heading"></h2><div id="lines"></div><button onclick="this.parentNode.close()">Vissza</button></dialog>
+</main>
+<script src="szavak.js"></script><script src="manok.js"></script><script src="gyakorlas.js"></script>
+<script>
+document.querySelector('header').append(document.getElementById('hangkapcsolo'))
+const levels=[...document.querySelectorAll('nav button')]
+const el=id=>document.getElementById(id)
+let level=Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1
+let first,delay,hits,moves,count
+function shuffle(items){
+ for(let i=items.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[items[i],items[j]]=[items[j],items[i]]
+ }
+ return items
+}
+manoKep(el('lili'),2)
+// Szintenként és írásmódonként közös méret az összes körben és a füzetben.
+const typography=new Map()
+function measureLevel(ctx,printed){
+ const key=level+'-'+ctx.font
+ if(!typography.has(key)){
+  const metrics=lists[level].flat().map(t=>ctx.measureText(t))
+  const width=Math.max(...metrics.map(m=>m.actualBoundingBoxLeft+m.actualBoundingBoxRight))
+  const top=Math.max(...metrics.map(m=>m.actualBoundingBoxAscent))
+  const bottom=Math.max(1,...metrics.map(m=>m.actualBoundingBoxDescent))
+  const scale=Math.min(printed?1.52:1.9,835/width,245/top,110/bottom)
+  typography.set(key,{scale,baseline:printed?190+(top-bottom)*scale/2:257})
+ }
+ return typography.get(key)
+}
+function draw(text,printed=false){
+ const c=document.createElement('canvas'),ctx=c.getContext('2d')
+ c.width=900;c.height=380
+ const font=printed?'bold 100px Arial':'100px Tanoda'
+ ctx.font=font
+ const m=ctx.measureText(text)
+ const {scale,baseline}=measureLevel(ctx,printed)
+ ctx.translate(450,baseline)
+ ctx.scale(scale,scale)
+ if(!printed)for(const y of [-95,-50,0,48]){
+  ctx.fillStyle=y?'#ccdfef':'#8baecb'
+  ctx.fillRect(-900/scale,y,1800/scale,(y?3:5)/scale)
+ }
+ ctx.fillStyle=printed?'#174e43':'#153f72'
+ ctx.fillText(text,(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,0)
+ c.setAttribute('aria-hidden','true')
+ return c
+}
+function score(){
+ el('pairs').textContent='Párok: '+hits+' / '+count
+ el('turns').textContent='Lépések: '+moves
+}
+const bags=[[],[],[]],current=[],last=[]
+function deal(i){
+ if(!bags[i].length){
+  bags[i]=shuffle(lists[i].slice())
+  if(bags[i][0]===last[i])bags[i].reverse()
+ }
+ return bags[i].shift()
+}
+function start(i){
+ clearTimeout(delay);delay=first=null
+ level=i;count=i?6:3;hits=moves=0
+ levels.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ el('end').hidden=true
+ el('prompt').textContent='Fordíts fel két lapot! Keresd meg az írott '+(i===2?'mondat':'szó')+' nyomtatott párját!'
+ el('board').dataset.level=i
+ el('copy').textContent=i===2?'Mondatgyűjtemény':'Szógyűjtemény'
+ el('board').replaceChildren()
+ score()
+ el('message').textContent='Melyik két csillag alatt rejtőzik egy pár?'
+ const words=current[i]??=deal(i)
+ const deck=shuffle(words.flatMap(l=>[[l,true],[l,false]]))
+ deck.forEach(([l,printed],n)=>{
+  const b=document.createElement('button')
+  b.className='card'
+  b.dataset.letter=l
+  b.setAttribute('aria-label',(n+1)+'. lefordított lap')
+  b.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#ffc650" stroke="#fff1b1" stroke-width="5" stroke-linejoin="round" d="M50 6L63 35 95 39 71 61 78 93 50 77 22 93 29 61 5 39 37 35Z"/><path fill="#ffe895" d="M50 12V53L12 41 39 38Z"/><path fill="#fff9cd" d="M77 4l3 11 10 3-10 3-3 10-3-10-10-3 10-3Z"/></svg>'
+  b.dataset.form=printed?'Nyomtatott':'Írott';b.append(draw(l,printed))
+  b.onclick=()=>flip(b)
+  el('board').append(b)
+ })
+}
+function flip(b){
+ if(delay||b.classList.contains('open'))return
+ b.classList.add('open')
+ const l=b.dataset.letter
+ b.setAttribute('aria-label',b.dataset.form+' '+l)
+ const msg=el('message')
+ if(!first){first=b;msg.textContent='Most keresd meg a párját!';return}
+ const a=first
+ first=null;moves++
+ const ok=a.dataset.letter===l&&a.dataset.form!==b.dataset.form
+ for(const card of [a,b])card.classList.add(ok?'good':'bad')
+ if(ok){
+  hits++
+  msg.textContent='Ügyes vagy, megvan egy pár!'
+  if(hits===count){
+   last[level]=current[level]
+   current[level]=null
+   msg.textContent='⭐ Mind a '+count+' párt megtaláltad '+moves+' lépésből!'
+   el('end').hidden=false
+   window.tanodaBefejezes?.()
+   unnep('A memória mestere','Lili örül, hogy minden párt megtaláltál!',msg.textContent)
+  }
+ }else{
+  msg.textContent='Ezek nem párok. Jegyezd meg a helyüket!'
+  delay=setTimeout(()=>{
+   for(const card of [a,b]){
+    card.className='card'
+    card.setAttribute('aria-label',([...el('board').children].indexOf(card)+1)+'. lefordított lap')
+   }
+   delay=null;msg.textContent='Próbáld újra!'
+  },1500)
+ }
+ score()
+ jel.sound(ok)
+}
+document.fonts.load('200px Tanoda').then(()=>{
+ levels.forEach((b,i)=>b.onclick=()=>start(i))
+ el('again').onclick=()=>start(level)
+ el('same').onclick=el('reset').onclick=()=>{current[level]??=last[level];start(level)}
+ el('copy').onclick=()=>{
+  el('heading').textContent='Másold le a '+(level===2?'mondatokat':'szavakat')+' a füzetedbe!'
+  el('lines').replaceChildren(...last[level].map(t=>{const c=draw(t);c.removeAttribute('aria-hidden');c.setAttribute('aria-label',t);return c}))
+  el('book').showModal()
+ }
+ start(level)
+}).catch(()=>el('message').textContent='A betűk nem töltődtek be. Frissítsd az oldalt!')
+</script></html>

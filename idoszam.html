@@ -1,0 +1,33 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi történt előbb? · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#fff0cf,transparent 70%),#fffaf1;color:#164e49;text-align:center;font:17px/1.35 system-ui;min-height:100vh}
+main{width:min(94%,740px);margin:auto;padding-bottom:24px}
+header,nav,.intro,.stats,#cord,#tray{display:flex;align-items:center;justify-content:space-between;gap:8px}
+a,button{color:inherit;text-decoration:none;font:inherit;font-weight:bold;cursor:pointer}
+header #hangkapcsolo{margin:6px 0}
+.intro{text-align:left;justify-content:center;gap:13px;margin:2px auto 12px}
+#pille{flex:none;width:clamp(72px,17vw,100px);aspect-ratio:3/4}
+h1{font:bold clamp(24px,6.4vw,36px) Georgia;margin:0 0 5px}
+button{touch-action:manipulation;border:2px solid #e4cda2;background:white;border-radius:17px;box-shadow:0 3px #dfc89f;padding:9px 16px}
+button:focus-visible{outline:3px solid #225fbb;outline-offset:3px}
+nav button{flex:1;padding:6px 1px}
+nav [aria-pressed=true],#go{background:#176552;color:white;border-color:#176552;box-shadow:0 3px #0e463c}
+small{display:block;font-weight:500}
+.stats{margin:17px 4px 4px;font-weight:bold}
+</style><link rel="stylesheet" href="jatekkeret.css"><link rel="stylesheet" href="unnep.css"><link rel="stylesheet" href="idoszam.css">
+<script defer src="jatekkeret.js"></script>
+<main><header><a href="index.html#reszgyakorlatok">‹ Játéktár</a></header>
+<div class="intro"><img src="puszedli.png" alt="Puszedli"><div><h1>Mi történt előbb?</h1><span id="hint">Írd a négyzetekbe, hányadikként történt az esemény! A legelsőhöz írj 1-est!</span></div></div>
+<nav aria-label="Nehézség"><button>Könnyű<small>4 mondat</small></button><button>Közepes<small>5 mondat</small></button><button>Nehéz<small>6 mondat</small></button></nav>
+<section id="play">
+<div class="stats"><span id="count"></span><span id="stars"></span></div>
+<div id="book"><h2 id="title"></h2><form id="rows" autocomplete="off"></form></div>
+<div id="msg" role="status"></div>
+<button id="go" form="rows">Ellenőrzés</button>
+<button id="next" hidden>Következő történet</button>
+<div id="finish" hidden><button id="again">Ezt a kört újra</button><button id="more">Új kör más történetekkel</button></div>
+</section>
+<footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer></main>
+<script src="ajandek.js"></script><script src="unnep.js"></script><script src="gyakorlas.js"></script><script src="idoszam-mesek.js"></script><script src="idoszam.js"></script></html>

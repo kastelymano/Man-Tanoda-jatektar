@@ -60,11 +60,13 @@ function start(l){
  level=l
  levels.forEach((b,i)=>b.setAttribute('aria-pressed',l===i))
  const take=(bank,n)=>mix(bank.filter(x=>!round.some(y=>y.src===x))).slice(0,n)
- const list=banks.flatMap((bank,i)=>take(bank,1+(i===4&&l>0||i===2&&l===2?1:0)))
+ const quotas=[[4,3,2,2,1],[2,2,2,2,3],[1,1,3,1,4]][l]
+ const list=banks.flatMap((bank,i)=>take(bank,quotas[i]))
  const sides=mix(list.map((_,i)=>i%2))
- round=mix([...list,...take(both,1+l)]).map((src,i)=>{
-  const flip=i<list.length?sides[i]:Math.random()<.5
-  return {src,words:flip?[src[1],src[0]]:src.slice(0,2),answer:src.length===4?'X':flip?'2':'1'}
+ round=mix([...list,...take(both,2+l)]).map((src,i)=>{
+  const flip=src.length===4?Math.random()<.5:sides.pop()
+  const bonus=i===13
+  return {src,bonus,words:flip?[src[1],src[0]]:src.slice(0,2),answer:src.length===4?'X':flip?'2':'1'}
  })
  render(round)
 }
@@ -75,10 +77,16 @@ function render(set){
  $('msg').textContent=set===round?'':'Próbáld meg újra ezeket a szópárokat!'
  $('stars').textContent='★ '+(round.length-items.length)+' / '+round.length
  items.forEach(item=>{
+  if(item.bonus){
+   const label=document.createElement('th')
+   label.colSpan=3
+   label.textContent='✦ 13+1 · Ráadás ✦'
+   $('rows').insertRow().append(label)
+  }
   const tr=$('rows').insertRow()
   for(const w of item.words)tr.insertCell().textContent=w
   const b=document.createElement('button')
-  b.className='tip';b.setAttribute('aria-label',item.words.join(' vagy ')+', tipp')
+  b.className='tip';b.setAttribute('aria-label',(item.bonus?'Ráadás, ':'')+item.words.join(' vagy ')+', tipp')
   b.onclick=()=>openPad(b)
   b.onkeydown=e=>{if(['1','2','X'].includes(e.key.toUpperCase())){closePad();active=b;pick(e.key.toUpperCase())}}
   tr.insertCell().append(b)

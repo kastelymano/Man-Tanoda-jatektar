@@ -1,5 +1,5 @@
 <!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vendégség Manófaluban · Manókalandok</title>
+<title>Manókalandok · Manó Tanoda</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui}
 main{width:min(95%,960px);margin:auto;padding-bottom:40px}header,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -9,7 +9,8 @@ article{display:grid;grid-template-columns:39% 1fr}
 #art{background:url(covers2.png) right bottom/200% 200%;aspect-ratio:1;align-self:center;border-radius:20px}
 section{padding:clamp(16px,3vw,30px);align-self:center}
 h1,h2{color:#155746;font:bold clamp(26px,5vw,42px)/1.15 Georgia;margin:8px 0}
-h2{font-size:25px;margin:32px 0 14px}
+h1{text-align:center}
+main>h2{font-size:25px;margin:32px 0 14px}
 p{margin:12px 0}small{font:600 15px system-ui;color:#85502d}
 a{display:inline-block;text-decoration:none;background:#155746;color:white;border-radius:24px;padding:12px 20px;font:bold 18px system-ui}
 details{margin:13px 0;border-radius:17px;box-shadow:0 3px #c79051}
@@ -24,11 +25,51 @@ summary b{border-radius:50%;background:#ffedbb;min-width:40px;text-align:center;
 #loco img{position:absolute;top:31px;left:96px;width:63px;height:58px;object-fit:cover;object-position:top}
 #loco i,.wagon:before,.wagon:after{box-sizing:border-box;position:absolute;bottom:0;left:19px;width:32px;height:32px;border-radius:50%;background:radial-gradient(#ffe072 19%,#593821 22% 30%,transparent 33%),repeating-conic-gradient(#efb346 0 12deg,#a64129 12deg 45deg);border:4px solid #482f20}
 #loco i+i{left:58px}#loco i+i+i{left:108px;width:51px;height:51px}
-#loco{width:177px;height:148px;position:relative;transform:scale(.85)}#loco svg{width:100%}#badge{width:202px;height:182px;display:grid;place-items:center}</style>
+#loco{width:177px;height:148px;position:relative;transform:scale(.85)}#loco svg{width:100%}#badge{width:202px;height:182px;display:grid;place-items:center}#weekGuide{display:flex;align-items:flex-start;justify-content:center;gap:14px;background:#fff9ed;border-radius:20px;margin:12px 6px;padding:12px}
+#weekGuide img{width:72px}
+#weekGuide>div{text-align:center}
+#weekRead{max-width:620px}
+#weekRead summary{font:bold 16px system-ui;color:#693f24;cursor:pointer;padding:10px 0}
+#weekRead p,#weekNotice{font:17px/1.5 system-ui;text-align:left}
+#weekRead p:first-of-type,#weekRead p:last-child{font-weight:bold;color:#185448}
+#weekListen{background:#155846;color:white;font:bold 17px system-ui;padding:13px 22px;cursor:pointer}
+@media(max-width:560px){
+#weekGuide{gap:4px;padding:9px 5px;margin:10px 0}
+#weekGuide img{width:47px}
+#weekGuide:has(details[open]) img{display:none}
+#weekGuide:has(details[open]){padding:10px}
+#weekListen{padding:10px;font-size:16px}
+}
+#weekGuide #weekListen{border:0;border-radius:30px;box-shadow:0 3px #0e392c}
+#weekGuide details{border:none;box-shadow:none;background:none;margin:4px 0 0}
+#weekRead summary{gap:12px}
+#weekRead p{text-indent:1.3em;margin:0}
+#weekRead p:first-of-type,#weekRead p:last-child{text-indent:0}
+</style>
 <link rel="stylesheet" href="album.css">
 <main id="adventure"><header><a style="color:inherit;background:none;padding:0;font:inherit" href="../#jatektar">‹ Játéktár</a> <a class="albumLink" id="albumLink" href="album.html">📖 Albumom</a></header>
+<h1>Manókalandok</h1>
+<div id="weekGuide"><img src="puszedli.png" alt="Puszedli">
+<div><button type="button" id="weekListen">🔊 Puszedli mesél a kalandokról</button>
+<audio id="guideAudio" preload="none" src="kaland.mp3"></audio>
+<details id="weekRead"><summary>Elolvasom az útmutatót</summary><p>Szia, Puszedli manó vagyok! Gyere velem egy mesés kalandra!</p><p>Képzeld, ebben a mesében te is szerepelsz! Minden állomáson egy játék vár rád.</p><p>Válassz egy szintet, és játssz végig egy kört! Máris tiéd egy csillag!</p><p>Ha elfáradsz, később is folytathatod a kalandot. Ha összegyűjtötted az összes csillagot, egy különleges nyomdát kapsz az albumodba.</p><p>Kalandra fel!</p></details><span id="weekNotice" role="status"></span></div></div>
+<script>
+(()=>{
+ const audio=document.getElementById('guideAudio'),button=document.getElementById('weekListen'),notice=document.getElementById('weekNotice')
+ const label=button.textContent
+ function update(){button.textContent=audio.ended||audio.currentTime===0&&audio.paused?label:audio.paused?'▶ Folytatom':'Ⅱ Szünet'}
+ button.onclick=async()=>{
+  notice.textContent=''
+  if(!audio.paused)return audio.pause()
+  try{await audio.play()}catch(e){if(e.name!=='AbortError')notice.textContent='A hang most nem indul el. Az útmutatót el is olvashatod.'}
+ }
+ for(const event of ['play','pause','ended'])audio.addEventListener(event,update)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()})
+ window.addEventListener('pagehide',()=>audio.pause())
+})()
+</script>
 <article><div id="art" role="img" aria-label="Puszedli a Manófaluba vezető úton"></div><section>
-<small>Manókalandok</small><br><small id="count"></small><h1>Vendégség Manófaluban</h1><div id="stars"></div><p id="story"></p><a id="start"></a></section></article>
+<small id="count"></small><h2>Vendégség Manófaluban</h2><div id="stars"></div><p id="story"></p><a id="start"></a></section></article>
 <h2>A kaland állomásai</h2><small>7 online játék</small><p>Válassz egy szintet minden játékban! Egy teljes körért egy csillagot kapsz.</p>
 <div id="list"></div><p><small id="save">A kész állomásokat ez a böngésző megjegyzi. A megkezdett játék visszatéréskor újraindul.</small></p></main>
 <script>

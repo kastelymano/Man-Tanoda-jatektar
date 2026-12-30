@@ -1,0 +1,39 @@
+(()=>{
+ const id=new URLSearchParams(location.search).get('kaland')
+ const file=location.pathname.split('/').pop().split('.')[0]
+ const task=file.startsWith('kosarak')?'kosarak':file
+ if(id!=='mezes')return
+ const url='manokaland/?kaland='+encodeURIComponent(id)
+ const original=window.tanodaBefejezes
+ const key='kaland:'+id+':'+task
+ let finished=false
+ function links(){
+  for(const a of document.querySelectorAll('a[href]')){
+   if(a.textContent.includes('Játéktár')||a.textContent.includes('Kalandhoz')){
+    if(a.getAttribute('href')!==url)a.setAttribute('href',url)
+    const label=finished?'★ Vissza a kalandhoz':'‹ Kalandhoz'
+    if(a.textContent!==label)a.textContent=label
+   }
+  }
+  if(!finished)return
+  const host=document.querySelector('dialog[open]:last-of-type')||document.body
+  const existing=host.querySelector('.toAdventure')
+  const reward=host.querySelector('.gift')?.parentElement
+  if(existing){
+   if(reward&&!reward.contains(existing))reward.append(existing)
+   return
+  }
+  const a=document.createElement('a')
+  a.href=url;a.textContent='Folytatom a kalandot ›';a.className='toAdventure'
+  a.style.cssText='display:block;width:fit-content;margin:12px auto;background:#155746;color:white;font:bold 17px system-ui;padding:12px 18px;border-radius:25px;text-decoration:none'
+  ;(reward||host).append(a)
+ }
+ window.tanodaBefejezes=(...args)=>{
+  try{localStorage.setItem(key,'1')}catch{original?.(...args);return}
+  finished=true
+  setTimeout(links,0)
+  original?.(...args)
+ }
+ links()
+ new MutationObserver(links).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']})
+})()

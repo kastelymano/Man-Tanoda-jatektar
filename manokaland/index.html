@@ -45,6 +45,12 @@ summary b{border-radius:50%;background:#ffedbb;min-width:40px;text-align:center;
 #weekRead summary{gap:12px}
 #weekRead p{text-indent:1.3em;margin:0}
 #weekRead p:first-of-type,#weekRead p:last-child{text-indent:0}
+[hidden]{display:none!important}
+.picture{background-size:200% 200%;aspect-ratio:1;border-radius:20px;align-self:center}
+article{margin:22px 0}
+.stars{color:#995209;font-size:23px;letter-spacing:2px}
+#kosarak a{margin:4px}
+@media(max-width:750px){.picture{max-width:340px;margin:auto}}
 </style>
 <link rel="stylesheet" href="album.css">
 <main id="adventure"><header><a style="color:inherit;background:none;padding:0;font:inherit" href="../#jatektar">‹ Játéktár</a> <a class="albumLink" id="albumLink" href="album.html">📖 Albumom</a></header>
@@ -68,39 +74,4 @@ summary b{border-radius:50%;background:#ffedbb;min-width:40px;text-align:center;
  window.addEventListener('pagehide',()=>audio.pause())
 })()
 </script>
-<article><div id="art" role="img" aria-label="Puszedli a Manófaluba vezető úton"></div><section>
-<small id="count"></small><h2>Vendégség Manófaluban</h2><div id="stars"></div><p id="story"></p><a id="start"></a></section></article>
-<h2>A kaland állomásai</h2><small>7 online játék</small><p>Válassz egy szintet minden játékban! Egy teljes körért egy csillagot kapsz.</p>
-<div id="list"></div><p><small id="save">A kész állomásokat ez a böngésző megjegyzi. A megkezdett játék visszatéréskor újraindul.</small></p></main>
-<script>
-const tasks=[
-['betuvonat','Puszedli betűvonata','Betűrend','Puszedli meghívott egy vidám kirándulásra Manófaluba. A vonat már az állomáson várakozik, de a vagonok összekeveredtek. Segíts Puszedlinek helyes sorrendbe kapcsolni őket, hogy végre elindulhassunk! Vajon milyen kalandok várnak ránk Manófaluban?'],
-['falurendezo','Rendezd be Manófalut!','Téri tájékozódás','Megérkeztünk! Puszedli elővett egy térképet, hogy megmutassa neked Manófalut. Jaj, de mi történt? A házikók összekeveredtek a térképen! Segíts a helyükre tenni őket!'],
-['haznyomozo','Melyik házikóra gondoltam?','Logika','Most már minden házikó a helyére került. Puszedli huncutul elmosolyodott. – Vajon kitalálod, melyik házikóra gondolok?'],
-['hazpar','Melyik házikóra igaz?','Szövegértés','Manófaluban nincs két egyforma házikó. Figyeld meg jól az apró részleteket! Vajon melyik házikóra igazak az állítások?'],
-['kireigaz','Kire igaz?','Szövegértés','Az ablakokból kíváncsi manók kukucskáltak ki. Puszedli örömmel mutatta be a barátait. Nézd meg őket alaposan!'],
-['manonyomozo','Melyik manóra gondoltam?','Logika','– Most pedig gondoltam valakire! – súgta Puszedli. – Elárulok róla néhány dolgot. Vajon rájössz, kire gondoltam?'],
-['vendegseg','Ki hol vendégeskedik?','Logika','Délutánra a manók vendégségbe indultak egymáshoz. Csiling nevetve rázta meg a sapkáján az apró ezüstcsengőt. – Most aztán igazán kíváncsi vagyok, kitalálod-e, ki hol vendégeskedik!']]
-const $=id=>document.getElementById(id)
-const done=tasks.map(([id])=>{try{return localStorage.getItem('falu1:'+id)==='1'}catch{$('save').textContent='Ebben a böngészőben nem működik a mentés.';return false}})
-const n=done.filter(Boolean).length,i=done.indexOf(false)
-$('count').textContent=n+' / 7 állomás teljesítve'
-$('stars').textContent='★'.repeat(n)+'☆'.repeat(7-n)
-$('story').textContent=i<0?'Mind a hét próbát kiálltad! – integet Puszedli. – Tiéd a Manófalu felfedezője matrica!':tasks[i][3]
-$('start').href=i<0?'#list':tasks[i][0]+'.html'
-$('start').textContent=i<0?'Újra játszom':n?'Folytatom – '+tasks[i][1]+' ›':'Indulhat a vonat! ›'
-$('list').innerHTML=tasks.map(([id,title,skill,msg],j)=>'<details id="'+id+'" class="'+(done[j]?'done':'')+'"><summary><b>'+(done[j]?'✓':j+1)+'</b><span>'+title+'<small>'+skill+'</small></span></summary><div>'+msg+'<p></p><a href="'+id+'.html">'+(done[j]?'Újra játszom':'Játszom')+' ›</a></div></details>').join('')
-onpageshow=e=>{if(e.persisted)location.reload()}
-</script>
-<script src="gyujtes.js"></script>
-<script>
-if(faluAlbum.earned){
- $('albumLink').textContent='★ Albumom'
- if(i<0){
-  $('start').href='album.html'
-  $('start').textContent='Megnézem a nyomdámat ›'
-  $('story').textContent='– Mind a hét próbát kiálltad! – integet Puszedli. – Nézd csak, mit pecsételtem az albumodba!'
- }
-}
-if(location.hash==='#album'||faluAlbum.fresh && !location.hash)location.replace('album.html')
-</script></html>
+<div id="cards"></div></main><script src="kalandok.js"></script><script src="gyujtes.js?v=mezes"></script><script src="valaszto.js"></script></html>

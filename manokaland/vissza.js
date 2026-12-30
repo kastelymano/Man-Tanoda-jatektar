@@ -1,6 +1,6 @@
 (()=>{
  const id=location.pathname.split('/').pop().split('.')[0], link=document.querySelector('nav a')
- const go='./'
+ const go='./?kaland=manofalu'
  if(link){link.href=go+'#'+id;link.textContent='‹ Kaland'}
  window.kalandKesz=()=>{
   try{localStorage.setItem('falu1:'+id,'1')}catch{link.textContent='Nincs mentés';return}

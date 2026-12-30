@@ -43,7 +43,7 @@ dialog #loco{transform:scale(.93)}
 #loco i+i{left:58px}#loco i+i+i{left:108px;width:51px;height:51px}
 
 .book .fresh .seal{animation:stamp .65s ease-out both}@media(prefers-reduced-motion:reduce){.book .fresh .seal{animation:none}}</style>
-<link rel="stylesheet" href="borito.css?v=2"><div id="case"><a style="position:absolute;top:10px;left:14px;z-index:2" href="./#kaland">‹ Kaland</a><div id="volume"><button id="lid"><i>✦ MANÓ TANODA ✦</i>Manókalandjaim<b></b><span>Kinyitom ›</span></button></div></div><main hidden><nav><button id="shut">Becsukom</button><a href="./#kaland">‹ Kaland</a></nav>
+<link rel="stylesheet" href="borito.css?v=2"><div id="case"><a style="position:absolute;top:10px;left:14px;z-index:2" href="./#kaland">‹ Kalandok</a><div id="volume"><button id="lid"><i>✦ MANÓ TANODA ✦</i>Manókalandjaim<b></b><span>Kinyitom ›</span></button></div></div><main hidden><nav><button id="shut">Becsukom</button><a href="./#kaland">‹ Kalandok</a></nav>
 <h1>Manókalandjaim</h1>
 <div id="count" aria-live="polite"></div>
 <div class="book"></div>
@@ -52,11 +52,10 @@ dialog #loco{transform:scale(.93)}
 </main>
 <dialog><div id="detail"></div><form method="dialog"><button>Vissza az albumhoz</button></form></dialog>
 
-<script src="gyujtes.js"></script><script>
-const data=[
-['Vendégség Manófaluban','Manófalu felfedezője','Te kapcsoltad össze a vagonokat, és azt is kinyomoztad, ki hol vendégeskedik!',7]]
+<script src="kalandok.js"></script><script src="gyujtes.js?v=mezes"></script><script>
+const data=earnedJourneys.map(j=>[j.name,j.award,j.memory,j.art])
 const $=s=>document.querySelector(s),mq=matchMedia('(max-width:740px)')
-let amount=Number(faluAlbum.earned),first=0
+let amount=data.length,first=0
 function icon(i){
  const k=data[i][3]
 
@@ -64,9 +63,9 @@ function icon(i){
 }
 const stamp=i=>'<span class="seal" style="--r:'+(i%2?4:-4)+'deg">'+icon(i)+'</span>'
 function show(){
- $('#prev').hidden=$('#next').hidden=amount<4
+ $('#prev').hidden=$('#next').hidden=amount<=4
 
- const step=mq.matches?1:2,pages=Math.floor(amount/4)+1
+ const step=mq.matches?1:2,pages=Math.max(1,Math.ceil(amount/4))
  first=Math.min(Math.floor(first/step)*step,Math.floor((pages-1)/step)*step)
  $('#count').textContent='Összegyűjtött nyomdáim: '+amount
  $('.book').innerHTML=Array.from({length:step},(_,j)=>{
@@ -94,12 +93,12 @@ $('.book').ontouchstart=e=>start=e.touches[0]
 $('.book').ontouchend=e=>{const t=e.changedTouches[0],x=t.clientX-start.clientX;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(t.clientY-start.clientY))turn(x<0?1:-1)}
 mq.onchange=show;show()
 </script><script src="../lapozas.js"></script><script src="borito.js?v=2"></script><script>
-if(faluAlbum.fresh){
+if(fresh){
  const observer=new MutationObserver(()=>{
   if(inside.hidden)return
   observer.disconnect()
-  document.querySelector('.book button').classList.add('fresh')
-  faluAlbum.seen()
+  document.querySelectorAll('.book button')[earnedJourneys.indexOf(fresh)].classList.add('fresh')
+  localStorage.setItem(progress(fresh).key+':seen','1')
  })
  observer.observe(inside,{attributes:true,attributeFilter:['hidden']})
  setTimeout(()=>{if(!shell.hidden)lid.click()},750)

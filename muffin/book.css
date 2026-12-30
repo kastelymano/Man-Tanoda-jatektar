@@ -1,0 +1,13 @@
+#scene{border:2px solid #e6be81;background:radial-gradient(ellipse at center,#fffef2,#ffedc5 78%);gap:3%}
+#scene i.storyElf{width:min(21vw,116px)}
+#scene svg{width:min(32vw,185px)}
+.book{display:grid;grid-template-columns:37% 63%;margin:20px auto;border:3px solid #914922;border-radius:20px;background:#a55b30;box-shadow:0 4px #73381f,0 8px 12px #863a1724;line-height:1.45}
+.book>div{background:linear-gradient(90deg,#fffae8 90%,#ecd3a8);padding:16px;border:2px solid #e2b875;border-radius:16px 8px 8px 16px}
+.book>div+div{background:linear-gradient(90deg,#ecd3a8,#fffbed 9%);border-radius:8px 16px 16px 8px}
+.book h3,.book small{color:#7e391d;text-align:center;display:block;margin:0}
+.book ul,.book ol{padding-left:1.5em;margin:.5em 0}
+.book li{padding:.2em 0}.book li::marker{font-weight:bold;color:#995125}
+#story .tale p{margin:0;text-indent:1.5em}
+#panel del{color:#90351d;text-decoration-thickness:2px;margin-right:.4em}
+.postlink{display:block;color:#185845;font-weight:bold;margin:16px auto;text-align:center}
+@media(max-width:680px){.book{display:block}.book>div,.book>div+div{border-radius:14px;padding:12px;background:#fffbea}.book ul{display:grid;grid-template-columns:1fr 1fr;padding:0;gap:4px;list-style:none}.book li{overflow-wrap:anywhere}}

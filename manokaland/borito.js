@@ -9,9 +9,21 @@ function rustle(){
  const src=ctx.createBufferSource();src.buffer=n;src.connect(ctx.destination);src.start()
  }catch{}
 }
-lid.onclick=()=>{
- if(shell.classList.contains('open'))return
- rustle();shell.classList.add('open')
- setTimeout(()=>{shell.hidden=true;inside.hidden=false;show();shut.focus({preventScroll:true});window.scrollTo(0,0)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:825)
+let turning=false
+async function flip(closing){
+ if(turning)return
+ turning=true
+ rustle()
+ window.scrollTo(0,0)
+ shell.hidden=false
+ shell.classList.add('turning')
+ inside.hidden=false
+ if(!closing)show()
+ await lapozas(shell,inside,closing)
+ shell.hidden=!closing
+ inside.hidden=closing
+ ;(closing?lid:shut).focus({preventScroll:true})
+ turning=false
 }
-shut.onclick=()=>{rustle();inside.hidden=true;shell.classList.remove('open');shell.hidden=false;lid.focus()}
+lid.onclick=()=>flip(false)
+shut.onclick=()=>flip(true)

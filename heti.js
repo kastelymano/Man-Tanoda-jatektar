@@ -88,16 +88,16 @@ function render(){
  'Három kaland vár rád ezen a héten!',
  'Már egy próbát kiálltál! Melyik legyen a következő?',
  'Két kaland már sikerült! Még egy, és tiéd a jelvény.',
- 'Mindhárom sikerült! Az új matricád a Manónaplódban vár.'][n];
+ 'Mindhárom sikerült! Az új matricád a Heti küldetéseim albumban vár.'][n];
  home.querySelector('.wkGrid').innerHTML=plan(current).map(([file,icon,area,title,hint],i)=>
  '<a class="wkTask '+(flags[i]?'wkDone':'')+'" href="'+file+'.html?heti=1"><span class="wkTag"><span aria-hidden="true">'+icon+'</span> '+area+'</span><b>'+title+'</b><span>'+hint+'</span><strong>'+(flags[i]?'✓ Kész · Újra játszom':'Indulhat! →')+'</strong></a>').join('');
  collection=weeks.slice().reverse();drawBook(!journal.open);
- home.querySelector('.wkOpen').textContent='Manónaplóm · '+weeks.length+' jelvény';
+ home.querySelector('.wkOpen').textContent='Heti küldetéseim · '+weeks.length+' jelvény';
  document.querySelectorAll('.wkNote').forEach(el=>el.textContent=saved?'Hétfőn új küldetés indul. A jelvényeid megmaradnak ebben a böngészőben.':'A helyi mentés nem elérhető. Engedélyezd a böngészőben a webhelyadatok tárolását!');
  if(saved&&weeks.length&&!journal.open&&!award.open){
   const fresh=weeks.find(t=>!localStorage.getItem(key(t,'seen')));
   if(fresh!==undefined){
-   award.innerHTML=ajandek('⭐','Heti manóküldetés','Olvastál, szavakkal játszottál és nyomoztál is. Öröm volt veled kalandozni!','')+'<div class="wkBadge">'+medal(fresh)+'</div><button>A manónaplómhoz →</button><button>Bezárom</button>';
+   award.innerHTML=ajandek('⭐','Heti manóküldetés','Olvastál, szavakkal játszottál és nyomoztál is. Öröm volt veled kalandozni!','')+'<div class="wkBadge">'+medal(fresh)+'</div><button>Az albumomhoz →</button><button>Bezárom</button>';
    award.querySelector('button').onclick=()=>{award.close();openBook()};
    award.lastElementChild.onclick=()=>award.close();
    award.showModal();
@@ -108,7 +108,7 @@ function render(){
 const wide=matchMedia('(min-width: 760px)');
 let collection=[],page=0;
 journal.innerHTML=`
-<div class="albumHead"><h2 id="wkJournalTitle">Manónaplóm</h2><button aria-label="Bezárás" id="bookClose">×</button></div>
+<div class="albumHead"><h2 id="wkJournalTitle">Heti küldetéseim</h2><button id="bookClose">Becsukom</button></div>
 <div class="albumStatus" aria-live="polite"></div>
 <div id="wkEntries"></div>
 <div class="wkTurn"><button aria-label="Előző oldal">‹</button><span></span><button aria-label="Következő oldal">›</button></div>
@@ -130,9 +130,46 @@ function drawBook(last=false){
   }).join('')+'</div><footer>– '+(page+j+1)+' –</footer></section>';
  }).join('');
 }
-function openBook(){drawBook(true);journal.showModal();journal.scrollTop=0}
-home.querySelector('.wkOpen').onclick=openBook;
-journal.querySelector('#bookClose').onclick=()=>journal.close();
+const cover=document.createElement('dialog')
+cover.id='wkCase'
+cover.setAttribute('aria-label','Heti küldetéseim')
+cover.innerHTML='<div id="wkVolume"><button id="wkLid"><i>✦ MANÓ TANODA ✦</i>Heti küldetéseim<b></b><span>Kinyitom ›</span></button></div><button id="wkExit">Bezárás</button>'
+document.body.append(cover)
+let ctx
+function rustle(){
+ try{
+ ctx ||= new AudioContext()
+ const n=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.42),ctx.sampleRate),a=n.getChannelData(0)
+ let v=0
+ for(let i=0;i<a.length;i++){let t=i/a.length;v=.83*v+.17*(Math.random()*2-1);a[i]=v*.24*Math.sin(Math.PI*t)**2}
+ const src=ctx.createBufferSource();src.buffer=n;src.connect(ctx.destination);src.start()
+ }catch{}
+}
+
+let turning=false
+function openBook(){cover.showModal()}
+cover.querySelector('#wkExit').onclick=()=>cover.close()
+cover.oncancel=e=>{if(turning)e.preventDefault()}
+async function flip(closing){
+ if(turning)return
+ turning=true
+ rustle()
+ if(closing)cover.showModal()
+ else{
+  cover.close()
+  drawBook(true)
+  journal.showModal()
+  cover.showModal()
+ }
+ journal.scrollTop=0
+ await lapozas(cover,journal,closing)
+ if(closing){journal.close();cover.querySelector('#wkLid').focus()}
+ else{cover.close();journal.querySelector('#bookClose').focus()}
+ turning=false
+}
+cover.querySelector('#wkLid').onclick=()=>flip(false)
+home.querySelector('.wkOpen').onclick=openBook
+journal.querySelector('#bookClose').onclick=()=>flip(true)
 function turn(d){if((d<0?prev:next).disabled)return;page+=d*(wide.matches?2:1);drawBook()}
 prev.onclick=()=>turn(-1);next.onclick=()=>turn(1);
 journal.onkeydown=e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)};
@@ -181,6 +218,14 @@ function unfold(open){
 }
 fold.onclick=()=>unfold(games.hidden);
 unfold(location.hash==='#heti');
+function weeklyRoute(){
+ if(location.hash!=='#heti')return
+ unfold(true)
+ requestAnimationFrame(()=>home.scrollIntoView({block:'start'}))
+}
+window.addEventListener('hashchange',weeklyRoute)
+document.getElementById('weeklyLink').onclick=weeklyRoute
+
 document.getElementById('albumLink').onclick=e=>{e.preventDefault();openBook()};
 function refresh(){
  if(document.hidden)return;

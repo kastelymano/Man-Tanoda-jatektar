@@ -13,3 +13,7 @@
 #case,#volume,#lid{transition:transform .82s ease-in-out,opacity .36s .46s}
 #shut{margin:8px}
 @media(prefers-reduced-motion:reduce){#case,#volume,#lid{transition:none}}
+#case.turning{position:fixed;inset:0;z-index:10;background:none;pointer-events:none}
+#case.turning #volume{box-shadow:none;background:none}
+#case.turning a{visibility:hidden}
+#lid{backface-visibility:hidden}

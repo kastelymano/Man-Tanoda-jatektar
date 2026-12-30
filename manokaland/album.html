@@ -1,0 +1,108 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalandalbumom · Manó Tanoda</title>
+<link rel="stylesheet" href="album.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui;text-align:center}
+main{width:min(96%,880px);margin:auto;padding:12px 0 30px}
+h1,h2{color:#155746;font:bold clamp(26px,5vw,42px)/1.15 Georgia;margin:8px 0}
+small{font:600 15px system-ui;color:#85502d}
+nav,footer,.modes{display:flex;align-items:center;justify-content:center;gap:8px}
+nav{justify-content:space-between;padding:0 6px}
+a{color:#155746;font:bold 18px Georgia}
+button{color:#155746;background:#fff9ed;font:bold 16px system-ui;cursor:pointer;border:2px solid #ca9756;border-radius:26px;padding:8px 14px;min-height:44px}
+button[aria-pressed=true],footer button,dialog button{background:#155746;color:white;border-color:#155746}
+button:disabled{opacity:.35}
+.modes{margin:12px auto 16px;flex-wrap:wrap}
+.book{touch-action:pan-y pinch-zoom}
+.leaf{position:relative}
+.frame{padding:15px 4px 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin:16px 0 6px;gap:13px 0}
+.item{display:flex;flex-direction:column;align-items:center;gap:9px;color:#69381c;font:bold 17px/1.1 Georgia;background:none;border:none;padding:3px 1px;min-height:195px;justify-content:flex-start;border-radius:8px}
+.seal{width:min(85%,138px);aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:50%;background:#ffdf97;border:5px solid white;box-shadow:0 3px 6px #603c2280,0 0 0 1px #cf9949;transform:rotate(var(--r,-4deg));transition:.2s}
+button:hover .seal,button:focus-visible .seal{transform:rotate(0) scale(1.05)}
+.seal:after{content:'';position:absolute;inset:2px;border:2px dotted #ffe5a0;border-radius:50%;pointer-events:none}
+.pic{position:absolute;inset:0;border-radius:50%;background-size:200% 200%;box-shadow:inset 0 0 0 2px #b7772c}
+.blank{border:2px dashed #ca9957;background:#fbeac455;box-shadow:none;color:#d9b677;font:42px Georgia;transform:none}
+.blank:after{display:none}
+.item em{font:15px Georgia;color:#986a37}
+footer{margin:22px 0 12px;gap:16px}
+footer button{font:30px/1 Georgia;width:48px;padding:0}
+#page{min-width:100px;font-weight:bold}
+dialog{background:#fffaec;color:#51331e;border:3px solid #cc944a;border-radius:23px;width:min(92%,460px);padding:24px}
+dialog::backdrop{background:#261304b5}
+dialog .seal{width:205px;margin:12px auto 24px}
+dialog h2{font-size:26px}
+#loco{position:absolute;top:50%;left:50%;margin:-74px 0 0 -88px;width:177px;height:148px;transform:scale(.62)}
+dialog #loco{transform:scale(.93)}
+.seal>svg{width:88%;height:88%}
+#count{font:bold 19px Georgia;color:#80451d}
+@media(max-width:740px){.leaf:first-child{display:block}.modes{gap:4px}.modes button{font-size:14px;padding:7px 10px}.frame{padding:12px 0 6px}.leaf{padding:7px}.item{font-size:16px;min-height:0;padding:2px 3px}.grid{gap:16px 0}.book{padding:10px 9px 16px 14px}.frame>small{font-size:14px}#loco{transform:scale(min(.62, var(--scale,.55)))}}
+@media(prefers-reduced-motion:no-preference){.leaf{animation:open .3s ease-out;transform-origin:left}@keyframes open{from{transform:perspective(800px) rotateY(-16deg);opacity:.5}}}
+#loco img{position:absolute;top:31px;left:96px;width:63px;height:58px;object-fit:cover;object-position:top}
+#loco i,.wagon:before,.wagon:after{box-sizing:border-box;position:absolute;bottom:0;left:19px;width:32px;height:32px;border-radius:50%;background:radial-gradient(#ffe072 19%,#593821 22% 30%,transparent 33%),repeating-conic-gradient(#efb346 0 12deg,#a64129 12deg 45deg);border:4px solid #482f20}
+#loco i+i{left:58px}#loco i+i+i{left:108px;width:51px;height:51px}
+
+.book .fresh .seal{animation:stamp .65s ease-out both}@media(prefers-reduced-motion:reduce){.book .fresh .seal{animation:none}}</style>
+<link rel="stylesheet" href="borito.css"><div id="case"><a style="position:absolute;top:10px;left:14px;z-index:2" href="./#kaland">‹ Kaland</a><div id="volume"><button id="lid"><i>✦ MANÓ TANODA ✦</i>Manókalandjaim<b></b><span>Kinyitom ›</span></button></div></div><main hidden><nav><button id="shut">Becsukom</button><a href="./#kaland">‹ Kaland</a></nav>
+<h1>Kalandalbumom</h1>
+<div id="count" aria-live="polite"></div>
+<div class="book"></div>
+<footer><button id="prev" aria-label="Előző oldal">‹</button><span id="page" aria-live="polite"></span><button id="next" aria-label="Következő oldal">›</button></footer>
+<small id="hint">Lapozz, vagy koppints egy nyomdára az emlékedért!</small>
+</main>
+<dialog><div id="detail"></div><form method="dialog"><button>Vissza az albumhoz</button></form></dialog>
+
+<script src="gyujtes.js"></script><script>
+const data=[
+['Vendégség Manófaluban','Manófalu felfedezője','Te kapcsoltad össze a vagonokat, és azt is kinyomoztad, ki hol vendégeskedik!',7]]
+const $=s=>document.querySelector(s),mq=matchMedia('(max-width:740px)')
+let amount=Number(faluAlbum.earned),first=0
+function icon(i){
+ const k=data[i][3]
+
+ if(k<8)return '<span class="pic" style="background-image:url(covers'+(k>3?'2':'')+'.png);background-position:'+k%2*100+'% '+(k%4>1?100:0)+'%"></span>'
+}
+const stamp=i=>'<span class="seal" style="--r:'+(i%2?4:-4)+'deg">'+icon(i)+'</span>'
+function show(){
+ $('#prev').hidden=$('#next').hidden=amount<4
+
+ const step=mq.matches?1:2,pages=Math.floor(amount/4)+1
+ first=Math.min(Math.floor(first/step)*step,Math.floor((pages-1)/step)*step)
+ $('#count').textContent='Összegyűjtött nyomdáim: '+amount
+ $('.book').innerHTML=Array.from({length:step},(_,j)=>{
+ const p=first+j
+ return '<section class="leaf"><div class="frame"><small>✦　Kalandjaim　✦</small><div class="grid">'+Array.from({length:4},(_,q)=>{
+ const i=p*4+q
+ return i<amount?'<button class="item" data-id="'+i+'">'+stamp(i)+data[i][0]+'</button>':'<div class="item"><span class="seal blank">✧</span><em>'+ (i+1)+'. hely</em></div>'
+ }).join('')+'</div><small>– '+(p+1)+' –</small></div></section>'
+ }).join('')
+ $('#page').textContent=(first+1)+(step===2?'–'+(first+2):'')+'. oldal'
+ $('#prev').disabled=!first;$('#next').disabled=first+step>=pages
+ $('#hint').textContent=amount?'Koppints egy nyomdára az emlékedért!':'Teljesíts egy kalandot, és szerezd meg az első nyomdádat!'
+}
+$('.book').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const i=+b.dataset.id,[name,title,msg]=data[i]
+ $('#detail').innerHTML='<small>'+name+'</small>'+stamp(i)+'<h2>'+title+'</h2><p>'+msg+'</p>'
+ $('dialog').showModal()
+}
+function turn(d){if(document.querySelector("main").hidden)return;rustle();if($('dialog').open)return;first=Math.max(0,first+d*(mq.matches?1:2));show()}
+$('#next').onclick=()=>turn(1);$('#prev').onclick=()=>turn(-1)
+onkeydown=e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)}
+let start
+$('.book').ontouchstart=e=>start=e.touches[0]
+$('.book').ontouchend=e=>{const t=e.changedTouches[0],x=t.clientX-start.clientX;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(t.clientY-start.clientY))turn(x<0?1:-1)}
+mq.onchange=show;show()
+</script><script src="borito.js"></script><script>
+if(faluAlbum.fresh){
+ const observer=new MutationObserver(()=>{
+  if(inside.hidden)return
+  observer.disconnect()
+  document.querySelector('.book button').classList.add('fresh')
+  faluAlbum.seen()
+ })
+ observer.observe(inside,{attributes:true,attributeFilter:['hidden']})
+ setTimeout(()=>{if(!shell.hidden)lid.click()},750)
+}
+onpageshow=e=>{if(e.persisted)location.reload()}
+</script></html>

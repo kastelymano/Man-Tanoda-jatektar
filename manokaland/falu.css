@@ -1,0 +1,39 @@
+main{padding:clamp(7px,2vw,20px)}
+.levels{display:flex;flex-flow:row nowrap;gap:5px;margin:10px auto}
+.levels button{display:block;padding:6px 1px;font-size:clamp(15px,4vw,18px)}
+#score{font-weight:bold;color:#195447}
+#guide,#tray,#field{width:min(100%,52vh,500px);min-width:min(100%,340px);margin:7px auto}
+#guide{background:#fff0c8;border:1px solid #ebc479;text-align:left;border-radius:18px;padding:7px;display:flex;align-items:center;gap:9px;font-size:clamp(16px,3vw,19px);line-height:1.28}
+#sample{width:15%;flex:none}
+#field{aspect-ratio:1;position:relative;overflow:hidden;border-radius:24px;box-shadow:0 2px 0 2px #ad7435;outline:3px solid #f2c07f}
+#garden,#plots{position:absolute;inset:0;width:100%;height:100%}
+#plots{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr)}
+#plots button,#tray button{position:relative;background:none;border:0;padding:0;display:grid;place-items:center}
+#plots button:empty:before{content:'';width:65%;height:58%;border:2px dashed #59814199;border-radius:50%;background:#fbffb440}
+#plots button.over:empty:before{background:#fff2b0;border:3px solid #fff}
+#plots button:focus-visible{outline-offset:-6px}
+#plots>div{display:grid;place-items:center}#plots img{width:98%;margin:auto;filter:drop-shadow(0 3px 2px #56361444)}
+.house{display:block;width:100%;aspect-ratio:1;filter:drop-shadow(0 2px 1px #633e2144)}
+.h1{clip-path:inset(0 3% 0 0)}.h0,.h6,.h8{clip-path:inset(0 0 4% 0)}
+.h5{background-size:200% 195%!important}
+#plots .house{width:88%;animation:land .35s ease-out}
+#tray{display:flex;gap:5px;justify-content:center;margin-top:12px}
+#tray button{flex:1;max-width:23%;background:#fff1cf;border:2px solid #e4bb79;border-radius:14px;touch-action:none;user-select:none}
+#tray button[aria-pressed=true]{border-color:#175748;background:#d7f0df;box-shadow:0 0 0 2px #175748}
+#tray button:disabled{opacity:.42}
+#msg{font-size:16px;max-width:475px;margin:6px auto}
+#msg.bad{color:#953817;font-weight:bold}
+.ghost{width:80px;position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-85%)}
+.done .house:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 25% 67%,#fffaca,#ffcd4999 7%,transparent 17%),radial-gradient(circle at 75% 67%,#fffaca,#ffcd4999 7%,transparent 17%);animation:glow 1s infinite alternate}
+@keyframes land{from{transform:translateY(-20%) scale(.6)}70%{transform:scale(1.05)}}
+@keyframes glow{from{opacity:.35}}
+@media(prefers-reduced-motion:reduce){#plots .house,.done .house:after{animation:none}}
+@media(max-width:500px){nav{padding:4px 0}main{width:97%}h1{font-size:24px}.levels{margin:5px auto}#field{width:min(100%,42svh);min-width:min(100%,290px)}}
+@media(max-height:740px) and (max-width:500px){
+ main small,.levels span{display:none}
+ .levels button{min-height:40px}
+ #field{width:min(100%,44svh);min-width:min(100%,250px)}
+ #guide{margin:4px auto;min-height:70px;padding:4px}
+ #tray{max-width:300px;min-width:0;margin:8px auto 4px}
+ h1{margin:2px auto}
+}

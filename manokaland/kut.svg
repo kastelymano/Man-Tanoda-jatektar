@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+<linearGradient id="stone"><stop stop-color="#975730"/><stop offset=".16" stop-color="#f8bc6c"/><stop offset=".38" stop-color="#fff3ba"/><stop offset=".7" stop-color="#efac58"/><stop offset="1" stop-color="#a45229"/></linearGradient>
+<radialGradient id="pool"><stop stop-color="#dffffe"/><stop offset=".7" stop-color="#41d1ed"/><stop offset="1" stop-color="#1572a0"/></radialGradient>
+<g id="jet" fill="none" stroke-linecap="round">
+<path d="M100 78Q51 49 43 139M100 79Q69 61 73 153M100 53Q80 13 68 62" stroke="#1385ae" stroke-width="7"/>
+<path d="M100 78Q51 49 43 139M100 79Q69 61 73 153M100 53Q80 13 68 62" stroke="#7eeafb" stroke-width="5"/>
+<path d="M100 78Q51 49 43 139M100 79Q69 61 73 153M100 53Q80 13 68 62" stroke="white" stroke-width="3" stroke-dasharray="4 13"><animate attributeName="stroke-dashoffset" from="0" to="-34" dur=".8s" repeatCount="indefinite"/></path>
+<ellipse cx="43" cy="139" rx="14" ry="5" stroke="white" stroke-width="2"/><ellipse cx="73" cy="153" rx="12" ry="4" stroke="white" stroke-width="2"/>
+</g></defs>
+<ellipse cx="100" cy="157" rx="97" ry="40" fill="#463111" opacity=".3"/>
+<g stroke="#884624" stroke-width="3" fill="url(#stone)">
+<path d="M8 133v17a92 40 0 0 0 184 0v-17Z"/>
+<ellipse cx="100" cy="133" rx="93" ry="40" fill="#ffe1a0"/>
+<ellipse cx="100" cy="133" rx="82" ry="31" fill="url(#pool)"/>
+<path d="M68 140q-2 -10 14 -14l7 -37h22l7 37q16 4 14 14q-32 16 -64 0Z"/>
+<ellipse cx="100" cy="124" rx="19" ry="6"/>
+<path d="M45 73Q53 106 100 106Q147 106 155 73Z"/>
+<ellipse cx="100" cy="73" rx="55" ry="17" fill="#ffe1a0"/>
+<ellipse cx="100" cy="72" rx="46" ry="11" fill="url(#pool)"/>
+<path d="M89 71L96 31H104L111 71Z"/>
+<path fill="#ffcf32" d="M100 3L107 18L125 20L112 32L115 48L100 40L85 48L88 32L75 20L93 18Z"/>
+</g><use href="#jet"/><use href="#jet" transform="translate(200) scale(-1 1)"/>
+</svg>

@@ -1,0 +1,65 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vendégség Manófaluban · Manókalandok</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui}
+main{width:min(95%,960px);margin:auto;padding-bottom:40px}header,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin:16px 3px;color:#155746;font:bold 21px Georgia}header span{font:600 15px system-ui}
+article,details{border:2px solid #d5b275;border-radius:24px;overflow:hidden;background:#fffcf3;box-shadow:0 5px #c79051}
+article{display:grid;grid-template-columns:39% 1fr}
+#art{background:url(covers2.png) right bottom/200% 200%;aspect-ratio:1;align-self:center;border-radius:20px}
+section{padding:clamp(16px,3vw,30px);align-self:center}
+h1,h2{color:#155746;font:bold clamp(26px,5vw,42px)/1.15 Georgia;margin:8px 0}
+h2{font-size:25px;margin:32px 0 14px}
+p{margin:12px 0}small{font:600 15px system-ui;color:#85502d}
+a{display:inline-block;text-decoration:none;background:#155746;color:white;border-radius:24px;padding:12px 20px;font:bold 18px system-ui}
+details{margin:13px 0;border-radius:17px;box-shadow:0 3px #c79051}
+summary{padding:13px;cursor:pointer;font-weight:650;justify-content:flex-start;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';margin-left:auto;color:#80532c}details[open] summary:after{content:'−'}
+summary b{border-radius:50%;background:#ffedbb;min-width:40px;text-align:center;line-height:40px;color:#814721}
+.done b{background:#155746;color:white}details div{padding:0 18px 18px}details small{display:block}
+#stars{color:#995209;font-size:23px;letter-spacing:2px}
+#badge{position:relative;width:186px;height:176px;margin:auto;background:#ffe4a3;border:7px solid white;box-shadow:0 2px 6px #86562388;transform:rotate(-5deg);border-radius:50%;text-align:center}
+#badge img{position:absolute;width:62px;left:92px;top:17px}#badge span{position:absolute;bottom:-6px;left:14px;font-size:110px;transform:scaleX(1)}
+@media(max-width:750px){article{display:block}#art{aspect-ratio:1.75;background-size:200% auto;background-position:right 71%}header{font-size:19px}section{padding:16px}summary{font-size:16px}header span{font-size:13px}p{font-size:17px}}
+#loco img{position:absolute;top:31px;left:96px;width:63px;height:58px;object-fit:cover;object-position:top}
+#loco i,.wagon:before,.wagon:after{box-sizing:border-box;position:absolute;bottom:0;left:19px;width:32px;height:32px;border-radius:50%;background:radial-gradient(#ffe072 19%,#593821 22% 30%,transparent 33%),repeating-conic-gradient(#efb346 0 12deg,#a64129 12deg 45deg);border:4px solid #482f20}
+#loco i+i{left:58px}#loco i+i+i{left:108px;width:51px;height:51px}
+#loco{width:177px;height:148px;position:relative;transform:scale(.85)}#loco svg{width:100%}#badge{width:202px;height:182px;display:grid;place-items:center}</style>
+<link rel="stylesheet" href="album.css">
+<main id="adventure"><header><a style="color:inherit;background:none;padding:0;font:inherit" href="../#jatektar">‹ Játéktár</a> <a class="albumLink" id="albumLink" href="album.html">📖 Albumom</a></header>
+<article><div id="art" role="img" aria-label="Puszedli a Manófaluba vezető úton"></div><section>
+<small>Manókalandok</small><br><small id="count"></small><h1>Vendégség Manófaluban</h1><div id="stars"></div><p id="story"></p><a id="start"></a></section></article>
+<h2>A kaland állomásai</h2><small>7 online játék</small><p>Válassz egy szintet minden játékban! Egy teljes körért egy csillagot kapsz.</p>
+<div id="list"></div><p><small id="save">A kész állomásokat ez a böngésző megjegyzi. A megkezdett játék visszatéréskor újraindul.</small></p></main>
+<script>
+const tasks=[
+['betuvonat','Puszedli betűvonata','Betűrend','Puszedli meghívott egy vidám kirándulásra Manófaluba. A vonat már az állomáson várakozik, de a vagonok összekeveredtek. Segíts Puszedlinek helyes sorrendbe kapcsolni őket, hogy végre elindulhassunk! Vajon milyen kalandok várnak ránk Manófaluban?'],
+['falurendezo','Rendezd be Manófalut!','Téri tájékozódás','Megérkeztünk! Puszedli elővett egy térképet, hogy megmutassa neked Manófalut. Jaj, de mi történt? A házikók összekeveredtek a térképen! Segíts a helyükre tenni őket!'],
+['haznyomozo','Melyik házikóra gondoltam?','Logika','Most már minden házikó a helyére került. Puszedli huncutul elmosolyodott. – Vajon kitalálod, melyik házikóra gondolok?'],
+['hazpar','Melyik házikóra igaz?','Szövegértés','Manófaluban nincs két egyforma házikó. Figyeld meg jól az apró részleteket! Vajon melyik házikóra igazak az állítások?'],
+['kireigaz','Kire igaz?','Szövegértés','Az ablakokból kíváncsi manók kukucskáltak ki. Puszedli örömmel mutatta be a barátait. Nézd meg őket alaposan!'],
+['manonyomozo','Melyik manóra gondoltam?','Logika','– Most pedig gondoltam valakire! – súgta Puszedli. – Elárulok róla néhány dolgot. Vajon rájössz, kire gondoltam?'],
+['vendegseg','Ki hol vendégeskedik?','Logika','Délutánra a manók vendégségbe indultak egymáshoz. Csiling nevetve rázta meg a sapkáján az apró ezüstcsengőt. – Most aztán igazán kíváncsi vagyok, kitalálod-e, ki hol vendégeskedik!']]
+const $=id=>document.getElementById(id)
+const done=tasks.map(([id])=>{try{return localStorage.getItem('falu1:'+id)==='1'}catch{$('save').textContent='Ebben a böngészőben nem működik a mentés.';return false}})
+const n=done.filter(Boolean).length,i=done.indexOf(false)
+$('count').textContent=n+' / 7 állomás teljesítve'
+$('stars').textContent='★'.repeat(n)+'☆'.repeat(7-n)
+$('story').textContent=i<0?'Mind a hét próbát kiálltad! – integet Puszedli. – Tiéd a Manófalu felfedezője matrica!':tasks[i][3]
+$('start').href=i<0?'#list':tasks[i][0]+'.html'
+$('start').textContent=i<0?'Újra játszom':n?'Folytatom – '+tasks[i][1]+' ›':'Indulhat a vonat! ›'
+$('list').innerHTML=tasks.map(([id,title,skill,msg],j)=>'<details id="'+id+'" class="'+(done[j]?'done':'')+'"><summary><b>'+(done[j]?'✓':j+1)+'</b><span>'+title+'<small>'+skill+'</small></span></summary><div>'+msg+'<p></p><a href="'+id+'.html">'+(done[j]?'Újra játszom':'Játszom')+' ›</a></div></details>').join('')
+onpageshow=e=>{if(e.persisted)location.reload()}
+</script>
+<script src="gyujtes.js"></script>
+<script>
+if(faluAlbum.earned){
+ $('albumLink').textContent='★ Albumom'
+ if(i<0){
+  $('start').href='album.html'
+  $('start').textContent='Megnézem a nyomdámat ›'
+  $('story').textContent='– Mind a hét próbát kiálltad! – integet Puszedli. – Nézd csak, mit pecsételtem az albumodba!'
+ }
+}
+if(location.hash==='#album'||faluAlbum.fresh && !location.hash)location.replace('album.html')
+</script></html>

@@ -1,0 +1,21 @@
+[hidden]{display:none!important}
+.albumLink{padding:10px 15px;background:#fff2cf;border:2px solid #c79759;color:#155746;font-size:16px}
+#album{text-align:center;max-width:880px}
+#album header a{background:none;color:#155746;text-decoration:underline;font:bold 18px Georgia;padding:10px 0}
+#album header{font-size:16px}
+#album h1{margin:16px auto 24px}
+.book{display:grid;grid-template-columns:1fr 1fr;padding:13px 14px 19px;border-radius:20px;background:linear-gradient(90deg,#803816,#b4612c 4%,#91401c 48%,#602812 50%,#94461b 52%,#b4612c 96%,#803816);box-shadow:0 6px #622e17,0 13px 23px #78381138,inset 0 0 0 4px #a95625}
+.leaf{min-width:0;background:linear-gradient(90deg,#cd903023,transparent 11%,transparent 90%,#80422427),radial-gradient(#dab88470 .8px,transparent 1px) 0 0/18px 18px,#fff8e4;border-radius:9px 3px 3px 9px;padding:14px;box-shadow:0 3px #d1ab77,0 5px #ffecc9,0 7px #c38d51}
+.leaf+.leaf{border-radius:3px 9px 9px 3px;border-left:1px solid #c29565}
+.frame{height:100%;border:3px double #cb9959;border-radius:12px;padding:22px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.frame h2{margin:12px 0;color:#80451d;font:bold 25px Georgia}
+.memory{width:85%;aspect-ratio:1;background:url(covers2.png) right bottom/200% 200%;border:7px solid white;box-shadow:0 2px 6px #83461155;transform:rotate(-3deg);margin:18px auto}
+#space{display:grid;place-items:center;width:214px;height:214px;border:2px dashed #c99957;outline:1px solid #d5ab73;outline-offset:5px;border-radius:50%;margin:23px auto;background:#ffeabd55;color:#bb823c}
+#space strong{font:56px Georgia;display:block;color:#9e6024}
+#space.filled{border-style:solid;background:#eaba62}
+#albumStars{font-size:24px;color:#995209;letter-spacing:1px}
+#album p{max-width:330px}
+#album .hint{display:block;margin:26px auto 10px}
+#album .filled #badge{box-shadow:0 3px 6px #75411f55}
+@media(prefers-reduced-motion:no-preference){.fresh #badge{animation:stamp .65s ease-out both}@keyframes stamp{0%{opacity:0;transform:scale(1.38) rotate(-17deg)}55%{opacity:1;transform:scale(.92) rotate(-5deg)}80%{transform:scale(1.04) rotate(-5deg)}}}
+@media(max-width:740px){.book{display:block;max-width:450px;margin:auto;padding:10px 9px 16px 15px}.leaf:first-child{display:none}.leaf{padding:9px}.frame{padding:18px 6px}.frame h2{font-size:23px}#space{scale:.93;margin:14px auto}#album h1{margin:6px auto 16px}#album header{margin:6px 3px}.albumLink{font-size:15px;padding:10px}}

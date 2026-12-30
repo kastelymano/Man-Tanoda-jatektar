@@ -1,0 +1,59 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sorban a pékségnél · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui;text-align:center}main,nav{max-width:780px;width:94%;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#195447;font:bold 21px Georgia}#hangkapcsolo{margin:0!important}
+main{background:#fffcf3;border:2px solid #deb273;border-radius:28px;padding:clamp(14px,4vw,36px);box-shadow:0 6px #cc9757}h1{font: bold clamp(26px,5vw,42px)/1.15 Georgia;color:#194e43;margin:10px auto 16px}small{font-size:14px;font-weight:700;color:#925323}p{margin:10px auto}button{font:bold 18px system-ui;cursor:pointer;background:#15604f;color:white;border:2px solid transparent;padding:12px 19px;border-radius:20px;touch-action:manipulation}button:focus-visible{outline:4px solid #4285bf}button:enabled:hover{filter:brightness(.93)}.guide{display:flex;align-items:center;justify-content:center;max-width:530px;margin:auto}.guide img{width:32%;max-width:140px}.guide p{background:#fff0c8;border:1px solid #ebc479;text-align:left;border-radius:18px;padding:13px;font-size:clamp(16px,3vw,19px)}.levels,#choices{display:flex;gap:12px;justify-content:center;margin:15px auto;flex-wrap:wrap}.levels button,#choices button{color:#57311a;background:#fff2d6;border-color:#deb273;flex:1}.levels button[aria-pressed=true]{color:white;background:#15604f;border-color:#15604f}.levels span{display:block;font-size:15px;font-weight:500}#panel{display:grid;place-items:center;min-height:145px;background:#fff3d4;border:2px solid #e8c68b;border-radius:22px;margin:12px auto;font:bold clamp(28px,6.6vw,66px)/1.2 Arial;color:#143f36;overflow-wrap:anywhere}#choices button{font: bold clamp(21px,3.8vw,32px) Arial;padding:14px 10px}#choices .good{border-color:green;background:#daf2da}#choices .bad{border-color:#b54331;background:#ffe0dc}#status{font-weight:bold}#change{background:transparent;color:#76421b;text-decoration:underline;font-size:16px;margin-top:8px}footer{margin:22px auto;font-size:14px}progress{width:90%;height:13px;accent-color:#197054}[hidden]{display:none!important}
+@media(max-width:550px){.levels,#choices{flex-direction:column;gap:8px}.levels button{display:flex;justify-content:space-between;align-items:center}#panel{min-height:108px}#choices button{font-size:24px;padding:10px}h1{margin:6px auto 10px}}
+</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
+<style>
+main{padding:clamp(8px,2vw,22px)}.levels{flex-direction:row;margin:8px auto;gap:5px}.levels button{justify-content:center;padding:8px 0;font-size:clamp(15px,4vw,18px)}
+#story{background:#fff0c8;border:1px solid #deb273;padding:10px 14px;border-radius:16px;text-align:left;font-size:clamp(16px,4.2vw,19px);line-height:1.42}
+#progress,#msg{font-weight:bold;color:#195447}#progress{display:flex;justify-content:space-evenly;align-items:center}#progress b{font-size:23px;color:#995915}
+#shop{border:2px solid #ad683d;border-radius:18px;overflow:hidden;background:linear-gradient(#ffedbd,#efc584)}
+svg{width:100%;display:block}
+.row{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:clamp(2px,.7vw,7px);padding:4px;align-items:stretch}
+.row button{padding:0;min-width:0;background:#fff9e9;border:1px solid #d5ab70;color:#542e17;border-radius:11px;font-size:clamp(12px,3.3vw,17px);display:flex;flex-direction:column;justify-content:center;align-items:center;touch-action:none;user-select:none;position:relative}
+.row i{display:block;width:min(100%,82px);aspect-ratio:3/4;pointer-events:none}
+#queue button{border:2px dashed #bb8041;background:#fff4d6aa;touch-action:manipulation}
+#queue .filled{border:2px solid #b47533;background:#fff9e9;touch-action:none}
+#queue strong{color:#7a431d;font:bold clamp(16px,4vw,21px) Georgia}
+#queue .empty i{width:min(100%,82px);background:radial-gradient(circle,#fff8e6 0 25%,transparent 26%);display:grid;place-items:center;font-style:normal;color:#a16a38;font-size:22px}
+.row button.selected,#queue button.target{background:#daf2ff;border-color:#337798;box-shadow:inset 0 0 0 2px #337798}
+#queue button.good{background:#dff1ff;border-color:#357aa6}
+#queue button.bad{border-color:#b73a24}
+#tray{margin:6px auto}#tray button{box-shadow:0 3px #deb273;padding-bottom:3px}
+#msg{font-size:clamp(15px,3.8vw,18px);margin:7px auto}
+#drag{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-55%);filter:drop-shadow(0 5px 3px #35170955)}
+#reset{background:#fff2d6;color:#57311a;border-color:#deb273}footer{display:flex;justify-content:center;gap:6px}footer button{padding:9px 14px}
+@media(max-width:440px){nav{padding:5px 0}main{width:98%}.row{padding:3px}.row button{font-size:clamp(11px,3.2vw,14px)}.long{letter-spacing:-.6px}#story{padding:8px 10px}}
+@media(prefers-reduced-motion:no-preference){.win button{animation:hop .5s var(--delay)}@keyframes hop{50%{transform:translateY(-8px)}}}
+[hidden]{display:none!important}
+</style>
+<nav><a href="index.html#logika" style="color:inherit;font-size:18px">‹ Játéktár</a></nav>
+<main><small>LOGIKA　✦　2. OSZTÁLY</small><h1>Sorban a pékségnél</h1>
+<div class="levels"><button>Könnyű</button><button>Közepes</button><button>Nehéz</button></div>
+<div id="progress"></div><p id="story"></p>
+<div id="shop">
+<svg viewBox="0 0 720 156" aria-label="Balra van a pékség bejárata. Itt kezdődik a sor." role="img">
+<defs>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#652f23"/><stop offset="1" stop-color="#ffbb52"/></linearGradient>
+<linearGradient id="bread" x2="0" y2="1"><stop stop-color="#ffeb91"/><stop offset="1" stop-color="#c05d18"/></linearGradient>
+<pattern id="roof" width="72" height="48" patternUnits="userSpaceOnUse"><path fill="#b53923" d="M0 0H36V29a18 15 0 0 1-36 0Z"/><path fill="#fff3c9" d="M36 0H72V29a18 15 0 0 1-36 0Z"/><path fill="#ffffff38" d="M0 0H72V23H0Z"/></pattern>
+<g id="loaf" stroke="#82391c" stroke-width="3"><path fill="url(#bread)" d="M0 0Q-5-30 36-32T72 0Q40 7 0 0"/><path stroke="#fff0ad" stroke-linecap="round" stroke-width="5" d="M22-26l7 10m9-12 7 10m9-8 7 10"/></g>
+<g id="bun"><circle r="20" fill="url(#bread)" stroke="#84361c" stroke-width="3"/><path d="M0 0q1-7 6-2Q11 8 0 10Q-15 10-13-3Q-10-19 6-14" fill="none" stroke="#803e23" stroke-width="5" stroke-linecap="round"/></g>
+<g id="window"><rect width="242" height="93" rx="8" fill="url(#glass)" stroke="#78391f" stroke-width="9"/><use href="#loaf" x="9" y="82"/><use href="#loaf" x="82" y="82"/><use href="#bun" x="182" y="65"/><use href="#bun" x="221" y="65"/><path d="M0 40H242M120 0V93" stroke="#72331a" stroke-width="7"/><path d="M15 5L4 46M41 6L20 85" stroke="white" opacity=".21" stroke-width="10"/></g>
+</defs>
+<path fill="#f3b76d" d="M0 0H720V156H0Z"/><use href="#window" x="166" y="35"/><use href="#window" x="446" y="35"/>
+<path fill="#74341b" d="M0 134H720V156H0Z"/>
+<path fill="#186252" stroke="#74341b" stroke-width="10" d="M12 151V77a62 54 0 0 1 124 0V151Z"/>
+<path fill="#ffda79" stroke="#ffedbd" stroke-width="4" d="M31 95V77a43 35 0 0 1 86 0V95Z"/>
+<path d="M74 42V95M31 73H117" stroke="#186252" stroke-width="6"/>
+<path fill="url(#roof)" d="M0 0H720V46H0Z"/>
+<rect x="248" y="8" width="229" height="59" rx="26" fill="#ffedb9" stroke="#803a20" stroke-width="6"/>
+<text x="362" y="51" text-anchor="middle" fill="#652e1c" font-family="Georgia" font-size="44" font-weight="bold">Pékség</text>
+<text x="74" y="144" text-anchor="middle" fill="white" font-size="44" font-weight="bold">↓</text>
+<text id="open" x="421" y="153" fill="#fff4c9" text-anchor="middle" font-size="20" font-weight="bold">NYITÁSRA VÁRUNK</text>
+</svg>
+<div class="row" id="queue" aria-label="A sor balról jobbra"></div></div>
+<p id="msg" role="status"></p><div class="row" id="tray" aria-label="Választható manók"></div>
+<footer><button id="reset">Újrakezdem</button><button id="check">Ellenőrzés</button></footer></main>
+<script src="manok.js"></script><script src="pekseg.js?v=45"></script>

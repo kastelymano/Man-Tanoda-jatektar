@@ -164,7 +164,7 @@ nav button:enabled:hover{color:white}
 #choices.passage .good span{text-decoration:underline solid #7932aa 3px;text-underline-offset:4px}
 @media(max-height:460px){#pencil #question{font-size:17px}#pencil small{font-size:14px}}
 </style><link rel="stylesheet" href="extra.css"><link rel="stylesheet" href="book.css"></head><body>
-<a href="https://kastelymano.github.io/Man-Tanoda-jatektar/#mesek">‹ Játéktár</a>
+<a href="https://kastelymano.github.io/Man-Tanoda-jatektar/#hetkoznapi">‹ Játéktár</a>
 <main><header><h1>Pille almás-fahéjas muffinja</h1><div id="scene" aria-hidden="true"></div></header>
 <article id="panel"></article>
 <div style="text-align:center;font-size:14px">© Manó Tanoda · Csúcs Adrienn</div></main>
@@ -306,7 +306,7 @@ reader.querySelector('button').onclick=()=>reader.close();
 const $=s=>document.querySelector(s), panel=$('#panel')
 const paragraphs=[
 ['Reggelre jó néhány alma lepotyogott Pille kertjében az almafáról.','Pille egy kosárba gyűjtötte a gyümölcsöket.','Vajon milyen finomságot készíthetne belőlük?'],
-['Eszébe jutott nagymamája almás-fahéjas muffinja.','Gyorsan előkereste a receptes füzetét, majd levelet írt Lilinek.','Délután már együtt sürögtek-forogtak a konyhában.'],
+['Eszébe jutott nagymamája almás-fahéjas muffinja.','Gyorsan előkereste a receptes füzetét, és áthívta Lilit sütni.','Délután már együtt sürögtek-forogtak a konyhában.'],
 ['25 dkg liszt','8 dkg cukor','1 teáskanál sütőpor','1 teáskanál fahéj','2 tojás','1,5 dl tej','1 dl étolaj','1 közepes alma'],
 ['Kérj meg egy felnőttet, hogy melegítse elő a sütőt 180 °C-ra, és vágja apró kockákra a megmosott almát!',
 'Keverd össze a lisztet, a cukrot, a sütőport és a fahéjat!',
@@ -335,7 +335,7 @@ const sets=[
 [
 ['Mi kell a muffinhoz?',[custom('multi','Jelöld meg mindazt, ami szerepel a hozzávalók között!',['alma','sajt','liszt','tojás','körte','fahéj','tej','sütőpor'],[0,2,3,5,6,7],[6,8,9,10,11,13])]],
 ['Igaz vagy hamis?',[tf('Pille a kertben gyűjtötte össze az almákat.',0,0,1),tf('Lili reggel érkezett a közös sütésre.',1,5),tf('A tésztába körtekockák kerültek.',1,18),tf('Egy adaghoz két tojás kell.',0,10)]],
-['Emlékszel a történetre?',[ask('Kinek a süteménye jutott eszébe Pillének?','A nagymamájáé.','Lilié.','Az anyukájáé.',3),ask('Hogyan hívta meg Pille Lilit?','Levelet írt neki.','Felhívta telefonon.','Átszaladt hozzá.',4),ask('Kiket szerettek volna megkínálni?','A barátaikat.','A szomszédokat.','A pékeket.',21)]]],
+['Emlékszel a történetre?',[ask('Kinek a süteménye jutott eszébe Pillének?','A nagymamájáé.','Lilié.','Az anyukájáé.',3),ask('Mit keresett elő Pille?','A receptes füzetét.','A rajzfüzetét.','A mesekönyvét.',4),ask('Kiket szerettek volna megkínálni?','A barátaikat.','A szomszédokat.','A pékeket.',21)]]],
 [
 ['Miből mennyi kell?',[custom('match','Kösd össze a hozzávalókat a mennyiségekkel!',['liszt','cukor','tej','étolaj'],[2,0,3,1],[6,7,11,12],{right:['8 dkg','1 dl','25 dkg','1,5 dl']})]],
 ['Milyen sorrendben?',[custom('number','Számozd meg a lépéseket a recept szerint!',['A két tál tartalmát összekeverjük.','A muffinok megsülnek.','A száraz hozzávalókat összekeverjük.','Az almát a tésztába forgatjuk.','A tojásokat elkeverjük a tejjel és az olajjal.'],[3,5,1,4,2],[15,16,17,18,19])]],
@@ -355,7 +355,7 @@ let level,pos,t,done,selection,errors
 function menu(){panel.classList.remove('sort')
  $('#scene').innerHTML=elf(4)+"<svg viewBox=\"0 0 220 166\" aria-hidden=\"true\">\n<defs><radialGradient id=\"red\" cx=\".28\" cy=\".24\" r=\".75\"><stop stop-color=\"#ffb24d\"/><stop offset=\".5\" stop-color=\"#e84b27\"/><stop offset=\"1\" stop-color=\"#9d2216\"/></radialGradient><linearGradient id=\"cake\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffde8d\"/><stop offset=\"1\" stop-color=\"#bd5c21\"/></linearGradient></defs>\n<ellipse cx=\"110\" cy=\"145\" rx=\"101\" ry=\"12\" fill=\"#b87936\" opacity=\".22\"/>\n<g stroke=\"#753919\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path fill=\"url(#red)\" d=\"M56 77C8 55 -4 102 24 134Q34 145 53 139C98 154 112 56 56 77Z\"/>\n<path fill=\"#67963e\" d=\"M55 70Q44 41 18 49Q30 73 55 70Z\"/><path d=\"M55 79Q55 60 66 54\" fill=\"none\" stroke-width=\"5\"/>\n<path d=\"M24 99Q23 88 34 85\" fill=\"none\" stroke=\"#ffe0a2\" stroke-width=\"6\"/>\n<g transform=\"rotate(-32 163 112)\" fill=\"#b95e2d\"><rect x=\"130\" y=\"106\" width=\"82\" height=\"13\" rx=\"6\"/><rect x=\"126\" y=\"120\" width=\"82\" height=\"13\" rx=\"6\"/><path d=\"M156 105v28m6-28v28\" stroke=\"#ffcd75\"/></g>\n<path d=\"M67 89L80 139Q117 151 149 139L162 89Z\" fill=\"#388579\"/>\n<path d=\"M82 100l8 35m9-34 4 37m12-37v38m14-38-3 37m19-38-7 35\" stroke=\"#a1d6b3\"/>\n<path d=\"M61 94Q52 80 67 70Q66 54 84 50Q95 28 116 38Q137 30 147 51Q166 55 165 73Q185 97 158 101Q149 107 135 100Q113 111 98 100Q74 109 61 94Z\" fill=\"url(#cake)\"/>\n<path d=\"M85 62l13-5 4 11-13 4ZM125 51l14 7-5 9-13-6ZM108 78l13-2 2 11-14 3Z\" fill=\"#fff1b1\" stroke=\"#ae5921\"/>\n<path d=\"M83 83l-4 3m63-8 5 3m-37-29 3-2\" stroke-width=\"5\"/>\n</g></svg>\n"+elf(2)
  $('#scene').style.display='flex'
- panel.innerHTML='<a class="postlink" href="../muffinposta.html">✉ Megfejtem Pille meghívóját</a><div id="story">'+prose()+'</div><h2>Indulhat a játék?</h2><nav>'+levels.map((x,i)=>'<button onclick="start('+i+')">'+x+'</button>').join('')+'</nav>'
+ panel.innerHTML='<div id="story">'+prose()+'</div><h2>Indulhat a játék?</h2><nav>'+levels.map((x,i)=>'<button onclick="start('+i+')">'+x+'</button>').join('')+'</nav>'
  scrollTo(0,0)
 }
 let states=[],solo=false,swipe

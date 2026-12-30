@@ -9,5 +9,4 @@
 .book li{padding:.2em 0}.book li::marker{font-weight:bold;color:#995125}
 #story .tale p{margin:0;text-indent:1.5em}
 #panel del{color:#90351d;text-decoration-thickness:2px;margin-right:.4em}
-.postlink{display:block;color:#185845;font-weight:bold;margin:16px auto;text-align:center}
 @media(max-width:680px){.book{display:block}.book>div,.book>div+div{border-radius:14px;padding:12px;background:#fffbea}.book ul{display:grid;grid-template-columns:1fr 1fr;padding:0;gap:4px;list-style:none}.book li{overflow-wrap:anywhere}}

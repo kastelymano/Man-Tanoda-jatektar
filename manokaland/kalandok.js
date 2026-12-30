@@ -13,6 +13,12 @@ const journeys=[
  ['hibavadaszat','Karácsonyi hibavadászat','Helyesírás · j és ly','A kosarakból az ünnepi tálcára kerülnek a sütik. Figyeld a szavakat, hogy Puszedli egyetlen hibát se vigyen az asztalhoz!'],
  ['sutirejtely','Ki ette meg a karácsonyi sütit?','Logika','Az ünnepi asztalnál máris akad dolgod. Valaki megdézsmálta a sütiket! A manók elárulnak néhány titkot. Ki lehetett a torkos vendég?']
  ],pdf:[['lapok/mezeskalacs/tanuloi.pdf','Puszedli mézeskalácsot süt · Szövegértés']]},
+ {id:'ujev',name:'Újévi kívánságok',art:4,award:'A kívánságok őrzője',memory:'Puszedlivel és a barátaival együtt köszöntötted az új évet!',intro:'Az ablakban fények ragyognak, a szobában színes füzérek lengenek. Mit súgnál Puszedlinek, ha most éjfélt ütne az óra?',tasks:[
+ ['ujev','Puszedli és az újévi kívánságok','Szövegértés','Puszedli ajtót nyit. Gyere beljebb, és hallgasd meg, mit kívánnak egymásnak a manók!'],
+ ['lufik','Puszedli lufipukkasztója','Mássalhangzók','Puszedli egy játékot is kitalált a mulatságra. A lufikon betűk bújnak meg. Csak azokat pukkaszd ki, amelyeken mássalhangzót látsz!'],
+ ['nepszokasok','Újévi szokások és hiedelmek','Ismeretterjesztő szövegértés','Másnap reggel finom lencse illata csiklandozza Puszedli orrát. Vajon miért éppen lencsét esznek sokan újév napján?'],
+ ['toto','Puszedli szerencsetotója','Helyesírás · 13+1','Puszedli már tudta, hogy a lencse és a kismalac a néphit szerint szerencsét hoz az új évben. – Vajon nekem is szerencsém lesz az idén? – töprengett, miközben elővett egy totószelvényt. – Segítesz kitölteni? Hátha együtt mind a tizenhárom plusz egy találatot elérjük!']
+ ],pdf:[['lapok/ujev/Ujevi-csomag.pdf','Újévi kívánságok · Szövegértés'],['szinezok/tel-10.pdf','Puszedli szilveszteri bulija · Színező'],['lapok/nepszokasok/csomag.pdf','Újévi szokások és hiedelmek · Szövegértés']]},
  {id:'manofalu',name:'Vendégség Manófaluban',art:7,award:'Manófalu felfedezője',memory:'Te kapcsoltad össze a vagonokat, és azt is kinyomoztad, ki hol vendégeskedik!',intro:tasks[0][3],tasks,pdf:[]}
 ]
 const pairs={'kosarak':'i – í','kosarak-oo':'o – ó','kosarak-oe':'ö – ő','kosarak-uu':'u – ú','kosarak-ue':'ü – ű'}

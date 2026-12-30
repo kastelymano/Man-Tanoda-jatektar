@@ -2,7 +2,9 @@
  const id=new URLSearchParams(location.search).get('kaland')
  const file=location.pathname.split('/').pop().split('.')[0]
  const task=file.startsWith('kosarak')?'kosarak':file
- if(id!=='mezes')return
+ if(id==='ujev' && ['ujev','lufik','nepszokasok','toto'].includes(file)){
+  if(file==='toto')document.title=document.querySelector('h1').textContent='Puszedli szerencsetotója'
+ }else if(id!=='mezes'||!['mezeskalacs','kosarak','hibavadaszat','sutirejtely'].includes(task))return
  const url='manokaland/?kaland='+encodeURIComponent(id)
  const original=window.tanodaBefejezes
  const key='kaland:'+id+':'+task

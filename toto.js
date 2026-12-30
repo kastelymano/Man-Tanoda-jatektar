@@ -125,6 +125,7 @@ $('go').onclick=()=>{
  $('count').textContent=(items.length-wrong.length)+' helyes tipp ('+items.length+' tipp)'
  $('msg').textContent=wrong.length?'Nézd meg a jelöléseket, majd próbáld újra a hibás sorokat!':'Minden tipped helyes!'
  $('go').hidden=true;$('retry').hidden=!wrong.length;$('reward').hidden=!!wrong.length
+ if(!wrong.length && new URLSearchParams(location.search).get('kaland')==='ujev')window.tanodaBefejezes?.()
  document.querySelector('.stats').scrollIntoView()
 }
 $('reward').onclick=()=>{

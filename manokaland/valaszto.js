@@ -24,7 +24,7 @@ for(const j of current?[current]:journeys){
  if(current){
  row.innerHTML+=`<h2>A kaland állomásai</h2><p>Egy állomáson egy teljes körért jár a csillag. A kész állomásokat ez a böngésző megjegyzi.</p><div id="list">`+j.tasks.map(([id,title,skill,msg],i)=>
  `<details id="${id}" class="${done[i]?'done':''}" ${id==='kosarak'?'open':''}><summary><b>${done[i]?'✓':i+1}</b><span>${title}<small>${skill}</small></span></summary><div>${msg}<p></p>${id==='kosarak'?Object.entries(pairs).map(([file,label])=>`<a href="${game(file)}">${label}</a>`).join(' '):`<a href="${game(id)}">${done[i]?'Újra játszom':'Játszom'} ›</a>`}</div></details>`).join('')+'</div>'
- if(j.pdf.length)row.innerHTML+='<h2>Nyomtatható feladatlapok</h2><p>Ezeket kedved szerint választhatod. A nyomdához elég az online játékokat teljesítened.</p>'+j.pdf.map(([url,label])=>`<p><a target="_blank" rel="noopener" href="../${url}">${label} · PDF</a></p>`).join('')
+ if(j.pdf.length)row.innerHTML+='<h2>Nyomtatható feladatlapok</h2><p>Ezeket kedved szerint választhatod. A nyomdához elég az online játékokat teljesítened.</p>'+j.pdf.map(([url,label,intro])=>`${intro?'<p>'+intro+'</p>':''}<p><a target="_blank" rel="noopener" href="../${url}">${label} · PDF</a></p>`).join('')
  }
  root.append(row)
 }

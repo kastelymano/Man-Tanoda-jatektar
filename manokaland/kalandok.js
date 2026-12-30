@@ -19,6 +19,11 @@ const journeys=[
  ['nepszokasok','Újévi szokások és hiedelmek','Ismeretterjesztő szövegértés','Másnap reggel finom lencse illata csiklandozza Puszedli orrát. Vajon miért éppen lencsét esznek sokan újév napján?'],
  ['toto','Puszedli szerencsetotója','Helyesírás · 13+1','Puszedli már tudta, hogy a lencse és a kismalac a néphit szerint szerencsét hoz az új évben. – Vajon nekem is szerencsém lesz az idén? – töprengett, miközben elővett egy totószelvényt. – Segítesz kitölteni? Hátha együtt mind a tizenhárom plusz egy találatot elérjük!']
  ],pdf:[['lapok/ujev/Ujevi-csomag.pdf','Újévi kívánságok · Szövegértés'],['szinezok/tel-10.pdf','Puszedli szilveszteri bulija · Színező'],['lapok/nepszokasok/csomag.pdf','Újévi szokások és hiedelmek · Szövegértés']]},
+ {id:'csillag',name:'Az eltűnt karácsonyi csillag',art:5,award:'A csillag megtalálója',memory:'Fénybe öltöztetted Csiling varázsfáját, és az ajándékokat is szétválogattad!',intro:'Puszedli aranypapírból csillagot hajtogatott. Egy apró szívet is rajzolt rá. Most mégis üres a fa teteje! Segítesz a keresésben?',tasks:[
+ ['karacsonyi_csillag','Puszedli és az eltűnt karácsonyi csillag','Szövegértés','Csiling már hozza a létrát. Olvasd el a mesét, és derítsd ki, mi történt a csillaggal!'],
+ ['mano_karacsony','Csiling varázsfája','Helyesírás · j és ly','Most Csiling mutat neked egy különleges fát. Minden jó válasszal közelebb kerülsz ahhoz, hogy a csúcsdísz is felragyogjon.'],
+ ['ajandekzsak','Puszedli ajándékzsákjai','Helyesírás · j és ly','A fa már ragyog. Puszedli két zsákot készített a csomagoknak. Melyik ajándék melyik zsákba illik?']
+ ],pdf:[['lapok/csillag/tanuloi.pdf','Az eltűnt karácsonyi csillag · Szövegértés'],['szinezok/tel-6.pdf','Három ajándék Puszedlinek · Színező','Miközben Puszedli az ajándékokat rendezgette, három barátja titokban neki is meglepetéssel készült…']]},
  {id:'manofalu',name:'Vendégség Manófaluban',art:7,award:'Manófalu felfedezője',memory:'Te kapcsoltad össze a vagonokat, és azt is kinyomoztad, ki hol vendégeskedik!',intro:tasks[0][3],tasks,pdf:[]}
 ]
 const pairs={'kosarak':'i – í','kosarak-oo':'o – ó','kosarak-oe':'ö – ő','kosarak-uu':'u – ú','kosarak-ue':'ü – ű'}

@@ -143,6 +143,7 @@ $('check').onclick=()=>{
   star.style.setProperty('--y',(-85-Math.random()*70)+'px');star.style.animationDelay=(.62+Math.random()*.42)+'s'
   $('attic').append(star);setTimeout(()=>star.remove(),2600)
  }
+ if(pos===4)window.tanodaBefejezes?.()
  $('msg').textContent=pos===4?'Mind az öt ládát kinyitottad!':'Kattant a zár! Megtaláltad a csillagot!'
  $('next').hidden=false;$('next').textContent=pos===4?'Megnézem a jutalmam':'Következő láda'
 }

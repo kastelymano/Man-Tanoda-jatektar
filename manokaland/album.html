@@ -52,10 +52,10 @@ dialog #loco{transform:scale(.93)}
 </main>
 <dialog><div id="detail"></div><form method="dialog"><button>Vissza az albumhoz</button></form></dialog>
 
-<script src="kalandok.js?v=csillag"></script><script src="gyujtes.js?v=mezes"></script><script>
+<link rel="stylesheet" href="meselo.css"><script src="hanglista.js?v=3"></script><script src="meselo.js?v=1"></script><script src="kalandok.js?v=meselo2"></script><script src="gyujtes.js?v=mezes"></script><script>
 const data=earnedJourneys.map(j=>[j.name,j.award,j.memory,j.art])
 const $=s=>document.querySelector(s),mq=matchMedia('(max-width:740px)')
-let amount=data.length,first=0
+let amount=data.length,first=Math.max(0,Math.floor(earnedJourneys.indexOf(fresh)/4))
 function icon(i){
  const k=data[i][3]
 
@@ -82,7 +82,8 @@ function show(){
 $('.book').onclick=e=>{
  const b=e.target.closest('button');if(!b)return
  const i=+b.dataset.id,[name,title,msg]=data[i]
- $('#detail').innerHTML='<small>'+name+'</small>'+stamp(i)+'<h2>'+title+'</h2><p>'+msg+'</p>'
+ $('#detail').innerHTML='<small>'+name+'</small>'+stamp(i)+'<h2>'+title+'</h2><p>Gratulálok! '+msg+'</p>'
+ window.meseGomb?.($('#detail p'),'Gratulálok! '+msg)
  $('dialog').showModal()
 }
 function turn(d){if(document.querySelector("main").hidden)return;rustle();if($('dialog').open)return;first=Math.max(0,first+d*(mq.matches?1:2));show()}
@@ -97,7 +98,7 @@ if(fresh){
  const observer=new MutationObserver(()=>{
   if(inside.hidden)return
   observer.disconnect()
-  document.querySelectorAll('.book button')[earnedJourneys.indexOf(fresh)].classList.add('fresh')
+  document.querySelector('.book button[data-id="'+earnedJourneys.indexOf(fresh)+'"]')?.classList.add('fresh')
   localStorage.setItem(progress(fresh).key+':seen','1')
  })
  observer.observe(inside,{attributes:true,attributeFilter:['hidden']})

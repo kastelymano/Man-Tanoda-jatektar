@@ -97,10 +97,12 @@ const mail=[
 [3,1,'Szia, [S]amu!|[H]allottam, hogy|fáj a lábad.|[Sz]ívesen segítek|bevásárolni.|[Cs]ak szólj, ha|szükséged van|valamire!|Barátod:|Misi'],
 [6,8,'Kedves [Cs]iling!|[H]allottad, hogy|holnap milyen|meleg lesz?|[E]lmehetnénk|a strandra.|[M]it szólsz hozzá?|Ölellek:|Zizi'],
 [5,0,'Kedves [P]uszedli!|[H]a a napokban|erre jársz,|szeretettel várlak|egy csésze teára.|[J]ó lenne egy|kicsit beszélgetni!|Szeretettel:|[D]ió'],
-[2,4,'Kedves Pille!|Köszö[nö]m a|meghívást!|Öröm[me]l sütök|veled almás|muffint. Délután|három ó[rá]ra ott|leszek. Viszek egy|kis fa[hé]jat is!|Ölellek:|Lili']]
+[2,4,'Kedves Pille!|Köszö[nö]m a|meghívást!|Öröm[me]l sütök|veled almás|muffint. Délután|három ó[rá]ra ott|leszek. Viszek egy|kis fa[hé]jat is!|Ölellek:|Lili'],
+[0,8,'Kedves Csiling!|Holnap reggel|gyere át ho[zz]ám|reggelizni! Tudom,|hogy a ka[ka]ós|csigát szereted|a legjobban, ezért|azzal vá[rl]ak.|Már alig várom,|hogy e[gy]ütt|reggelizzünk!|Szeretettel:|Puszedli'],
+[8,0,'Kedves Puszedli!|Köszö[nö]m a|meghívást!|Örömmel megyek|ho[zz]ád reggelizni.|A kakaós csigát|mindig kí[vü]lről|kezdem enni.|A közepét hagyom|u[tol]jára!|Ölellek:|Csiling']]
 const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),paper=$('#paper'),bank=$('#bank'),msg=$('#msg')
 let full,blank;let level=0,round=[0,0,0],holes,pick,target,total
-const pools=[[0,1,6,9,10,11,12,13,14,33,34,35],[2,3,7,15,36,17,18,19,20,30,31,32,16],[4,5,8,21,22,23,24,25,26,27,28,29]]
+const pools=[[0,1,6,9,10,11,12,13,14,33,34,35],[2,3,7,15,36,17,18,19,20,30,31,32,37,16,38],[4,5,8,21,22,23,24,25,26,27,28,29]]
 const completed=[new Set(),new Set(),new Set()],tray=$('#tray'),focusSlot=[1,1,1]
 let slot=0,timer
 function center(i){
@@ -247,5 +249,5 @@ function reward(){
  const back=document.createElement('button')
  back.textContent='Vissza a levélhez';back.onclick=()=>d.close();d.append(back)
 }
-document.fonts.load('120px Tanoda').then(()=>{document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>inbox(i));if(location.search==='?konnyu4'){round[0]=9;inbox(0);return}if(location.search==='?kozepes4'){round[1]=9;inbox(1);return}if(location.search==='?hetvege'){round[2]=9;inbox(2);return}inbox(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)})
+document.fonts.load('120px Tanoda').then(()=>{document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>inbox(i));if(location.search==='?konnyu4'){round[0]=9;inbox(0);return}if(location.search==='?kozepes5'){round[1]=12;inbox(1);return}if(location.search==='?kozepes4'){round[1]=9;inbox(1);return}if(location.search==='?hetvege'){round[2]=9;inbox(2);return}inbox(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)})
 </script>

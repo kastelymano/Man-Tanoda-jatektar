@@ -1,0 +1,42 @@
+/* A képernyő alján elérhető marad a javítás és az ellenőrzés. */
+main[data-fit] :is(.actions:has(#check),footer:has(#check,#go),#check:not(.actions *,footer *),#go:not(footer *),#next:not(.actions *,footer *),#retry,#reward,#hint:is(button)){
+ position:sticky;bottom:max(6px,env(safe-area-inset-bottom));z-index:5
+}
+main[data-fit] :is(.actions:has(#check),footer:has(#check,#go)){background:#fffcf3;padding:4px 0;border-radius:14px}
+main[data-fit=toto]:has(#pad:not([hidden])) #go{position:static}
+main[data-fit=toto] #rows{scroll-margin-bottom:76px}
+main[data-fit] button{scroll-margin-bottom:68px}
+@media(max-height:850px),(max-width:600px){
+ body:has(main[data-fit])>nav,body:has(main[data-fit]) .tanodaBar{padding-block:3px!important;margin-block:0!important}
+ main[data-fit]{padding-block:7px}
+ main[data-fit]>small:first-child{display:none}
+ main[data-fit] h1,main[data-fit] .levels,main[data-fit] p,main[data-fit] #msg{margin-block:4px}
+ main[data-fit] #msg:empty{display:none}
+ main[data-fit] .levels button{padding-block:6px;min-height:40px}
+ main[data-fit] #note,main[data-fit] #story,main[data-fit] #say{line-height:1.28;margin-block:4px;padding-block:5px}
+ main[data-fit] #board #people span{height:clamp(53px,9dvh,78px)}
+ main[data-fit] #board #houses span{width:min(100%,clamp(58px,10dvh,88px))}
+ main[data-fit] #board:has(#facts){margin-block:4px}
+ main[data-fit] #board:has(#facts) section{gap:4px}
+ main[data-fit] #board:has(#facts) button{padding-block:2px;line-height:1.15}
+ main[data-fit=vendegseg] #street button,main[data-fit=vendegseg] #tray button{max-width:clamp(80px,13dvh,115px)}
+ main[data-fit=vendegseg] #street,main[data-fit=vendegseg] #clues{padding-block:5px;margin-block:4px}
+ main[data-fit=vendegseg] #tray{margin-block:2px}
+ main[data-fit=vendegseg] #clues{line-height:1.25}
+ main[data-fit=pekseg] #shop svg{max-height:12dvh}
+ main[data-fit=pekseg] .row span{max-height:10dvh;width:auto}
+ main[data-fit=rendeles] #counter .pastry{max-width:clamp(48px,8dvh,78px)}
+ main[data-fit=rendeles] #counter:before{height:7px}
+ main[data-fit=rendeles] #bags .elf{width:clamp(36px,6dvh,60px)}
+ main[data-fit=rendeles] .paper{min-height:54px}
+ main[data-fit=rendeles] #msg{line-height:1.2}
+ main[data-fit=szodomino] #wood{padding-block:9px;margin-block:4px}
+ main[data-fit=szodomino] #path .tile,main[data-fit=szodomino] #path .space{height:clamp(34px,5.5dvh,50px)}
+ main[data-fit=szodomino] #tray button{padding-block:6px}
+ main[data-fit=szodomino] #zizi,main[data-fit=misikartya] #zizi,main[data-fit=buborek] #zizi{max-width:54px}
+ main[data-fit=betuvonat]:has(#game:not([hidden])) #sky{height:108px}
+ main[data-fit]:is([data-fit=kincs],[data-fit=szef],[data-fit=betuvonat]):has(#game:not([hidden])) h1{display:none}
+ main[data-fit=kincs] #paper{padding-block:4px;margin-block:3px}
+ main[data-fit=kincs] #clues{margin-block:4px;line-height:1.3}
+ main[data-fit=idoszam] #rows>*{margin-block:4px}
+}

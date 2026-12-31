@@ -163,7 +163,7 @@ nav button:enabled:hover{color:white}
 #choices.passage .choice.good{background:#f4ebff}
 #choices.passage .good span{text-decoration:underline solid #7932aa 3px;text-underline-offset:4px}
 @media(max-height:460px){#pencil #question{font-size:17px}#pencil small{font-size:14px}}
-</style></head><body>
+</style><link rel="stylesheet" href="olvasas-fit.css?v=1"></head><body>
 <a href="https://kastelymano.github.io/Man-Tanoda-jatektar/#mesek">‹ Játéktár</a>
 <main><header><h1>Puszedli és az újévi kívánságok</h1><div id="scene" aria-hidden="true"></div></header>
 <article id="panel"></article>
@@ -431,10 +431,10 @@ function draw(){
  done=false;selection=[];t=games[level][pos]
  const kind=t.type
  panel.classList.toggle('sort',kind==='sort')
- panel.innerHTML='<div id="bar"><button class="link" onclick="menu()">‹ Szintváltás</button><button class="link" onclick="read(false)">📖 Újraolvasom</button></div><div id="progress">'+titles[level]+' · '+(pos+1)+' / '+games[level].length+'</div><div class="pager" id="pages"></div><div id="dots" role="img"></div><h2 id="question">'+t.q+'</h2><div id="piece">'+t.piece+'</div><div id="choices" class="'+(['elves','places','pair'].includes(kind)?'row':kind==='mitt'||kind==='multi'?'multi':kind==='map'?'map':kind==='order'?'order':'')+'">'+t.a.map((a,i)=>{
+ panel.innerHTML='<div id="bar"><button class="link" onclick="menu()">‹ Szintváltás</button><button class="link" onclick="read(false)">📖 Újraolvasom</button></div><div id="progress">'+titles[level]+' · '+(pos+1)+' / '+games[level].length+'</div><div class="pager" id="pages"></div><div id="dots" role="img"></div><div id="workarea"><h2 id="question">'+t.q+'</h2><div id="piece">'+t.piece+'</div><div id="choices" class="'+(['elves','places','pair'].includes(kind)?'row':kind==='mitt'||kind==='multi'?'multi':kind==='map'?'map':kind==='order'?'order':'')+'">'+t.a.map((a,i)=>{
  let pic=''
  return '<button class="choice" onclick="pick('+i+')">'+pic+a+'</button>'
- }).join('')+'</div><button id="check" hidden onclick="verify()">Ellenőrzöm</button><div id="feedback" role="status"></div><button id="next" hidden onclick="advance()">Tovább →</button>'
+ }).join('')+'</div></div><div id="actions"><button id="check" hidden onclick="verify()">Ellenőrzöm</button><div id="feedback" role="status"></div><button id="next" hidden onclick="advance()">Tovább →</button></div>'
  if(kind==='underline'){
   const pencil=document.createElement('div')
   pencil.id='pencil'
@@ -517,7 +517,7 @@ function win(ids,restore=false){
  if(t.type==='underline'){
   const answer=buttons()[t.k]
   $('#pencil small').hidden=true
-  answer.after($('#feedback'),$('#next'),$('#againOne'))
+
   requestAnimationFrame(()=>{if(answer.isConnected)answer.scrollIntoView({block:'center'})})
   return
  }
@@ -530,7 +530,7 @@ function win(ids,restore=false){
    setTimeout(()=>{if(next.isConnected)advance()},720)
    return
   }
-  $('#choices').before($('#feedback'),$('#next'))
+
   return
  }
  if(!restore)$('#next').scrollIntoView({block:'nearest'})

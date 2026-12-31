@@ -134,7 +134,7 @@ nav button:enabled:hover{color:white}
 #dots .ok{background:#318359;border-color:#20653c}
 #dots .here{outline:2px solid #643815;outline-offset:2px}
 @media(max-width:440px){.pager,.nums{gap:3px}.pager button{min-width:0;padding:0;width:11vw;max-width:42px;font-size:16px}.nums button{flex:1}.pager>button{width:8vw}}
-</style><style>#choices.order button{padding:9px 10px 9px 47px;position:relative;font-size:18px;line-height:1.35}#choices.order em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;color:#124935}#choices.order .good{opacity:1}#choices.order .good em{font-size:0}#choices.order .good em::after{content:attr(data-step);font-size:20px}</style></head><body>
+</style><style>#choices.order button{padding:9px 10px 9px 47px;position:relative;font-size:18px;line-height:1.35}#choices.order em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;color:#124935}#choices.order .good{opacity:1}#choices.order .good em{font-size:0}#choices.order .good em::after{content:attr(data-step);font-size:20px}</style><link rel="stylesheet" href="olvasas-fit.css?v=1"></head><body>
 <a href="https://kastelymano.github.io/Man-Tanoda-jatektar/#mesek">‹ Játéktár</a>
 <main><header><h1>Az elveszett kesztyű</h1><div id="scene"><i class="storyElf"></i><i class="storyElf c"></i><i class="storyElf d"></i></div></header>
 <article id="panel"></article>
@@ -374,10 +374,10 @@ function start(i){level=i;group=0;solo=false;states=games[i].map(()=>({ok:false,
 function draw(){
  done=false;selection=[];t=games[level][pos]
  const kind=t.type
- panel.innerHTML='<div id="bar"><button class="link" onclick="menu()">‹ Szintváltás</button><button class="link" onclick="read(false)">📖 Újraolvasom</button></div><div id="progress">'+titles[level]+' · '+(pos+1)+' / '+games[level].length+'</div><div class="pager" id="pages"></div><div id="dots" role="img"></div><h2 id="question">'+t.q+'</h2><div id="piece">'+t.piece+'</div><div id="choices" class="'+(['elves','places','pair'].includes(kind)?'row':kind==='mitt'||kind==='multi'?'multi':kind==='map'?'map':kind==='order'?'order':'')+'">'+t.a.map((a,i)=>{
+ panel.innerHTML='<div id="bar"><button class="link" onclick="menu()">‹ Szintváltás</button><button class="link" onclick="read(false)">📖 Újraolvasom</button></div><div id="progress">'+titles[level]+' · '+(pos+1)+' / '+games[level].length+'</div><div class="pager" id="pages"></div><div id="dots" role="img"></div><div id="workarea"><h2 id="question">'+t.q+'</h2><div id="piece">'+t.piece+'</div><div id="choices" class="'+(['elves','places','pair'].includes(kind)?'row':kind==='mitt'||kind==='multi'?'multi':kind==='map'?'map':kind==='order'?'order':'')+'">'+t.a.map((a,i)=>{
  let pic=kind==='mitt'?mitt(i):kind==='elves'?'<i class="storyElf '+['','c','d'][i]+'"></i>':kind==='places'?picture([0,4,2][i]):kind==='map'?picture([2,3,0,4,1][i]):''
  return '<button class="choice" onclick="pick('+i+')">'+pic+a+'</button>'
- }).join('')+'</div><button id="check" hidden onclick="verify()">Ellenőrzöm</button><div id="feedback" role="status"></div><button id="next" hidden onclick="advance()">Tovább →</button>'
+ }).join('')+'</div></div><div id="actions"><button id="check" hidden onclick="verify()">Ellenőrzöm</button><div id="feedback" role="status"></div><button id="next" hidden onclick="advance()">Tovább →</button></div>'
  pager()
  if(solo){const back=$('#bar button');back.textContent='‹ Feladatok';back.onclick=chooseOne}
  const state=states[pos]

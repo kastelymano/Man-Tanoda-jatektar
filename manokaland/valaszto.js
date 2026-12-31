@@ -12,18 +12,18 @@ if(current){
 for(const j of current?[current]:journeys){
  const {done,earned}=progress(j),n=done.filter(Boolean).length,total=done.length,next=done.indexOf(false)
  const game=id=>id==='muffin'?'../muffin/?kaland=muffin':j.id==='manofalu'?id+'.html':'../'+id+'.html?kaland='+j.id
- const start=earned?'album.html':j.tasks[next][0]==='kosarak'?(current?'#kosarak':'#'+j.id+'-kosarak'):game(j.tasks[next][0])
- const intro=current?(earned?'Gratulálok! '+j.memory:j.tasks[next][3]):j.intro
+ const start=earned&&next<0?'album.html':j.tasks[next][0]==='kosarak'?(current?'#kosarak':'#'+j.id+'-kosarak'):game(j.tasks[next][0])
+ const intro=current?(earned&&next<0?'Gratulálok! '+j.memory:j.tasks[next][3]):j.intro
  const row=document.createElement('div')
  row.innerHTML=`<article><div class="picture" style="background-image:url(covers${j.art>3?'2':''}.png);background-position:${j.art%2*100}% ${j.art%4>1?100:0}%"></div><section>
  <small>${total} online játék${j.pdf.length?' · '+j.pdf.length+' nyomtatható feladatlap':''}</small>
- <h2>${current?(earned?j.award:j.tasks[next][1]):j.name}</h2>
+ <h2>${current?(earned&&next<0?j.award:j.tasks[next][1]):j.name}</h2>
  <div class="stars" aria-label="${n} / ${total}">${'★'.repeat(n)+'☆'.repeat(total-n)}</div>
  <p>${intro}</p>
  <a href="${start}">${next<0?'Megnézem a nyomdámat':next===0?'Indulhat a kaland!':'Folytatom'} ›</a></section></article>`
  {
  row.innerHTML+=`<h2>A kaland állomásai</h2><p>Egy állomáson egy teljes körért jár a csillag. A kész állomásokat ez a böngésző megjegyzi.</p><div class="stations">`+j.tasks.map(([id,title,skill,msg],i)=>
- `<details id="${current?id:j.id+"-"+id}" class="${done[i]?'done':''}" ${id==='kosarak'?'open':''}><summary><b>${done[i]?'✓':i+1}</b><span>${title}<small>${skill}</small></span></summary><div><p class="mese">${msg}</p>${id==='kosarak'?Object.entries(pairs).map(([file,label])=>`<a href="${game(file)}">${label}</a>`).join(' '):`<a href="${game(id)}">${done[i]?'Újra játszom':'Játszom'} ›</a>`}</div></details>`).join('')+'</div>'
+ `<details id="${current?id:j.id+"-"+id}" class="${done[i]?'done':''}" ${id==='kosarak'||(id==='pillelista'&&location.hash==='#pillelista')?'open':''}><summary><b>${done[i]?'✓':i+1}</b><span>${title}<small>${skill}</small></span></summary><div><p class="mese">${msg}</p>${id==='kosarak'?Object.entries(pairs).map(([file,label])=>`<a href="${game(file)}">${label}</a>`).join(' '):`<a href="${game(id)}">${done[i]?'Újra játszom':'Játszom'} ›</a>`}</div></details>`).join('')+'</div>'
  if(j.pdf.length)row.innerHTML+='<h2>Nyomtatható feladatlapok</h2><p>Ezeket kedved szerint választhatod. A nyomdához elég az online játékokat teljesítened.</p>'+j.pdf.map(([url,label,intro])=>`${intro?'<p class="mese">'+intro+'</p>':''}<p><a target="_blank" rel="noopener" href="../${url}">${label} · PDF</a></p>`).join('')
  }
  window.meseGomb?.(row.querySelector('article p'),intro)

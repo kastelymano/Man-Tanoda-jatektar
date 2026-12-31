@@ -75,8 +75,8 @@ function finish(){
  $('#done').hidden=false
  $('#options').hidden=!last
  $('#progress').textContent=last?'★ Mindkét levél elkészült!':'1 / 2 · Pille meghívója kész'
- $('#again').textContent=last?'Tovább a recepthez →':'Lili válaszlevele →'
- $('#again').onclick=()=>{if(last)location.href='muffin/?kaland=muffin';else{slot=1;start(1);scrollTo(0,0)}}
+ $('#again').textContent=last?'Irány a bolt! →':'Lili válaszlevele →'
+ $('#again').onclick=()=>{if(last)location.href='manokaland/?kaland=muffin#pillelista';else{slot=1;start(1);scrollTo(0,0)}}
 }
 $('#more').onclick=()=>window.open('manoposta.html?kozepes4','_blank','noopener')
 $('#restart').onclick=()=>{slot=0;save(0);start(1);scrollTo(0,0)}

@@ -3,7 +3,7 @@
  const recipe=/[/]muffin[/](index[.]html)?$/.test(location.pathname)
  const file=recipe?'muffin':location.pathname.split('/').pop().split('.')[0]
  const task=file.startsWith('kosarak')?'kosarak':file
- const allowed={muffin:['muffin','muffintalcak'],
+ const allowed={muffin:['pillelista','muffin','muffintalcak'],
   erdo:['betuvonat','kesztyu','szonyomozo','kincs'],
   csillag:['karacsonyi_csillag','mano_karacsony','ajandekzsak'],
   mezes:['mezeskalacs','kosarak','hibavadaszat','sutirejtely'],

@@ -19,7 +19,7 @@ function shuffle(a){
  return a
 }
 manoKep($('pille'),4)
-const intro=$('say').textContent
+let intro=$('say').textContent
 // A sor első szava kerül a kosárra.
 const banks=[
  [
@@ -56,6 +56,14 @@ const banks=[
   "sajtgolyó sajtkocka sajtkrém sajttorta sajtszósz sajttekercs"
  ]
 ]
+if(new URLSearchParams(location.search).get('kaland')==='muffin'){
+ $('say').textContent='Még néhány hozzávaló hiányzik a muffinhoz. Segítesz kiegészíteni a bevásárlólistámat?'
+ $('start').textContent='Irány a bolt!'
+ intro=$('say').textContent;const groceries=['cukor','étolaj','liszt','sütőpor','tej','tojás']
+ banks.forEach((bank,i)=>{
+  banks[i]=groceries.map(word=>[word,...shuffle(groceries.filter(w=>w!==word)).slice(0,3+i)].join(' '))
+ })
+}
 const pools=[[],[],[]]
 let level,round,stage,order,pos
 function select(i){level=i;levels.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}

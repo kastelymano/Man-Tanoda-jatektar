@@ -11,7 +11,7 @@ if(current){
 }
 for(const j of current?[current]:journeys){
  const {done,earned}=progress(j),n=done.filter(Boolean).length,total=done.length,next=done.indexOf(false)
- const game=id=>j.id==='manofalu'?id+'.html':'../'+id+'.html?kaland='+j.id
+ const game=id=>id==='muffin'?'../muffin/?kaland=muffin':j.id==='manofalu'?id+'.html':'../'+id+'.html?kaland='+j.id
  const start=earned?'album.html':j.tasks[next][0]==='kosarak'?'#kosarak':game(j.tasks[next][0])
  const intro=current?(earned?'Gratulálok! '+j.memory:j.tasks[next][3]):j.intro
  const row=document.createElement('div')
@@ -28,6 +28,7 @@ for(const j of current?[current]:journeys){
  }
  window.meseGomb?.(row.querySelector('article p'),intro)
  for(const p of row.querySelectorAll('p.mese'))window.meseGomb?.(p,p.textContent)
+ if(j.art===8)Object.assign(row.querySelector('.picture').style,{backgroundImage:'url(muffin.png)',backgroundPosition:'center',backgroundSize:'cover',aspectRatio:'1.2'})
  root.append(row)
 }
 onpageshow=e=>{if(e.persisted)location.reload()}

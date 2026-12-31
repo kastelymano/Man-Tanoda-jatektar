@@ -1,8 +1,9 @@
 (()=>{
  const id=new URLSearchParams(location.search).get('kaland')
- const file=location.pathname.split('/').pop().split('.')[0]
+ const recipe=/[/]muffin[/](index[.]html)?$/.test(location.pathname)
+ const file=recipe?'muffin':location.pathname.split('/').pop().split('.')[0]
  const task=file.startsWith('kosarak')?'kosarak':file
- const allowed={
+ const allowed={muffin:['muffin','muffintalcak'],
   erdo:['betuvonat','kesztyu','szonyomozo','kincs'],
   csillag:['karacsonyi_csillag','mano_karacsony','ajandekzsak'],
   mezes:['mezeskalacs','kosarak','hibavadaszat','sutirejtely'],
@@ -10,7 +11,7 @@
  }
  if(!Object.hasOwn(allowed,id)||!allowed[id].includes(task))return
  if(id==='ujev' && file==='toto')document.title=document.querySelector('h1').textContent='Puszedli szerencsetotója'
- const url='manokaland/?kaland='+encodeURIComponent(id)
+ const url=(recipe?'../':'')+'manokaland/?kaland='+encodeURIComponent(id)
  const original=window.tanodaBefejezes
  const key='kaland:'+id+':'+task
  let finished=false

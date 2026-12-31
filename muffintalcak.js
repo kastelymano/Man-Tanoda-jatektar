@@ -2,9 +2,9 @@
 const $=id=>document.getElementById(id)
 document.querySelector('nav').append($('hangkapcsolo'))
 const labels=['Egyjegyű','Kétjegyű','Háromjegyű']
-const banks=['a[l]ma [k]alap ré[p]a ma[d]ár [v]irág [b]éka ha[j]ó [t]orta [z]ene [m]aci fu[t]ó ke[r]et [f]elhő [h]inta [n]ap [s]üni [g]omba [p]árna [l]abda [r]óka',
-'[cs]iga ku[ty]a [gy]ertya [ny]uszi [sz]ilva ró[zs]a go[ly]ó bo[dz]a [ty]úk he[gy] [sz]őlő le[gy]ező [zs]ák mo[cs]ár [gy]öngy ár[ny]ék bago[ly] ke[sz]tyű [cs]ónak ke[ny]ér',
-'[dzs]em [dzs]eki [dzs]ungel lán[dzs]a [dzs]ip [dzs]inn ben[dzs]ó [dzs]údó'].map(s=>s.split(' '))
+const banks=['a[l]ma [k]alap ré[p]a ma[d]ár [v]irág [b]éka ha[j]ó [t]orta [z]ene [m]aci fu[t]ó ke[r]et [f]elhő [h]inta [n]ap [s]üni [g]omba [p]árna [l]abda [r]óka [c]ica [d]ió [f]ésű [k]apu [v]onat [b]ogár [j]áték [m]álna [t]ükör [h]ordó [n]óta [z]okni [g]itár [s]ál ka[p]or [l]ó [r]uha fa[l]u [c]ipő [b]usz',
+'[cs]iga ku[ty]a [gy]ertya [ny]uszi [sz]ilva ró[zs]a go[ly]ó bo[dz]a [ty]úk he[gy] [sz]őlő le[gy]ező [zs]ák mo[cs]ár [gy]öngy ár[ny]ék bago[ly] ke[sz]tyű [cs]ónak ke[ny]ér [cs]izma [gy]ík [sz]ék [ly]uk [ny]úl [zs]iráf kár[ty]a [cs]oki [gy]ár [sz]ív er[ny]ő [zs]eb pá[ly]a e[dz]ő [cs]illag [gy]űrű [ny]ár [sz]oknya kí[gy]ó só[ly]om',
+'[dzs]em [dzs]eki [dzs]ungel lán[dzs]a [dzs]ip [dzs]inn ben[dzs]ó [dzs]údó do[dzs]em nin[dzs]a [dzs]úsz [dzs]essz'].map(s=>s.split(' '))
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const format=w=>w.replace('[','<strong>').replace(']','</strong>')
 const cake=(n)=>{
@@ -16,16 +16,32 @@ return `<svg viewBox="0 0 160 148" aria-hidden="true"><g stroke="#713318" stroke
 ${n%2?'<path fill="#ffefb0" d="M61 42l14-6 7 13-14 6ZM95 29l13 6-5 12-14-6ZM111 55l13-5 4 10-13 6Z"/>':'<path fill="#eb4444" d="M77 36C53 13 54 62 80 62C105 62 108 17 77 36Z"/><path fill="#71ad4a" d="M80 34Q82 13 102 17Q99 34 80 34Z"/>'}
 <path stroke="#884322" stroke-width="5" stroke-linecap="round" d="M43 58l4 2m48-2 3-3m29-14 3 3m-72 17 2-1"/></g></svg>`
 }
+const mixes=[[5,5,2],[6,4,2],[4,5,3],[5,6,1],[4,6,2],[6,5,1],[5,4,3]]
+let lastMix
+const queues=banks.map(()=>[])
+function newDeck(){
+ const mix=shuffle(mixes.filter(m=>m!==lastMix))[0]
+ lastMix=mix
+ return shuffle(banks.flatMap((bank,k)=>{
+  const q=queues[k]
+  if(q.length<mix[k]){
+   const fresh=shuffle(bank.filter(w=>!q.includes(w)))
+   const recent=w=>deck.some(d=>d.w===w)
+   q.push(...fresh.filter(w=>!recent(w)),...fresh.filter(recent))
+  }
+  return q.splice(0,mix[k]).map(w=>({w,k,n:Math.floor(Math.random()*4)}))
+ }))
+}
 let round=0,deck=[],remaining=[],sel,drag,score,locked=false
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 function begin(repeat=false){
  if(!repeat){
  round++
- deck=shuffle(banks.flatMap((bank,k)=>shuffle(bank.filter(w=>!deck.some(d=>d.w===w))).slice(0,4).map(w=>({w,k,n:Math.floor(Math.random()*4)}))))
+ deck=newDeck()
  }
  remaining=deck.slice();score=0;sel=null;locked=false
  $('end').hidden=true;$('play').hidden=false;$('round').textContent=round+'. kör'
- $('trays').innerHTML=labels.map((l,i)=>'<button class="tray" data-i="'+i+'">'+l+'<b>mássalhangzó</b><div class="plate">'+'<i></i>'.repeat(4)+'</div></button>').join('')
+ $('trays').innerHTML=labels.map((l,i)=>'<button class="tray" data-i="'+i+'">'+l+'<b>mássalhangzó</b><div class="plate"></div></button>').join('')
  document.querySelectorAll('.tray').forEach(t=>t.onclick=()=>place(sel,t))
  $('cakes').replaceChildren();for(let i=0;i<3;i++)add()
  update();say('Válassz egy muffint!');scrollTo(0,0)
@@ -74,7 +90,9 @@ async function place(b,t){
  return
  }
  locked=true
- const dest=t.querySelector('i:empty'),a=b.getBoundingClientRect(),z=dest.getBoundingClientRect()
+ const dest=document.createElement('i')
+ t.querySelector('.plate').append(dest)
+ const a=b.getBoundingClientRect(),z=dest.getBoundingClientRect()
  if(!reduced.matches)await b.animate([{transform:'none'},{transform:'translate('+(z.x-a.x+(z.width-a.width)/2)+'px,'+(z.y-a.y+(z.height-a.height)/2)+'px) scale(.24)'}],{duration:350,easing:'ease-in-out'}).finished
  dest.innerHTML=cake(b.d.n);sel=null;score++;update()
  say('Ügyes vagy! '+b.querySelector('strong').innerText+' – '+labels[b.d.k].toLowerCase()+' mássalhangzó.')

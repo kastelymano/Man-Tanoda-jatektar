@@ -1,0 +1,62 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A pék összekeveredett rendelései · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui;text-align:center}main,nav{max-width:780px;width:94%;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#195447;font:bold 21px Georgia}#hangkapcsolo{margin:0!important}
+main{background:#fffcf3;border:2px solid #deb273;border-radius:28px;padding:clamp(14px,4vw,36px);box-shadow:0 6px #cc9757}h1{font: bold clamp(26px,5vw,42px)/1.15 Georgia;color:#194e43;margin:10px auto 16px}small{font-size:14px;font-weight:700;color:#925323}p{margin:10px auto}button{font:bold 18px system-ui;cursor:pointer;background:#15604f;color:white;border:2px solid transparent;padding:12px 19px;border-radius:20px;touch-action:manipulation}button:focus-visible{outline:4px solid #4285bf}button:enabled:hover{filter:brightness(.93)}.guide{display:flex;align-items:center;justify-content:center;max-width:530px;margin:auto}.guide img{width:32%;max-width:140px}.guide p{background:#fff0c8;border:1px solid #ebc479;text-align:left;border-radius:18px;padding:13px;font-size:clamp(16px,3vw,19px)}.levels,#choices{display:flex;gap:12px;justify-content:center;margin:15px auto;flex-wrap:wrap}.levels button,#choices button{color:#57311a;background:#fff2d6;border-color:#deb273;flex:1}.levels button[aria-pressed=true]{color:white;background:#15604f;border-color:#15604f}.levels span{display:block;font-size:15px;font-weight:500}#panel{display:grid;place-items:center;min-height:145px;background:#fff3d4;border:2px solid #e8c68b;border-radius:22px;margin:12px auto;font:bold clamp(28px,6.6vw,66px)/1.2 Arial;color:#143f36;overflow-wrap:anywhere}#choices button{font: bold clamp(21px,3.8vw,32px) Arial;padding:14px 10px}#choices .good{border-color:green;background:#daf2da}#choices .bad{border-color:#b54331;background:#ffe0dc}#status{font-weight:bold}#change{background:transparent;color:#76421b;text-decoration:underline;font-size:16px;margin-top:8px}footer{margin:22px auto;font-size:14px}progress{width:90%;height:13px;accent-color:#197054}[hidden]{display:none!important}
+@media(max-width:550px){.levels,#choices{flex-direction:column;gap:8px}.levels button{display:flex;justify-content:space-between;align-items:center}#panel{min-height:108px}#choices button{font-size:24px;padding:10px}h1{margin:6px auto 10px}}
+</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
+<style>
+main{padding:clamp(8px,2vw,22px)}.levels{flex-direction:row;margin:8px auto;gap:5px}.levels button{justify-content:center;padding:8px 0;font-size:clamp(15px,4vw,18px)}
+#story{background:#fff0c8;border:1px solid #deb273;padding:10px 14px;border-radius:16px;text-align:left;font-size:clamp(16px,4.2vw,19px);line-height:1.42}
+#progress,#msg{font-weight:bold;color:#195447}#progress{display:flex;justify-content:space-evenly;align-items:center}#progress b{font-size:23px;color:#995915}
+#shop{border:2px solid #ad683d;border-radius:18px;overflow:hidden;background:linear-gradient(#ffedbd,#efc584)}
+svg{width:100%;display:block}
+.row{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:clamp(2px,.7vw,7px);padding:4px;align-items:stretch}
+.row button{padding:0;min-width:0;background:#fff9e9;border:1px solid #d5ab70;color:#542e17;border-radius:11px;font-size:clamp(12px,3.3vw,17px);display:flex;flex-direction:column;justify-content:center;align-items:center;touch-action:none;user-select:none;position:relative}
+.row i{display:block;width:min(100%,82px);aspect-ratio:3/4;pointer-events:none}
+#queue button{border:2px dashed #bb8041;background:#fff4d6aa;touch-action:manipulation}
+#queue .filled{border:2px solid #b47533;background:#fff9e9;touch-action:none}
+#queue strong{color:#7a431d;font:bold clamp(16px,4vw,21px) Georgia}
+#queue .empty i{width:min(100%,82px);background:radial-gradient(circle,#fff8e6 0 25%,transparent 26%);display:grid;place-items:center;font-style:normal;color:#a16a38;font-size:22px}
+.row button.selected,#queue button.target{background:#daf2ff;border-color:#337798;box-shadow:inset 0 0 0 2px #337798}
+#queue button.good{background:#dff1ff;border-color:#357aa6}
+#queue button.bad{border-color:#b73a24}
+#tray{margin:6px auto}#tray button{box-shadow:0 3px #deb273;padding-bottom:3px}
+#msg{font-size:clamp(15px,3.8vw,18px);margin:7px auto}
+#drag{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-55%);filter:drop-shadow(0 5px 3px #35170955)}
+#reset{background:#fff2d6;color:#57311a;border-color:#deb273}footer{display:flex;justify-content:center;gap:6px}footer button{padding:9px 14px}
+@media(max-width:440px){nav{padding:5px 0}main{width:98%}.row{padding:3px}.row button{font-size:clamp(11px,3.2vw,14px)}.long{letter-spacing:-.6px}#story{padding:8px 10px}}
+@media(prefers-reduced-motion:no-preference){.win button{animation:hop .5s var(--delay)}@keyframes hop{50%{transform:translateY(-8px)}}}
+[hidden]{display:none!important}
+</style>
+<nav><a href="index.html#logika" style="color:inherit;font-size:18px">‹ Játéktár</a></nav>
+<main><small>LOGIKA　✦　2. OSZTÁLY</small><h1>A pék összekeveredett rendelései</h1>
+<div class="levels"><button>Könnyű</button><button>Közepes</button><button>Nehéz</button></div>
+<div id="progress"></div><p id="story"></p>
+<style>
+#counter,#bags{display:grid;gap:6px;grid-template-columns:repeat(4,1fr)}
+#counter{background:linear-gradient(#ffebba,#e4ad65);border:3px solid #995429;border-radius:16px;padding:6px;box-shadow:0 4px #773d1b;margin-bottom:10px}
+#counter button,#bags button{min-width:0;padding:2px;color:#562d15;font-size:clamp(14px,3.8vw,18px);border-radius:11px;line-height:1.15;user-select:none;-webkit-touch-callout:none}
+#counter button{background:#fff8e4;touch-action:none;display:flex;flex-direction:column;align-items:center}
+.pastry{display:block;width:min(100%,94px);aspect-ratio:1;background:url(pekaru.png) 0 0/200% 200% no-repeat;pointer-events:none}
+#bags{grid-template-columns:repeat(3,1fr)}
+#bags button{background:none}
+#bags .elf{display:block;margin:auto;width:clamp(46px,14vw,76px);aspect-ratio:3/4}
+#tanodaPrize .gift{height:222px}
+.paper{position:relative;margin:3px auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;min-height:70px;padding:9px 0 5px;background:linear-gradient(95deg,#c88340,#ffdc98 11%,#f7cd85 90%,#bb7232);border:1px solid #b67737;border-bottom:6px solid #b67737;box-shadow:inset 0 6px #965327;border-radius:4px 4px 10px 10px}
+.paper .pastry{width:33%}
+.paper:empty:after{content:'＋';font-size:25px;color:#8a4c1d}
+#counter button[aria-pressed=true],#bags .target{border-color:#256894;background:#def1ff}
+.win .paper:after{content:'🎀';position:absolute;top:-11px;font-size:23px}
+#counter:before{content:'';grid-column:1/-1;height:14px;background:repeating-linear-gradient(90deg,#ac3621 0 6.25%,#fff5d4 6.25% 12.5%);border-radius:8px 8px 3px 3px;box-shadow:0 2px 2px #773d1b66}
+.paper{border-radius:2px 2px 7px 7px;clip-path:polygon(0 0,100% 0,96% 87%,100% 100%,0 100%,4% 87%);background:linear-gradient(90deg,#b96c2d,#f6be72 10%,#ffe4ac 15%,#f6c880 85%,#d2924f 91%,#f2bd76);border-bottom:5px solid #bf7a37}
+.paper:before{content:'';position:absolute;inset:3px 0 auto;height:6px;border-bottom:1px solid #a25821;background:#f8ce88}
+.win .paper:after{top:-5px;font-size:19px}
+.win .paper{padding-top:15px}
+.win button{--delay:0s}
+#msg{font-size:16px}footer{flex-wrap:wrap}footer button{font-size:16px}
+#bags button:enabled .pastry{pointer-events:auto;touch-action:none;cursor:grab}#bags .picked,#counter button.target{outline:3px solid #256894;border-radius:10px;background-color:#def1ff}#ghost{position:fixed;z-index:10;width:66px;transform:translate(-50%,-70%)}
+@media(max-width:480px){main{padding:9px}#counter{gap:3px;padding:3px}#bags{gap:2px}.levels{margin:8px 0}h1{margin:4px auto}#story{line-height:1.3}}
+</style>
+<div id="counter"></div><div id="bags"></div>
+<p id="msg" role="status"></p><footer><button id="check">Ellenőrzés</button></footer></main>
+<script src="manok.js"></script><script src="rendeles.js?v=3"></script>

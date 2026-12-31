@@ -1,0 +1,31 @@
+main{padding:clamp(8px,2vw,20px)}
+.kitchen{background:#ffefcc url(pillekonyha.png) left center/auto 100% no-repeat;display:flex;align-items:center;justify-content:end;aspect-ratio:4.15;border-radius:20px;border:2px solid #deb273}
+.kitchen p{width:53%;margin:0;padding:8px;font-size:clamp(16px,3vw,19px);text-align:left}
+.counter{display:flex;gap:12px;align-items:center;justify-content:center;color:#195447;font-weight:bold;margin:10px auto}
+progress{width:42%;height:14px;accent-color:#196453}
+#trays,#cakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;align-items:center}
+.tray{padding:5px 0;background:none;color:#57311a;border:0;border-radius:12px;position:relative;font-size:clamp(14px,2.9vw,20px)}
+.tray b{display:block;font-size:.81em;font-weight:600}
+.plate{display:flex;align-items:center;justify-content:center;height:clamp(56px,12vw,92px);border:3px solid #975228;background:linear-gradient(#fff0bd,#fffcdf);box-shadow:inset 0 0 0 3px #f4b751,inset 0 0 0 5px #ab6626,inset 0 9px 14px #b46435,0 5px #884420,0 10px 6px #63331138;border-radius:45% / 38%;margin:8px 0;gap:1%}
+.plate i{display:block;width:21%;aspect-ratio:1;border-radius:50%;background:#c7893733;box-shadow:inset 0 2px 2px #bc8e50}
+.plate svg{width:115%;transform:translate(-6%,-18%)}
+.plate i:has(svg){background:none;box-shadow:none}
+.tray.over{background:#fce5a9;outline:3px dashed #14735a}
+#msg{min-height:3em;font-weight:bold;color:#195447;display:grid;place-items:center;font-size:clamp(15px,3vw,18px)}
+.cake{position:relative;padding:0;touch-action:none;background:transparent;border:0;width:100%;max-width:185px;justify-self:center;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;filter:drop-shadow(0 5px 2px #65341035)}
+.cake svg{display:block;width:100%}
+.cake span{position:absolute;inset:auto 0 14%;background:#fffaf0;border:2px solid #ab6626;border-radius:13px;color:#422510;font:600 clamp(17px,3.8vw,25px)/1.5 system-ui;box-shadow:0 3px #67341555}
+strong{color:#174f9c;text-decoration:underline;text-underline-offset:.12em;font-weight:850}
+.cake[aria-pressed=true] span{outline:3px solid #3574aa;background:#def1ff}
+.fly{position:fixed;pointer-events:none;z-index:1000;opacity:1;transform:translate(-50%,-70%);margin:0}
+#cakes{margin:0 0 15px;min-height:80px}
+#end button,summary{margin:7px;cursor:pointer}
+summary,h2{color:#195447}summary{font-weight:bold}
+#repeat{background:#fff2d6;color:#57311a;border-color:#deb273}
+@media(max-width:570px){
+.kitchen{aspect-ratio:auto;background-size:85% auto;background-position:left center;min-height:26vw}
+.kitchen p{background:linear-gradient(90deg,transparent,#ffedc8 11%);width:63%;padding:8px 4px 8px 8%;font-size:clamp(14px,3.6vw,16px);border-radius:0 18px 18px 0}
+.tray b{font-size:clamp(10px,2.96vw,15px)}
+.tray{font-size:clamp(13px,3.9vw,18px)}
+h1{margin:5px auto 10px}.cake span{font-size:clamp(16px,4.6vw,23px)}
+}

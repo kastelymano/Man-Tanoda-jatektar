@@ -1,0 +1,43 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Samu szóollója · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui;text-align:center}main,nav{max-width:780px;width:94%;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#195447;font:bold 21px Georgia}#hangkapcsolo{margin:0!important}
+main{background:#fffcf3;border:2px solid #deb273;border-radius:28px;padding:clamp(14px,4vw,36px);box-shadow:0 6px #cc9757}h1{font: bold clamp(26px,5vw,42px)/1.15 Georgia;color:#194e43;margin:10px auto 16px}small{font-size:14px;font-weight:700;color:#925323}p{margin:10px auto}button{font:bold 18px system-ui;cursor:pointer;background:#15604f;color:white;border:2px solid transparent;padding:12px 19px;border-radius:20px;touch-action:manipulation}button:focus-visible{outline:4px solid #4285bf}button:enabled:hover{filter:brightness(.93)}.guide{display:flex;align-items:center;justify-content:center;max-width:530px;margin:auto}.guide img{width:32%;max-width:140px}.guide p{background:#fff0c8;border:1px solid #ebc479;text-align:left;border-radius:18px;padding:13px;font-size:clamp(16px,3vw,19px)}.levels,#choices{display:flex;gap:12px;justify-content:center;margin:15px auto;flex-wrap:wrap}.levels button,#choices button{color:#57311a;background:#fff2d6;border-color:#deb273;flex:1}.levels button[aria-pressed=true]{color:white;background:#15604f;border-color:#15604f}.levels span{display:block;font-size:15px;font-weight:500}#panel{display:grid;place-items:center;min-height:145px;background:#fff3d4;border:2px solid #e8c68b;border-radius:22px;margin:12px auto;font:bold clamp(28px,6.6vw,66px)/1.2 Arial;color:#143f36;overflow-wrap:anywhere}#choices button{font: bold clamp(21px,3.8vw,32px) Arial;padding:14px 10px}#choices .good{border-color:green;background:#daf2da}#choices .bad{border-color:#b54331;background:#ffe0dc}#status{font-weight:bold}#change{background:transparent;color:#76421b;text-decoration:underline;font-size:16px;margin-top:8px}footer{margin:22px auto;font-size:14px}progress{width:90%;height:13px;accent-color:#197054}[hidden]{display:none!important}
+@media(max-width:550px){.levels,#choices{flex-direction:column;gap:8px}.levels button{display:flex;justify-content:space-between;align-items:center}#panel{min-height:108px}#choices button{font-size:24px;padding:10px}h1{margin:6px auto 10px}}
+</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
+<nav><a style="color:inherit;font-size:18px" href="index.html#szoto">‹ Játéktár</a></nav>
+<main><small>NYELVTAN　✦　2. OSZTÁLY</small>
+<link rel="stylesheet" href="ollo.css">
+<style>
+#desk{background:repeating-linear-gradient(3deg,#ffdfa01f 0 2px,transparent 3px 9px),linear-gradient(#93461f,#d18d49 48%,#93461f)}
+#paper button:after{width:8px;height:8px;left:calc(50% - 4px);border:1px solid #77431b}
+#paper button:focus-visible{outline:3px dashed #174e43}
+#pieces{align-items:center;gap:14px}
+#pieces div{display:grid;gap:9px;justify-items:center;color:#fff9dd;font-weight:bold}
+#pieces div span{min-width:76px;padding:12px;border-radius:10px}
+#pieces div+div span{color:#703974;background:#fff0ff}
+#pieces div+div{animation:land .4s}
+#sentence{margin:7px auto;color:#164e43;font-size:clamp(20px,4vw,25px);line-height:1.28}
+#msg{line-height:1.25}
+details{margin:12px auto;color:#195447}
+summary{font-weight:bold;cursor:pointer;padding:7px}
+#found{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+#found p{margin:0;border:1px solid #dab672;background:#fff4db;padding:6px 12px;border-radius:12px}
+#found b{color:#703974}
+@media(max-height:740px){main>small{display:none}nav{padding:1px 0}#samu{width:52px}#msg,#score,.levels,h1,#read{margin:4px auto}.guide p{padding:6px 10px}}
+</style><h1>Samu szóollója</h1>
+<div class="levels"><button>Könnyű</button><button>Közepes</button><button>Nehéz</button></div>
+<div class="guide"><div id="samu" role="img" aria-label="Samu"></div><p id="prompt"></p></div>
+<div id="score"></div>
+<div id="sentence" hidden></div><div id="desk">
+<div id="scroll"><div id="paper"></div></div>
+<div id="move"><button id="left" aria-label="Szalag eleje felé">‹</button><span>Húzd oldalra a szalagot!</span><button id="right" aria-label="Szalag vége felé">›</button></div>
+<div id="pieces"></div>
+</div>
+<div id="read" aria-live="polite"></div>
+<div id="msg" role="status"></div>
+<div class="actions"><button id="undo">↶ Visszavonás</button><button id="check">Ellenőrzés</button><button id="next" hidden>Tovább</button><button id="again" hidden>Ezt a kört újra</button><button id="more" hidden>Új kör</button></div>
+<details><summary>Szógyűjtemény</summary><div id="found"></div></details></main><footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<g id="blade"><path d="M29 33L17 4Q13 -1 12 6Q11 19 25 36L31 50L37 47Z" fill="#c6e5ec" stroke="#384c60" stroke-width="2"/><ellipse cx="38" cy="51" rx="8" ry="10" transform="rotate(-27 38 51)" stroke="#82351b" stroke-width="8" fill="none"/><ellipse cx="38" cy="51" rx="8" ry="10" transform="rotate(-27 38 51)" stroke="#ffab31" stroke-width="4" fill="none"/></g>
+</defs></svg>
+<script src="meres.js"></script><script src="gyakorlas.js"></script><script src="manok.js"></script><script src="szoollo.js?v=2"></script></html>

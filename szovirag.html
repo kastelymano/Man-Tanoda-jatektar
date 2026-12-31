@@ -1,0 +1,49 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Csiling szóvirágai · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui;text-align:center}main,nav{max-width:780px;width:94%;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#195447;font:bold 21px Georgia}#hangkapcsolo{margin:0!important}
+main{background:#fffcf3;border:2px solid #deb273;border-radius:28px;padding:clamp(14px,4vw,36px);box-shadow:0 6px #cc9757}h1{font: bold clamp(26px,5vw,42px)/1.15 Georgia;color:#194e43;margin:10px auto 16px}small{font-size:14px;font-weight:700;color:#925323}p{margin:10px auto}button{font:bold 18px system-ui;cursor:pointer;background:#15604f;color:white;border:2px solid transparent;padding:12px 19px;border-radius:20px;touch-action:manipulation}button:focus-visible{outline:4px solid #4285bf}button:enabled:hover{filter:brightness(.93)}.guide{display:flex;align-items:center;justify-content:center;max-width:530px;margin:auto}.guide img{width:32%;max-width:140px}.guide p{background:#fff0c8;border:1px solid #ebc479;text-align:left;border-radius:18px;padding:13px;font-size:clamp(16px,3vw,19px)}.levels,#choices{display:flex;gap:12px;justify-content:center;margin:15px auto;flex-wrap:wrap}.levels button,#choices button{color:#57311a;background:#fff2d6;border-color:#deb273;flex:1}.levels button[aria-pressed=true]{color:white;background:#15604f;border-color:#15604f}.levels span{display:block;font-size:15px;font-weight:500}#panel{display:grid;place-items:center;min-height:145px;background:#fff3d4;border:2px solid #e8c68b;border-radius:22px;margin:12px auto;font:bold clamp(28px,6.6vw,66px)/1.2 Arial;color:#143f36;overflow-wrap:anywhere}#choices button{font: bold clamp(21px,3.8vw,32px) Arial;padding:14px 10px}#choices .good{border-color:green;background:#daf2da}#choices .bad{border-color:#b54331;background:#ffe0dc}#status{font-weight:bold}#change{background:transparent;color:#76421b;text-decoration:underline;font-size:16px;margin-top:8px}footer{margin:22px auto;font-size:14px}progress{width:90%;height:13px;accent-color:#197054}[hidden]{display:none!important}
+@media(max-width:550px){.levels,#choices{flex-direction:column;gap:8px}.levels button{display:flex;justify-content:space-between;align-items:center}#panel{min-height:108px}#choices button{font-size:24px;padding:10px}h1{margin:6px auto 10px}}
+</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
+<nav><a style="color:inherit;font-size:18px" href="index.html#betukesszotagok">‹ Játéktár</a></nav>
+<main><small>NYELVTAN　✦　2. OSZTÁLY</small>
+<link rel="stylesheet" href="pille.css">
+<style>
+main{padding:10px 14px}nav{padding:2px 0}h1{margin:2px auto 6px}
+.levels{flex-direction:row;gap:6px;margin:6px auto;max-width:530px}
+.levels button{padding:7px 0;display:block;font-size:clamp(16px,4vw,18px)}
+#intro{margin:3px auto}#pille{width:clamp(57px,13vw,78px)}
+#say{padding:7px 11px;line-height:1.26}
+#field{border:2px solid #d6ae6e;position:relative;overflow:hidden;border-radius:22px;background:#fff3ce url(szovirag-ret.png) center/100% 100% no-repeat}
+#flower{position:relative;width:min(100%,clamp(257px,40dvh,385px));margin:auto;aspect-ratio:1;container-type:inline-size}
+#flower button{padding:0;position:absolute;display:grid;place-items:center;translate:-50% -50%;width:var(--width);height:45%;background:none;border:0;transform:rotate(var(--a));border-radius:50%;font:bold clamp(22px,9cqw,35px) Arial;color:#542739;text-shadow:0 1px 2px white;transition:scale .16s;isolation:isolate}
+#flower button:before{content:'';position:absolute;inset:0;border:2px solid var(--edge);background:radial-gradient(ellipse at 38% 25%,#fff5ed 1%,var(--light) 36%,var(--deep) 85%);box-shadow:inset 2px 3px 4px #fff9,inset -2px -3px 5px #8e23452b,0 3px 3px #84360c36;border-radius:50% 50% 46% 46%/35% 35% 65% 65%;z-index:-1}
+#flower button span{transform:rotate(calc(-1 * var(--a)));pointer-events:none}
+#flower button span{margin-bottom:18cqw}
+#flower button:active{scale:.91}
+#flower button.core{width:31%;height:31%;left:50%;top:50%;background:radial-gradient(circle at 42% 32%,#fff6a0,#ffc232 64%,#e08718);box-shadow:0 3px 6px #74371377,inset 0 0 0 3px #ffdb57;border:3px solid #af5a18;font-size:clamp(29px,12cqw,47px);color:#65300b;z-index:4}
+#flower .core:before{inset:5px;border:3px dotted #e59b24;background:none;border-radius:50%;box-shadow:none}
+#butterflies{position:absolute;inset:0;pointer-events:none}
+#butterflies i{position:absolute;font-style:normal;line-height:1;font-size:clamp(32px,9vw,54px);animation:arrive .65s ease-out both;filter:drop-shadow(0 1px 1px white)}
+@keyframes arrive{from{transform:translateY(90px) scale(.2) rotate(-35deg)}to{transform:rotate(12deg)}}
+#bar,#actions{display:flex;align-items:center;gap:8px;justify-content:center;margin:6px auto}
+#bar{max-width:520px}#bar button,#actions button{min-height:44px;padding:8px 13px}
+#bar output{flex:1;background:#fff4d9;border:2px solid #ddb375;border-radius:14px;min-width:0;overflow-wrap:anywhere;font:bold 29px/1.5 Arial;color:#154e43}
+.soft{color:#5d371b;background:#fff2d6;border:2px solid #deb273}
+#info{font-size:16px;line-height:1.25;color:#175247;font-weight:bold;min-height:21px}
+#words{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}#words span{border:1px solid #9db996;border-radius:16px;padding:2px 12px;background:#edf6df;color:#184d41;font-weight:bold}
+#progress{color:#195447;font-weight:bold;font-size:17px;margin:3px}
+#hint{color:#175747;background:none;text-decoration:underline;padding:4px;font-size:16px}
+@media(max-width:550px){main{padding:6px 8px}#field{background-size:140% 100%}#bar button{padding:7px 10px}#actions{gap:4px}#actions button{font-size:16px;padding:6px 10px}#bar output{font-size:24px}#say{font-size:15px}}
+@media(max-height:700px){main>small{display:none}#intro{margin:1px auto}#pille{width:47px}#say{padding:4px 8px;font-size:15px}#flower{max-width:251px}#bar,#actions,.levels{margin:3px auto}h1{font-size:26px}#progress{margin:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<h1>Csiling szóvirágai</h1>
+<div class="levels"><button>Könnyű</button><button>Közepes</button><button>Nehéz</button></div>
+<div id="intro"><div id="pille" role="img" aria-label="Csiling"></div><div id="say">A kezdőbetűt már beírtam. Koppints a szirmokra! Egy betűt többször is használhatsz.</div></div>
+<div id="field"><div id="flower"></div><div id="butterflies" aria-hidden="true"></div></div>
+<div id="bar"><output id="word"></output><button class="soft" id="erase" aria-label="Utolsó betű törlése">⌫</button><button id="submit">Ellenőrzöm</button></div>
+<div id="info" role="status"></div>
+<div id="progress"></div><div id="words"></div>
+<div id="actions"><button id="hint">Segítség</button><button class="soft" id="another">Másik virág</button><button id="repeat" hidden>Újra</button></div>
+</main><footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer>
+<script src="meres.js"></script><script src="gyakorlas.js"></script><script src="manok.js"></script><script src="szovirag-bank.js"></script><script src="szovirag.js"></script></html>

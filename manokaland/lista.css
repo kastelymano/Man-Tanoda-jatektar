@@ -1,0 +1,13 @@
+.fold{margin:14px auto;border:2px solid #d5b275;border-radius:22px;background:#fffcf3;box-shadow:0 4px #c79051}
+.cover{border:0;border-radius:20px;display:flex;align-items:center;text-align:left;width:100%;padding:6px 16px 6px 6px;gap:clamp(9px,2vw,22px);background:linear-gradient(110deg,#fff1ce,#fffdf5 70%,#fff5dc);cursor:pointer;font:bold clamp(18px,4.9vw,27px)/1.14 Georgia;color:#155746;scroll-margin-top:10px}
+.cover:hover,.cover[aria-expanded=true]{background:#ffefc9}
+.cover:focus-visible{outline:3px solid #155746}
+.cover .picture{flex:0 0 clamp(63px,20vw,94px);margin:0;border-radius:15px;box-shadow:0 0 0 1px #cf9654}
+.cover:after{content:'';flex:none;width:10px;height:10px;border:solid #98591f;border-width:0 3px 3px 0;transform:rotate(45deg);margin:-4px 0 0 auto}
+.cover[aria-expanded=true]:after{transform:rotate(225deg);margin-top:5px}
+.gold{color:#ae6603}
+.cover+div{padding:10px clamp(8px,2vw,20px) 18px}
+.fold article{margin:0 0 18px;box-shadow:none;border:0}
+.fold h2{font-size:clamp(22px,4vw,29px)}
+@media(prefers-reduced-motion:no-preference){.cover+div{animation:reveal .24s ease-out}@keyframes reveal{from{opacity:0;transform:translateY(-9px)}}}
+[id$="-kosarak"] a{margin:4px}

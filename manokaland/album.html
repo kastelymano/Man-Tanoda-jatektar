@@ -52,13 +52,14 @@ dialog #loco{transform:scale(.93)}
 </main>
 <dialog><div id="detail"></div><form method="dialog"><button>Vissza az albumhoz</button></form></dialog>
 
-<link rel="stylesheet" href="meselo.css"><script src="hanglista.js?v=muffinbolt2"></script><script src="meselo.js?v=1"></script><script src="kalandok.js?v=muffinbolt2"></script><script src="gyujtes.js?v=mezes"></script><script>
+<link rel="stylesheet" href="meselo.css"><script src="hanglista.js?v=reggeli1"></script><script src="meselo.js?v=1"></script><script src="kalandok.js?v=reggeli1"></script><script src="gyujtes.js?v=mezes"></script><script>
 const data=earnedJourneys.map(j=>[j.name,j.award,j.memory,j.art])
 const $=s=>document.querySelector(s),mq=matchMedia('(max-width:740px)')
 let amount=data.length,first=Math.max(0,Math.floor(earnedJourneys.indexOf(fresh)/4))
 function icon(i){
  const k=data[i][3]
 
+ if(k===9)return '<span class="pic" style="background-image:url(reggeli.png);background-size:cover;background-position:center"></span>'
  if(k===8)return '<span class="pic" style="background-image:url(muffin.png);background-size:cover;background-position:center"></span>'
  if(k<8)return '<span class="pic" style="background-image:url(covers'+(k>3?'2':'')+'.png);background-position:'+k%2*100+'% '+(k%4>1?100:0)+'%"></span>'
 }

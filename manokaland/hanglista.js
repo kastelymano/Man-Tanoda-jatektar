@@ -1,4 +1,12 @@
 const meseHangok={
+ "Vajon mitől mosolyog egy reggeli? Tarts velem, és megmutatom, milyen meglepetéssel készültem Csilingnek!": "4923abd66cd5fac4",
+ "Meghívtam Csilinget reggelire. Már válaszolt is! Csakhogy mindkét levélen tintafoltok éktelenkednek. Segítesz megfejteni őket?": "e05b668f24cbea4e",
+ "Csiling hamarosan megérkezik! Előtte azonban még be kell ugranom a boltba. Segítesz betűrendbe rendezni a bevásárlólistámat?": "c536b02c81a8c4c0",
+ "A boltból a pékségbe siettem. A pék éppen a manók rendeléseit csomagolta. Segítsünk neki! Aztán veszek egy friss kiflit és egy kakaós csigát is.": "54cc2cf020aa11cb",
+ "Otthon megterítettem az asztalt. Ahogy a kiflit a tányéromra tettem, támadt egy mókás ötletem. Olvasd el, mit szólt hozzá Csiling!": "c154b6de577e50e1",
+ "A mesét papíron is elolvashatod. Válassz hozzá egy feladatlapot!": "57c998dec9f35ade",
+ "Nézd csak, valami hiányzik a rajzról! Olvasd el a történetet, és egészítsd ki a képet!": "20d8d659dc83af82",
+ "Gratulálok! Mindenben segítettél, a meghívótól a közös reggeliig. A barátság reggelije nyomda most már a tiéd!": "2c667a32daa6b0b3",
  "Fahéjillat száll ki a konyhaablakon. Nagymama már nyújtja is nekem a sodrófát. De vajon hová tűnnek majd a sütik?": "390f0f648bb07cee",
  "Kukkants be hozzám a konyhába! Vajon milyen formákat szúrok ki a tésztából?": "01977f5b5fae7d68",
  "Nagymamával annyi mézeskalácsot sütöttünk, hogy már alig férnek el az asztalon! Segítesz szétválogatni őket? Válassz egy magánhangzópárt! Egy teljes körért jár a csillag.": "04275a8dd9ebee2b",

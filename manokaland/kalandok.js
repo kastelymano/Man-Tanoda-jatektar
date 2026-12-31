@@ -7,6 +7,13 @@ const tasks=[
 ['manonyomozo','Melyik manóra gondoltam?','Logika','Most pedig gondoltam valakire! Elárulok róla néhány dolgot. Vajon rájössz, kire gondoltam?'],
 ['vendegseg','Ki hol vendégeskedik?','Logika','Délután vendégségbe indultunk egymáshoz. Csiling nevetve rázta meg a sapkáján az apró ezüstcsengőt. Most aztán igazán kíváncsi vagyok, kitalálod-e, ki hol vendégeskedik!']]
 const journeys=[
+{id:'reggeli',name:'Puszedli reggelije',art:9,award:'A barátság reggelije',memory:'Mindenben segítettél, a meghívótól a közös reggeliig. A barátság reggelije nyomda most már a tiéd!',intro:'Vajon mitől mosolyog egy reggeli? Tarts velem, és megmutatom, milyen meglepetéssel készültem Csilingnek!',tasks:[
+['reggeliposta','Meghívó és válaszlevél','Írás · 2 levél','Meghívtam Csilinget reggelire. Már válaszolt is! Csakhogy mindkét levélen tintafoltok éktelenkednek. Segítesz megfejteni őket?'],
+['pillelista','Puszedli bevásárlólistája','Betűrend','Csiling hamarosan megérkezik! Előtte azonban még be kell ugranom a boltba. Segítesz betűrendbe rendezni a bevásárlólistámat?'],
+['rendeles','Finomságok a pékségből','Logika','A boltból a pékségbe siettem. A pék éppen a manók rendeléseit csomagolta. Segítsünk neki! Aztán veszek egy friss kiflit és egy kakaós csigát is.'],
+['mosoly','A mosolygós reggeli','Szövegértés','Otthon megterítettem az asztalt. Ahogy a kiflit a tányéromra tettem, támadt egy mókás ötletem. Olvasd el, mit szólt hozzá Csiling!']],pdf:[
+['lapok/mosoly/csomag.pdf','A mosolygós reggeli · 3 szint és megoldókulcs','A mesét papíron is elolvashatod. Válassz hozzá egy feladatlapot!'],
+['lapok/rajz/puszedli-reggelije.pdf','Puszedli reggelije · Rajzkiegészítés','Nézd csak, valami hiányzik a rajzról! Olvasd el a történetet, és egészítsd ki a képet!']]},
  {id:'mezes',name:'Mézeskalácsillat',art:3,award:'Mézeskalácsmester',memory:'Megtelt a tálca, és mindhárom sütirejtélyt megfejtetted!',intro:'Fahéjillat száll ki a konyhaablakon. Nagymama már nyújtja is nekem a sodrófát. De vajon hová tűnnek majd a sütik?',tasks:[
  ['mezeskalacs','Puszedli mézeskalácsot süt','Szövegértés','Kukkants be hozzám a konyhába! Vajon milyen formákat szúrok ki a tésztából?'],
  ['kosarak','Puszedli kosarai','Rövid és hosszú magánhangzók','Nagymamával annyi mézeskalácsot sütöttünk, hogy már alig férnek el az asztalon! Segítesz szétválogatni őket? Válassz egy magánhangzópárt! Egy teljes körért jár a csillag.'],

@@ -64,6 +64,15 @@ if(new URLSearchParams(location.search).get('kaland')==='muffin'){
   banks[i]=groceries.map(word=>[word,...shuffle(groceries.filter(w=>w!==word)).slice(0,3+i)].join(' '))
  })
 }
+if(new URLSearchParams(location.search).get('kaland')==='reggeli'){
+ document.title=document.querySelector('h1').textContent='Puszedli bevásárlólistája'
+ $('pille').style.background='url(lep.png) 0 0/400% 100% no-repeat'
+ $('pille').setAttribute('aria-label','Puszedli')
+ $('start').textContent='Irány a bolt!'
+ intro=$('say').textContent='Csilinget várom reggelire. Minden listámról lemaradt egy szó. Megtalálod a helyét?'
+ const words=['paradicsom','tojás','tej','tea','kakaópor','cukor','vaj','sajt','tejföl']
+ banks.forEach((_,i)=>banks[i]=words.map(w=>[w,...shuffle(words.filter(x=>x!==w)).slice(0,3+i)].join(' ')))
+}
 const pools=[[],[],[]]
 let level,round,stage,order,pos
 function select(i){level=i;levels.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}

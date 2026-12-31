@@ -127,6 +127,7 @@ check.onclick=()=>{
  return}
  won=true;back=null;selected=null;sacks.className='win';msg.textContent='Ügyes vagy! Mindenki a saját reggelijét kapta.'
  check.textContent=round===2?'Újrajátszom':'Következő rendelés';paint()
+ if(round===2)window.tanodaBefejezes?.()
  if(round===2)timer=setTimeout(()=>unnep('A pék ügyes segítője','Mindhárom rendelést megfejtetted!','Három csillagot szereztél!'),900)
 }
 document.querySelectorAll('.levels button').forEach((b,i)=>b.onclick=()=>start(i,0))

@@ -63,7 +63,7 @@ h2{font:bold 20px Georgia;margin:5px}
 const mail=[
 [8,0,'Kedves [P]uszedli!|[Gy]ere el hozzám|délután egy csésze|teára! [S]ütök neked|almás pitét is.|Szeretettel:|[Cs]iling'],
 [7,1,'Szia, [S]amu!|[T]alálkozzunk ma|a játszótéren!|[H]ozd a labdádat!|Focizzunk együtt!|Barátod:|[B]eni'],
-[4,2,'Kedves Lili!|Sok almát szedtem|a ke[rt]ben. Sütök|belőle egy pi[té]t.|Kérsz egy sze[le]tet?|Ölellek:|Pille'],
+[4,2,'Kedves Lili!|Sok almát szedtem|a ke[rt]ben. Süssünk|együtt al[má]s|muffint! Vá[rl]ak|délután!|Ölellek:|Pille'],
 [1,5,'Szia, Dió!|Építsünk együtt|egy vá[ra]t a pa[rt]on!|A vödröt töltsd|tele ho[mo]kkal!|Barátod:|Samu'],
 [6,3,'Szia, Misi!|Ma sok hó esett.|É[pít]sünk hó[em]bert!|Hozz egy répát|az o[rr]ának! Én|viszem a ka[la]pot.|Zizi'],
 [2,8,'Kedves Csiling!|Kö[szö]nöm szépen|a kö[ny]vet! Már|ol[va]som. Ki írta?|A bo[rí]tón csak|a címet látom.|Lili'],
@@ -96,11 +96,11 @@ const mail=[
 [8,4,'Kedves Pille!|Ma délután|ko[rc]solyázni|megyünk Benivel.|Van kedved velünk|tartani?|A jég[pá]lya|bejáratánál|találkozunk három|órakor. Öltözz|me[le]gen, és a|kesztyűdet se|felejtsd otthon!|Szeretettel:|Csiling'],
 [3,1,'Szia, [S]amu!|[H]allottam, hogy|fáj a lábad.|[Sz]ívesen segítek|bevásárolni.|[Cs]ak szólj, ha|szükséged van|valamire!|Barátod:|Misi'],
 [6,8,'Kedves [Cs]iling!|[H]allottad, hogy|holnap milyen|meleg lesz?|[E]lmehetnénk|a strandra.|[M]it szólsz hozzá?|Ölellek:|Zizi'],
-[5,0,'Kedves [P]uszedli!|[H]a a napokban|erre jársz,|szeretettel várlak|egy csésze teára.|[J]ó lenne egy|kicsit beszélgetni!|Szeretettel:|[D]ió']
-]
+[5,0,'Kedves [P]uszedli!|[H]a a napokban|erre jársz,|szeretettel várlak|egy csésze teára.|[J]ó lenne egy|kicsit beszélgetni!|Szeretettel:|[D]ió'],
+[2,4,'Kedves Pille!|Köszö[nö]m a|meghívást!|Öröm[me]l sütök|veled almás|muffint. Délután|három ó[rá]ra ott|leszek. Viszek egy|kis fa[hé]jat is!|Ölellek:|Lili']]
 const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),paper=$('#paper'),bank=$('#bank'),msg=$('#msg')
 let full,blank;let level=0,round=[0,0,0],holes,pick,target,total
-const pools=[[0,1,6,9,10,11,12,13,14,33,34,35],[2,3,7,15,16,17,18,19,20,30,31,32],[4,5,8,21,22,23,24,25,26,27,28,29]]
+const pools=[[0,1,6,9,10,11,12,13,14,33,34,35],[2,3,7,15,36,17,18,19,20,30,31,32,16],[4,5,8,21,22,23,24,25,26,27,28,29]]
 const completed=[new Set(),new Set(),new Set()],tray=$('#tray'),focusSlot=[1,1,1]
 let slot=0,timer
 function center(i){

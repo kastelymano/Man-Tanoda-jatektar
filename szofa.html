@@ -1,0 +1,55 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Csiling szófája · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui;text-align:center}main,nav{max-width:780px;width:94%;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#195447;font:bold 21px Georgia}#hangkapcsolo{margin:0!important}
+main{background:#fffcf3;border:2px solid #deb273;border-radius:28px;padding:clamp(14px,4vw,36px);box-shadow:0 6px #cc9757}h1{font: bold clamp(26px,5vw,42px)/1.15 Georgia;color:#194e43;margin:10px auto 16px}small{font-size:14px;font-weight:700;color:#925323}p{margin:10px auto}button{font:bold 18px system-ui;cursor:pointer;background:#15604f;color:white;border:2px solid transparent;padding:12px 19px;border-radius:20px;touch-action:manipulation}button:focus-visible{outline:4px solid #4285bf}button:enabled:hover{filter:brightness(.93)}.guide{display:flex;align-items:center;justify-content:center;max-width:530px;margin:auto}.guide img{width:32%;max-width:140px}.guide p{background:#fff0c8;border:1px solid #ebc479;text-align:left;border-radius:18px;padding:13px;font-size:clamp(16px,3vw,19px)}.levels,#choices{display:flex;gap:12px;justify-content:center;margin:15px auto;flex-wrap:wrap}.levels button,#choices button{color:#57311a;background:#fff2d6;border-color:#deb273;flex:1}.levels button[aria-pressed=true]{color:white;background:#15604f;border-color:#15604f}.levels span{display:block;font-size:15px;font-weight:500}#panel{display:grid;place-items:center;min-height:145px;background:#fff3d4;border:2px solid #e8c68b;border-radius:22px;margin:12px auto;font:bold clamp(28px,6.6vw,66px)/1.2 Arial;color:#143f36;overflow-wrap:anywhere}#choices button{font: bold clamp(21px,3.8vw,32px) Arial;padding:14px 10px}#choices .good{border-color:green;background:#daf2da}#choices .bad{border-color:#b54331;background:#ffe0dc}#status{font-weight:bold}#change{background:transparent;color:#76421b;text-decoration:underline;font-size:16px;margin-top:8px}footer{margin:22px auto;font-size:14px}progress{width:90%;height:13px;accent-color:#197054}[hidden]{display:none!important}
+@media(max-width:550px){.levels,#choices{flex-direction:column;gap:8px}.levels button{display:flex;justify-content:space-between;align-items:center}#panel{min-height:108px}#choices button{font-size:24px;padding:10px}h1{margin:6px auto 10px}}
+</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
+<nav><a style="color:inherit;font-size:18px" href="index.html#szoto">‹ Játéktár</a></nav>
+<main><small>NYELVTAN　✦　2. OSZTÁLY</small>
+<link rel="stylesheet" href="pille.css">
+<style>
+main{padding:10px 14px}nav{padding:2px 0}h1{margin:2px auto 6px}
+.levels{display:flex;flex-direction:row;gap:6px;margin:6px auto;max-width:530px}
+.levels button{display:block;padding:7px 0;font-size:clamp(16px,4vw,18px)}
+#intro{margin:4px auto;min-height:77px}
+#intro img{width:clamp(52px,13vw,68px);align-self:center}
+#say{padding:8px 11px;line-height:1.28}
+#field{border:2px solid #d6ae6e;position:relative;overflow:hidden;border-radius:22px;background:#d2e7a4 url(szofa.webp) center/100% 100% no-repeat;height:clamp(302px,46dvh,465px);isolation:isolate}
+#bough{width:min(100%,600px);position:absolute;inset:2% 0 29%;margin:auto;display:flex;flex-direction:column;justify-content:space-evenly}
+.row{display:flex;align-items:center;justify-content:space-evenly}
+.leaf{position:relative;color:#173c1c;min-height:48px;height:clamp(49px,8.5dvh,78px);width:29%;max-width:141px;background:none;border:none;padding:0;isolation:isolate;text-shadow:0 1px 2px #ffffcf;font:bold clamp(20px,4.9vw,29px) Arial}
+.leaf:before,.flight:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 44%,#fcffbf 0%,#d4f183 48%,#84bd40 85%);box-shadow:inset 0 0 0 2px #edf898,0 3px 4px #33240580;border:2px solid #386625;border-radius:80% 6% 80% 10%;transform:rotate(8deg)}
+.leaf:nth-child(even):before{transform:scaleX(-1) rotate(8deg)}
+.leaf:active{scale:.95}
+.leaf.bloom:before{background:radial-gradient(ellipse,#fff5e4,#ffbfca);border-color:#a2444c;box-shadow:inset 0 0 0 2px white}
+.bloom:after{content:'🌸';position:absolute;right:-5%;top:-19%;font-size:clamp(21px,4vw,32px);animation:open .5s both}
+#sign{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);border:3px solid #8e451c;border-radius:13px;box-shadow:0 4px #6a331c,0 8px 8px #33240569,inset 0 0 0 2px #fff3bb,inset 0 0 15px #ce7930;background:repeating-linear-gradient(3deg,#ffe6a5,#ffdb8d 8px,#ffe5a7 10px);padding:8px 27px;color:#522812;font:bold clamp(24px,5vw,36px) Georgia;white-space:nowrap;min-width:42%}
+#sign:before,#sign:after{content:'•';color:#83552c;position:absolute;left:8px}#sign:after{right:8px;left:auto}
+#tail{color:#14563e}
+#score{margin:4px;font-size:18px}#stars{color:#b16b06;letter-spacing:2px;font-size:21px}
+#note{font-weight:bold;font-size:17px;color:#195447;margin:5px auto;line-height:1.3}
+#words{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#words span{border:1px solid #9db996;border-radius:16px;padding:2px 10px;background:#edf6df;color:#184d41;font-weight:bold}
+#next{padding:9px 18px;margin-top:6px}
+details{margin:4px auto}summary{font-size:17px;padding:6px}
+#list{text-align:left;max-width:450px;margin:auto;font-size:17px}
+#list p{margin:4px}
+.flight{position:fixed;pointer-events:none;z-index:20;display:grid;place-items:center;isolation:isolate;font:bold 22px Arial;color:#153a19}
+.flower{position:absolute;pointer-events:none;animation:open .55s both;font-size:clamp(18px,4vw,32px)}
+@keyframes open{from{transform:scale(0) rotate(-100deg)}to{transform:scale(1)}}
+@media(max-width:550px){main{padding:6px 8px}#field{background-size:130% 100%}#say{font-size:16px}#note{font-size:16px}}
+@media(max-height:740px){main>small{display:none}#intro img{width:44px}#intro{min-height:64px}#say{font-size:15px;padding:5px 8px}h1{font-size:26px;margin:0}.levels{margin:3px auto}#field{height:clamp(246px,41dvh,312px)}.leaf{height:46px;min-height:46px}#score,#note{margin:2px}#sign{padding-block:5px}}
+#say.sentence{font-size:clamp(20px,4vw,25px);line-height:1.32;font-weight:500;max-width:590px;min-width:0;text-wrap:pretty}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<h1>Csiling szófája</h1>
+<div class="levels"><button>Könnyű</button><button>Közepes</button><button>Nehéz</button></div>
+<div id="intro"><img src="csiling.webp" alt="Csiling"><div id="say"></div></div>
+<div id="score"><span id="step"></span>　<span id="stars"></span></div>
+<div id="field"><div id="bough"></div><div id="sign"><span id="stem"></span><span id="tail"></span></div></div>
+<div id="note" role="status"></div>
+<div id="words"></div>
+<button id="next" hidden>Következő szótő</button>
+<details><summary>Szógyűjtemény</summary><div id="list"></div></details>
+</main><footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer>
+<script src="meres.js"></script><script src="gyakorlas.js"></script><script src="szofa.js"></script></html>

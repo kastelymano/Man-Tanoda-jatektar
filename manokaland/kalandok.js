@@ -15,6 +15,7 @@ const journeys=[
 ['lapok/megnyito/konnyu.pdf','A pékség ünnepélyes megnyitása · Könnyű','Ha papíron is szívesen olvasnál a megnyitóról, válassz egyet a három feladatlap közül!'],
 ['lapok/megnyito/kozepes.pdf','Szövegértés · Közepes'],
 ['lapok/megnyito/nehez.pdf','Szövegértés · Nehéz'],
+['lapok/rajz/pekseg.pdf','Megnyílik a pékség! · Rajzkiegészítés','Beni elmesélte nekem, mi mindent látott a pékségnél. A rajzom még nincs kész. Segítesz befejezni Beni története alapján?'],
 ['szinezok/pekseg.pdf','Sorban a pékségnél · Színező','Emlékszel még a hat barátra a pékség előtt? Vedd elő a színes ceruzáidat, és színezd ki a képet a történet alapján!']]},
 
 {id:'foci',name:'Lecke után irány a pálya!',art:10,award:'A legjobb csapat',memory:'Segítettél a barátaimnak a leckében, sőt még gólt is rúgtál Benivel! A legjobb csapat nyomdája most már a tiéd!',intro:'Hallod, hogy pattog a labda? Beni, Samu és Dió már a pályán vannak! Elmesélem, hogyan kezdődött ez a vidám délután.',tasks:[

@@ -5,6 +5,7 @@ const meseHangok={
  "Most elmesélem, ki állt aznap a sor elején, és mit látott Beni meg Zizi a kirakatban. Fülelj csak! Hallod, ahogy megcsörren a kulcs a zárban?": "9bca1d393aceafea",
  "Ahogy beléptem, a pék tanácstalanul vakarta a fejét. Összekeveredtek a rendelések! Segítesz kitalálni, kinek mit tegyünk a zacskójába?": "96c3c21c85b481ee",
  "Ha papíron is szívesen olvasnál a megnyitóról, válassz egyet a három feladatlap közül!": "5ae0bc47ed50ccd7",
+ "Beni elmesélte nekem, mi mindent látott a pékségnél. A rajzom még nincs kész. Segítesz befejezni Beni története alapján?": "161a4f815979d9c8",
  "Emlékszel még a hat barátra a pékség előtt? Vedd elő a színes ceruzáidat, és színezd ki a képet a történet alapján!": "a0e91592a7259c18",
  "Gratulálok! Segítettél a péknek, és mindenki megkapta a reggelijét! Nézd, milyen szép aranyszínű ez a kifli! Máris belenyomom az albumodba!": "fabb6de971c5302a",
  "Hallod, hogy pattog a labda? Beni, Samu és Dió már a pályán vannak! Elmesélem, hogyan kezdődött ez a vidám délután.": "3f71c19c1611aacb",

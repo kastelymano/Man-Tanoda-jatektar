@@ -100,10 +100,12 @@ const mail=[
 [2,4,'Kedves Pille!|Köszö[nö]m a|meghívást!|Öröm[me]l sütök|veled almás|muffint. Délután|három ó[rá]ra ott|leszek. Viszek egy|kis fa[hé]jat is!|Ölellek:|Lili'],
 [0,8,'Kedves Csiling!|Holnap reggel|gyere át ho[zz]ám|reggelizni! Tudom,|hogy a ka[ka]ós|csigát szereted|a legjobban, ezért|azzal vá[rl]ak.|Már alig várom,|hogy e[gy]ütt|reggelizzünk!|Szeretettel:|Puszedli'],
 [8,0,'Kedves Puszedli!|Köszö[nö]m a|meghívást!|Örömmel megyek|ho[zz]ád reggelizni.|A kakaós csigát|mindig kí[vü]lről|kezdem enni.|A közepét hagyom|u[tol]jára!|Ölellek:|Csiling'],
-[1,7,'Kedves Beni!|Örö[mm]el átmegyek|ho[zz]ád délután.|Viszem a|füzeteimet és a|to[ll]tartómat.|A focilabdámat|sem hagyom|otthon!|Alig várom, hogy|e[gyü]tt focizzunk!|Barátod:|Samu']]
+[1,7,'Kedves Beni!|Örö[mm]el átmegyek|ho[zz]ád délután.|Viszem a|füzeteimet és a|to[ll]tartómat.|A focilabdámat|sem hagyom|otthon!|Alig várom, hogy|e[gyü]tt focizzunk!|Barátod:|Samu'],
+[0,8,'Kedves Csiling!|Holnap menjünk|vo[na]ttal|piknikezni!|Én hozom a|szen[dvi]cseket.|Te hozd a ko[ck]ás|takarót! Zizit is|meg[hí]vhatnád!|Ölellek:|Puszedli'],
+[8,0,'Kedves Puszedli!|Örö[mm]el megyek!|Mál[na]szörpöt is|viszek. Zizinek|szó[lt]am. Később|érkezik, és|megle[pe]tést hoz|nekünk.|Ölellek:|Csiling']]
 const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),paper=$('#paper'),bank=$('#bank'),msg=$('#msg')
 let full,blank;let level=0,round=[0,0,0],holes,pick,target,total
-const pools=[[0,1,6,9,10,11,12,13,14,33,34,35],[2,3,7,15,36,17,18,19,20,30,31,32,37,16,38,39],[4,5,8,21,22,23,24,25,26,27,28,29]]
+const pools=[[0,1,6,9,10,11,12,13,14,33,34,35],[2,3,7,15,36,17,18,19,20,30,31,32,37,16,38,39,40,41],[4,5,8,21,22,23,24,25,26,27,28,29]]
 const completed=[new Set(),new Set(),new Set()],tray=$('#tray'),focusSlot=[1,1,1]
 let slot=0,timer
 function center(i){
@@ -250,5 +252,5 @@ function reward(){
  const back=document.createElement('button')
  back.textContent='Vissza a levélhez';back.onclick=()=>d.close();d.append(back)
 }
-document.fonts.load('120px Tanoda').then(()=>{document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>inbox(i));if(location.search==='?samu'){round[1]=15;inbox(1);tray.firstChild.click();return}if(location.search==='?konnyu4'){round[0]=9;inbox(0);return}if(location.search==='?kozepes5'){round[1]=12;inbox(1);return}if(location.search==='?kozepes4'){round[1]=9;inbox(1);return}if(location.search==='?hetvege'){round[2]=9;inbox(2);return}inbox(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)})
+document.fonts.load('120px Tanoda').then(()=>{document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>inbox(i));if(['?meghivo','?valasz'].includes(location.search)){round[1]=15;inbox(1);tray.children[location.search==='?meghivo'?1:2].click();return}if(location.search==='?samu'){round[1]=15;inbox(1);tray.firstChild.click();return}if(location.search==='?konnyu4'){round[0]=9;inbox(0);return}if(location.search==='?kozepes5'){round[1]=12;inbox(1);return}if(location.search==='?kozepes4'){round[1]=9;inbox(1);return}if(location.search==='?hetvege'){round[2]=9;inbox(2);return}inbox(Number(location.hash.match(/^#szint=([123])$/)?.[1]||1)-1)})
 </script>

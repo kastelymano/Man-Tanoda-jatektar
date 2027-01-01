@@ -55,7 +55,20 @@
 <link rel="apple-touch-icon" sizes="180x180" href="puszedli-180.png">
 <meta name="apple-mobile-web-app-title" content="Manó Tanoda">
 <link rel="manifest" href="mano.webmanifest">
-<link rel="stylesheet" href="otthon.css?v=21"><link rel="stylesheet" href="unnep.css"><link rel="stylesheet" href="heti.css?v=heti2"><script defer src="ajandek.js"></script><script defer src="lapozas.js"></script><script defer src="heti.js?v=naplo2"></script><style>@media(min-width:981px){#links a{padding-inline:6px}.bar{flex-wrap:wrap}}[data-id="nepszokasok"] .game-top{flex-wrap:wrap}</style><link rel="stylesheet" href="naplo.css?v=3"></head><body><main>
+<link rel="stylesheet" href="otthon.css?v=21"><link rel="stylesheet" href="unnep.css"><link rel="stylesheet" href="heti.css?v=heti2"><script defer src="ajandek.js"></script><script defer src="lapozas.js"></script><script defer src="heti.js?v=naplo2"></script><style>@media(min-width:981px){#links a{padding-inline:6px}.bar{flex-wrap:wrap}}[data-id="nepszokasok"] .game-top{flex-wrap:wrap}</style><link rel="stylesheet" href="naplo.css?v=3"><style>
+.story-choice{margin:12px 0;border:2px solid #deb883;border-radius:16px;background:linear-gradient(135deg,#fffaf0,#fce6c6);box-shadow:0 3px #e7cca5}
+.story-choice>summary{cursor:pointer;padding:14px 16px;font:bold 23px/1.2 Georgia,serif;color:#603118;border-radius:14px;overflow-wrap:anywhere}
+.story-choice>summary::marker{color:#17604f}
+.story-choice>summary:hover{background:#ffefcd}
+.story-choice>summary:focus-visible{outline:3px solid #17604f}
+.story-choice[open]>summary{border-bottom:1px solid #deb883;border-radius:14px 14px 0 0}
+.story-choice>.sheet{border:0;box-shadow:none;background:none}
+.story-sheet>div{min-width:0;container-type:inline-size}
+.story-sheet .paper-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.story-sheet .paper-actions a{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 4px;box-sizing:border-box;overflow-wrap:anywhere}
+@container(max-width:395px){.story-sheet .paper-actions:last-child{grid-template-columns:1fr}}
+@container(max-width:290px){.story-sheet .paper-actions{grid-template-columns:1fr}}
+</style></head><body><main>
 <div class="bar"><a class="brand" href="#kezdolap"><img src="puszedli.png" width="46" alt="">Manó Tanoda</a>
 <button id="menu" aria-controls="links" aria-expanded="false">☰ Menü</button>
 <nav id="links" aria-label="Főmenü"><a href="#kezdolap">Kezdőlap</a><a href="#jatektar">Játéktár</a><a id="weeklyLink" href="#heti">⭐ Heti küldetések</a><a href="manokaland/">🏡 Manókalandok</a><a id="albumLink" href="#wkJournal" aria-haspopup="dialog">📗 Heti küldetéseim</a><a href="manokaland/album.html">📕 Manókalandjaim</a><a href="#rolam">Rólam</a><a href="#manok">Manóink</a><a href="#nyomtathato">Feladatlapok</a><a href="#kapcsolat">Kapcsolat</a></nav></div>
@@ -396,59 +409,62 @@
 </article>
 </div></section>
 </div></div></div><div data-page="nyomtathato" hidden><section id="nyomtathato"><h2>✏️ Nyomtatható feladatok</h2><details class="lapcsoport" open><summary>📖 Történetek és feladatlapok</summary>
-<article class="sheet" id="muffin-lapok"><a href="lapok/muffin/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/muffin/mese.png" loading="lazy" alt="Pille almás-fahéjas muffinja – a könnyű változat megnyitása PDF-ben"></a>
-<div><h4>Pille almás-fahéjas muffinja</h4>
+<p>Minden szinthez külön lapon jár az olvasmány. A <b>tanulói csomag</b> mindhárom szintet tartalmazza. A <b>teljes csomagban</b> a megoldókulcsot is megtalálod.</p>
+<details class="story-choice" id="muffin-lapok"><summary>Pille almás-fahéjas muffinja</summary>
+<div class="sheet story-sheet"><a href="lapok/muffin/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/muffin/mese.png" loading="lazy" alt="Pille almás-fahéjas muffinja – a könnyű változat megnyitása PDF-ben"></a>
+<div>
 <p>Pille és Lili együtt sütnek. Miből mennyi kell a muffinhoz? Keresd meg a válaszokat nagymama receptjében!</p>
-<strong>Mindhárom szinten külön lapon találod a történetet és a receptet.</strong>
-<div class="paper-actions"><a href="lapok/muffin/konnyu.pdf" data-sheet="muffin-konnyu" download>Könnyű</a><a href="lapok/muffin/kozepes.pdf" data-sheet="muffin-kozepes" download>Közepes</a><a href="lapok/muffin/nehez.pdf" data-sheet="muffin-nehez" download>Nehéz</a></div>
-<p>A teljes csomagban mindhárom szint és a megoldókulcs is szerepel.</p>
-<div class="paper-actions"><a href="lapok/muffin/megoldokulcs.pdf" data-sheet="muffin-megoldokulcs" download>Megoldókulcs</a><a href="lapok/muffin/csomag.pdf" data-sheet="muffin-csomag" download>Teljes csomag</a></div></div></article>
-<article class="sheet" id="focimese-lapok"><a href="lapok/focimese/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/focimese/mese.jpg" loading="lazy" alt="Házi feladat után irány a focipálya! – a könnyű változat megnyitása PDF-ben"></a>
-<div><h4>Házi feladat után irány a focipálya!</h4>
+<div class="paper-actions"><a href="lapok/muffin/konnyu.pdf" data-sheet="muffin-konnyu" download="muffin-konnyu.pdf">Könnyű</a><a href="lapok/muffin/kozepes.pdf" data-sheet="muffin-kozepes" download="muffin-kozepes.pdf">Közepes</a><a href="lapok/muffin/nehez.pdf" data-sheet="muffin-nehez" download="muffin-nehez.pdf">Nehéz</a></div>
+<div class="paper-actions"><a href="lapok/muffin/tanuloi.pdf" data-sheet="muffin-tanuloi" download="muffin-tanuloi.pdf">Tanulói csomag</a><a href="lapok/muffin/megoldokulcs.pdf" data-sheet="muffin-megoldokulcs" download="muffin-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/muffin/csomag.pdf" data-sheet="muffin-csomag" download="muffin-csomag.pdf">Teljes csomag</a></div></div></div></details>
+<details class="story-choice" id="focimese-lapok"><summary>Házi feladat után irány a focipálya!</summary>
+<div class="sheet story-sheet"><a href="lapok/focimese/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/focimese/mese.jpg" loading="lazy" alt="Házi feladat után irány a focipálya! – a könnyű változat megnyitása PDF-ben"></a>
+<div>
 <p>Ki telefonált leckeírás közben, és ki állt a kapuba? Olvasd el Beni, Samu és Dió történetét!</p>
-<strong>Mindhárom szinten külön lapon találod az olvasmányt.</strong>
-<div class="paper-actions"><a href="lapok/focimese/konnyu.pdf" data-sheet="focimese-konnyu" download>Könnyű</a><a href="lapok/focimese/kozepes.pdf" data-sheet="focimese-kozepes" download>Közepes</a><a href="lapok/focimese/nehez.pdf" data-sheet="focimese-nehez" download>Nehéz</a></div>
-</div></article>
-<article class="sheet" id="mosoly-lapok"><a href="lapok/mosoly/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/mosoly/mese.png" loading="lazy" alt="A mosolygós reggeli – a könnyű változat megnyitása PDF-ben"></a>
-<div><h4>A mosolygós reggeli</h4>
+<div class="paper-actions"><a href="lapok/focimese/konnyu.pdf" data-sheet="focimese-konnyu" download="focimese-konnyu.pdf">Könnyű</a><a href="lapok/focimese/kozepes.pdf" data-sheet="focimese-kozepes" download="focimese-kozepes.pdf">Közepes</a><a href="lapok/focimese/nehez.pdf" data-sheet="focimese-nehez" download="focimese-nehez.pdf">Nehéz</a></div>
+<div class="paper-actions"><a href="lapok/focimese/tanuloi.pdf" data-sheet="focimese-tanuloi" download="focimese-tanuloi.pdf">Tanulói csomag</a><a href="lapok/focimese/megoldokulcs.pdf" data-sheet="focimese-megoldokulcs" download="focimese-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/focimese/teljes.pdf" data-sheet="focimese-teljes" download="focimese-teljes.pdf">Teljes csomag</a></div></div></div></details>
+<details class="story-choice" id="mosoly-lapok"><summary>A mosolygós reggeli</summary>
+<div class="sheet story-sheet"><a href="lapok/mosoly/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/mosoly/mese.png" loading="lazy" alt="A mosolygós reggeli – a könnyű változat megnyitása PDF-ben"></a>
+<div>
 <p>Puszedli reggelire várja Csilinget. Mitől mosolyog a reggeli, és kié lesz a kakaós csiga közepe?</p>
-<strong>Mindhárom szinten külön lapon találod az olvasmányt.</strong>
-<div class="paper-actions"><a href="lapok/mosoly/konnyu.pdf" data-sheet="mosoly-konnyu" download>Könnyű</a><a href="lapok/mosoly/kozepes.pdf" data-sheet="mosoly-kozepes" download>Közepes</a><a href="lapok/mosoly/nehez.pdf" data-sheet="mosoly-nehez" download>Nehéz</a></div>
-<p>A teljes csomagban mindhárom szint és a megoldókulcs is szerepel.</p>
-<div class="paper-actions"><a href="lapok/mosoly/megoldokulcs.pdf" data-sheet="mosoly-megoldokulcs" download>Megoldókulcs</a><a href="lapok/mosoly/csomag.pdf" data-sheet="mosoly-csomag" download>Teljes csomag</a></div></div></article>
-<article class="sheet" id="piknikmese-lapok"><a href="lapok/piknik/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/piknik/mese.png" loading="lazy" alt="Piknik a tölgyfa alatt – a könnyű változat megnyitása PDF-ben"></a>
-<div><h4>Piknik a tölgyfa alatt</h4>
+<div class="paper-actions"><a href="lapok/mosoly/konnyu.pdf" data-sheet="mosoly-konnyu" download="mosoly-konnyu.pdf">Könnyű</a><a href="lapok/mosoly/kozepes.pdf" data-sheet="mosoly-kozepes" download="mosoly-kozepes.pdf">Közepes</a><a href="lapok/mosoly/nehez.pdf" data-sheet="mosoly-nehez" download="mosoly-nehez.pdf">Nehéz</a></div>
+<div class="paper-actions"><a href="lapok/mosoly/tanuloi.pdf" data-sheet="mosoly-tanuloi" download="mosoly-tanuloi.pdf">Tanulói csomag</a><a href="lapok/mosoly/megoldokulcs.pdf" data-sheet="mosoly-megoldokulcs" download="mosoly-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/mosoly/csomag.pdf" data-sheet="mosoly-csomag" download="mosoly-csomag.pdf">Teljes csomag</a></div></div></div></details>
+<details class="story-choice" id="piknikmese-lapok"><summary>Piknik a tölgyfa alatt</summary>
+<div class="sheet story-sheet"><a href="lapok/piknik/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/piknik/mese.png" loading="lazy" alt="Piknik a tölgyfa alatt – a könnyű változat megnyitása PDF-ben"></a>
+<div>
 <p>Puszedli és Csiling egy tölgyfa alatt piknikeznek. Vajon ki lepi meg őket egy egész sereg szappanbuborékkal?</p>
-<strong>Mindhárom szinten külön lapon találod az olvasmányt.</strong>
-<div class="paper-actions"><a href="lapok/piknik/konnyu.pdf" data-sheet="piknikmese-konnyu" download>Könnyű</a><a href="lapok/piknik/kozepes.pdf" data-sheet="piknikmese-kozepes" download>Közepes</a><a href="lapok/piknik/nehez.pdf" data-sheet="piknikmese-nehez" download>Nehéz</a></div>
-<div class="paper-actions"><a href="lapok/piknik/tanuloi.pdf" data-sheet="piknikmese-tanuloi" download>Mindhárom szint</a><a href="lapok/piknik/megoldokulcs.pdf" data-sheet="piknikmese-megoldokulcs" download>Megoldókulcs</a><a href="lapok/piknik/teljes.pdf" data-sheet="piknikmese-teljes" download>Teljes csomag megoldókulccsal</a></div></div></article>
-<article class="sheet" id="megnyito-lapok"><a href="lapok/megnyito/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/megnyito/mese.png" loading="lazy" alt="A pékség ünnepélyes megnyitása – a könnyű változat megnyitása PDF-ben"></a>
-<div><h4>A pékség ünnepélyes megnyitása</h4>
+<div class="paper-actions"><a href="lapok/piknik/konnyu.pdf" data-sheet="piknikmese-konnyu" download="piknik-konnyu.pdf">Könnyű</a><a href="lapok/piknik/kozepes.pdf" data-sheet="piknikmese-kozepes" download="piknik-kozepes.pdf">Közepes</a><a href="lapok/piknik/nehez.pdf" data-sheet="piknikmese-nehez" download="piknik-nehez.pdf">Nehéz</a></div>
+<div class="paper-actions"><a href="lapok/piknik/tanuloi.pdf" data-sheet="piknikmese-tanuloi" download="piknik-tanuloi.pdf">Tanulói csomag</a><a href="lapok/piknik/megoldokulcs.pdf" data-sheet="piknikmese-megoldokulcs" download="piknik-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/piknik/teljes.pdf" data-sheet="piknikmese-teljes" download="piknik-teljes.pdf">Teljes csomag</a></div></div></div></details>
+<details class="story-choice" id="megnyito-lapok"><summary>A pékség ünnepélyes megnyitása</summary>
+<div class="sheet story-sheet"><a href="lapok/megnyito/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/megnyito/mese.png" loading="lazy" alt="A pékség ünnepélyes megnyitása – a könnyű változat megnyitása PDF-ben"></a>
+<div>
 <p>Hat manó várakozik a pékség előtt. Mi mindent látnak a kirakatban, és mivel lepi meg őket a pék?</p>
-<strong>Mindhárom szinten külön lapon találod az olvasmányt.</strong>
-<div class="paper-actions"><a href="lapok/megnyito/konnyu.pdf" data-sheet="megnyito-konnyu" download>Könnyű</a><a href="lapok/megnyito/kozepes.pdf" data-sheet="megnyito-kozepes" download>Közepes</a><a href="lapok/megnyito/nehez.pdf" data-sheet="megnyito-nehez" download>Nehéz</a></div>
-<p>A teljes csomagban mindhárom szint és a megoldókulcs is szerepel.</p>
-<div class="paper-actions"><a href="lapok/megnyito/megoldokulcs.pdf" data-sheet="megnyito-megoldokulcs" download>Megoldókulcs</a><a href="lapok/megnyito/csomag.pdf" data-sheet="megnyito-csomag" download>Teljes csomag</a></div></div></article>
-<article class="sheet" id="nepszokasok-lapok"><a href="lapok/nepszokasok/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/nepszokasok/mese.png" loading="lazy" alt="Újévi szokások és hiedelmek – a könnyű változat megnyitása PDF-ben"></a>
-<div><h4>Újévi szokások és hiedelmek</h4>
+<div class="paper-actions"><a href="lapok/megnyito/konnyu.pdf" data-sheet="megnyito-konnyu" download="megnyito-konnyu.pdf">Könnyű</a><a href="lapok/megnyito/kozepes.pdf" data-sheet="megnyito-kozepes" download="megnyito-kozepes.pdf">Közepes</a><a href="lapok/megnyito/nehez.pdf" data-sheet="megnyito-nehez" download="megnyito-nehez.pdf">Nehéz</a></div>
+<div class="paper-actions"><a href="lapok/megnyito/tanuloi.pdf" data-sheet="megnyito-tanuloi" download="megnyito-tanuloi.pdf">Tanulói csomag</a><a href="lapok/megnyito/megoldokulcs.pdf" data-sheet="megnyito-megoldokulcs" download="megnyito-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/megnyito/csomag.pdf" data-sheet="megnyito-csomag" download="megnyito-csomag.pdf">Teljes csomag</a></div></div></div></details>
+<details class="story-choice" id="nepszokasok-lapok"><summary>Újévi szokások és hiedelmek</summary>
+<div class="sheet story-sheet"><a href="lapok/nepszokasok/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/nepszokasok/mese.png" loading="lazy" alt="Újévi szokások és hiedelmek – a könnyű változat megnyitása PDF-ben"></a>
+<div>
 <p>Miért ettek lencsét újévkor? Miért csaptak nagy zajt szilveszter éjszakáján? Olvasd el a szöveget, és fedezd fel a régi népszokásokat!</p>
-<strong>Mindhárom szinten külön lapon találod az olvasmányt.</strong>
-<div class="paper-actions"><a href="lapok/nepszokasok/konnyu.pdf" data-sheet="nepszokasok-konnyu" download>Könnyű</a><a href="lapok/nepszokasok/kozepes.pdf" data-sheet="nepszokasok-kozepes" download>Közepes</a><a href="lapok/nepszokasok/nehez.pdf" data-sheet="nepszokasok-nehez" download>Nehéz</a></div>
-<p>A teljes csomagban mindhárom szint és a megoldókulcs is szerepel.</p>
-<div class="paper-actions"><a href="lapok/nepszokasok/megoldokulcs.pdf" data-sheet="nepszokasok-megoldokulcs" download>Megoldókulcs</a><a href="lapok/nepszokasok/csomag.pdf" data-sheet="nepszokasok-csomag" download>Teljes csomag</a></div></div></article>
-<article class="sheet" id="ujevi-lapok"><a href="lapok/ujev/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/ujev/mese.png" loading="lazy" alt="Puszedli és az újévi kívánságok – a könnyű változat megnyitása PDF-ben"></a>
-<div><h4>Puszedli és az újévi kívánságok</h4>
+<div class="paper-actions"><a href="lapok/nepszokasok/konnyu.pdf" data-sheet="nepszokasok-konnyu" download="nepszokasok-konnyu.pdf">Könnyű</a><a href="lapok/nepszokasok/kozepes.pdf" data-sheet="nepszokasok-kozepes" download="nepszokasok-kozepes.pdf">Közepes</a><a href="lapok/nepszokasok/nehez.pdf" data-sheet="nepszokasok-nehez" download="nepszokasok-nehez.pdf">Nehéz</a></div>
+<div class="paper-actions"><a href="lapok/nepszokasok/tanuloi.pdf" data-sheet="nepszokasok-tanuloi" download="nepszokasok-tanuloi.pdf">Tanulói csomag</a><a href="lapok/nepszokasok/megoldokulcs.pdf" data-sheet="nepszokasok-megoldokulcs" download="nepszokasok-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/nepszokasok/csomag.pdf" data-sheet="nepszokasok-csomag" download="nepszokasok-csomag.pdf">Teljes csomag</a></div></div></div></details>
+<details class="story-choice" id="ujevi-lapok"><summary>Puszedli és az újévi kívánságok</summary>
+<div class="sheet story-sheet"><a href="lapok/ujev/konnyu.pdf" target="_blank" rel="noopener"><img src="lapok/ujev/mese.png" loading="lazy" alt="Puszedli és az újévi kívánságok – a könnyű változat megnyitása PDF-ben"></a>
+<div>
 <p>Mit kívánnak a manók? Olvasd el a mesét, oldd meg a feladatokat, majd írd a saját csillagodra a kívánságodat és a fogadalmadat!</p>
-<strong>Mindhárom szint tartalmazza a mesét és a csillagot.</strong>
-<div class="paper-actions"><a href="lapok/ujev/konnyu.pdf" data-sheet="ujev-konnyu" download>Könnyű</a><a href="lapok/ujev/kozepes.pdf" data-sheet="ujev-kozepes" download>Közepes</a><a href="lapok/ujev/nehez.pdf" data-sheet="ujev-nehez" download>Nehéz</a></div>
-<p>A teljes csomagban mindhárom szint és a megoldókulcs is szerepel.</p>
-<div class="paper-actions"><a href="lapok/ujev/megoldokulcs.pdf" data-sheet="ujev-megoldokulcs" download>Megoldókulcs</a><a href="lapok/ujev/Ujevi-csomag.pdf" data-sheet="ujev-Ujevi-csomag" download>Teljes csomag</a></div></div></article>
-<article class="sheet"><a href="lapok/kesztyu/mese.pdf" target="_blank" rel="noopener"><img src="lapok/kesztyu/mese.png" alt="Az elveszett kesztyű – a mese megnyitása PDF-ben"></a>
-<div><h4>Az elveszett kesztyű</h4><p>Olvasd el a mesét, majd kövesd a nyomokat Puszedlivel és Dióval!</p>
-<strong>PDF letöltése külön</strong><div class="paper-actions"><a href="lapok/kesztyu/mese.pdf" download data-sheet="kesztyu-mese">Mese</a><a href="lapok/kesztyu/konnyu.pdf" download data-sheet="kesztyu-konnyu">Könnyű</a><a href="lapok/kesztyu/kozepes.pdf" download data-sheet="kesztyu-kozepes">Közepes</a><a href="lapok/kesztyu/nehez.pdf" download data-sheet="kesztyu-nehez">Nehéz</a></div>
-<p>A tanulói csomagban a mese és mindhárom szint benne van. A teljes csomag a megoldókulcsot is tartalmazza.</p><div class="paper-actions"><a href="lapok/kesztyu/tanuloi-lapok.pdf" download data-sheet="kesztyu-tanuloi-lapok">Tanulói csomag</a><a href="lapok/kesztyu/megoldokulcs.pdf" download data-sheet="kesztyu-megoldokulcs">Megoldókulcs</a><a href="lapok/kesztyu/teljes-csomag.pdf" download data-sheet="kesztyu-teljes-csomag">Teljes csomag</a></div></div></article>
-<article class="sheet" id="lap-mezeskalacs"><a href="lapok/mezeskalacs/mese.pdf" target="_blank" rel="noopener"><img src="lapok/mezeskalacs/mese.png" alt="Puszedli mézeskalácsot süt – a mese megnyitása PDF-ben"></a><div><h4>Puszedli mézeskalácsot süt</h4><p>Mitől lett egyre több mézeskalácsszív? Olvasd el a mesét, majd válaszolj az öt kérdésre!</p><strong>PDF letöltése külön</strong><div class="paper-actions"><a href="lapok/mezeskalacs/mese.pdf" data-sheet="mezeskalacs-mese" download="mezeskalacs-mese.pdf">Mese</a><a href="lapok/mezeskalacs/feladatlap.pdf" data-sheet="mezeskalacs-feladatlap" download="mezeskalacs-feladatlap.pdf">Feladatlap</a></div><p>A tanulói csomag a mesét és a feladatlapot tartalmazza. A teljes csomagban a megoldókulcs is benne van.</p><div class="paper-actions"><a href="lapok/mezeskalacs/tanuloi.pdf" data-sheet="mezeskalacs-tanuloi" download="mezeskalacs-tanuloi.pdf">Tanulói csomag</a><a href="lapok/mezeskalacs/megoldokulcs.pdf" data-sheet="mezeskalacs-megoldokulcs" download="mezeskalacs-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/mezeskalacs/teljes.pdf" data-sheet="mezeskalacs-teljes" download="mezeskalacs-teljes.pdf">Teljes csomag</a></div></div></article>
-<article class="sheet" id="lap-csillag"><a href="lapok/csillag/mese.pdf" target="_blank" rel="noopener"><img src="lapok/csillag/mese.png" alt="Puszedli és az eltűnt karácsonyi csillag – a mese megnyitása PDF-ben"></a><div><h4>Puszedli és az eltűnt karácsonyi csillag</h4><p>Hová tűnt a csillag a fáról? Három meserész és kilenc feladat vár rád.</p><strong>PDF letöltése külön</strong><div class="paper-actions"><a href="lapok/csillag/mese.pdf" data-sheet="csillag-mese" download="csillag-mese.pdf">Mese</a><a href="lapok/csillag/feladatlap.pdf" data-sheet="csillag-feladatlap" download="csillag-feladatlap.pdf">Feladatlap</a></div><p>A tanulói csomag a mesét és a feladatlapot tartalmazza. A teljes csomagban a megoldókulcs is benne van.</p><div class="paper-actions"><a href="lapok/csillag/tanuloi.pdf" data-sheet="csillag-tanuloi" download="csillag-tanuloi.pdf">Tanulói csomag</a><a href="lapok/csillag/megoldokulcs.pdf" data-sheet="csillag-megoldokulcs" download="csillag-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/csillag/teljes.pdf" data-sheet="csillag-teljes" download="csillag-teljes.pdf">Teljes csomag</a></div></div></article></details>
+<div class="paper-actions"><a href="lapok/ujev/konnyu.pdf" data-sheet="ujev-konnyu" download="ujev-konnyu.pdf">Könnyű</a><a href="lapok/ujev/kozepes.pdf" data-sheet="ujev-kozepes" download="ujev-kozepes.pdf">Közepes</a><a href="lapok/ujev/nehez.pdf" data-sheet="ujev-nehez" download="ujev-nehez.pdf">Nehéz</a></div>
+<div class="paper-actions"><a href="lapok/ujev/tanuloi.pdf" data-sheet="ujev-tanuloi" download="ujev-tanuloi.pdf">Tanulói csomag</a><a href="lapok/ujev/megoldokulcs.pdf" data-sheet="ujev-megoldokulcs" download="ujev-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/ujev/Ujevi-csomag.pdf" data-sheet="ujev-Ujevi-csomag" download="ujev-Ujevi-csomag.pdf">Teljes csomag</a></div></div></div></details>
+<details class="story-choice"><summary>Az elveszett kesztyű</summary>
+<div class="sheet story-sheet"><a href="lapok/kesztyu/mese.pdf" target="_blank" rel="noopener"><img src="lapok/kesztyu/mese.png" alt="Az elveszett kesztyű – a mese megnyitása PDF-ben"></a>
+<div><p>Olvasd el a mesét, majd kövesd a nyomokat Puszedlivel és Dióval!</p>
+<div class="paper-actions"><a href="lapok/kesztyu/konnyu.pdf" data-sheet="kesztyu-konnyu" download="kesztyu-konnyu.pdf">Könnyű</a><a href="lapok/kesztyu/kozepes.pdf" data-sheet="kesztyu-kozepes" download="kesztyu-kozepes.pdf">Közepes</a><a href="lapok/kesztyu/nehez.pdf" data-sheet="kesztyu-nehez" download="kesztyu-nehez.pdf">Nehéz</a></div>
+<div class="paper-actions"><a href="lapok/kesztyu/tanuloi-lapok.pdf" data-sheet="kesztyu-tanuloi-lapok" download="kesztyu-tanuloi-lapok.pdf">Tanulói csomag</a><a href="lapok/kesztyu/megoldokulcs.pdf" data-sheet="kesztyu-megoldokulcs" download="kesztyu-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/kesztyu/teljes-csomag.pdf" data-sheet="kesztyu-teljes-csomag" download="kesztyu-teljes-csomag.pdf">Teljes csomag</a></div></div></div></details>
+<details class="story-choice" id="lap-mezeskalacs"><summary>Puszedli mézeskalácsot süt</summary>
+<div class="sheet story-sheet"><a href="lapok/mezeskalacs/mese.pdf" target="_blank" rel="noopener"><img src="lapok/mezeskalacs/mese.png" alt="Puszedli mézeskalácsot süt – a mese megnyitása PDF-ben"></a><div><p>Mitől lett egyre több mézeskalácsszív? Olvasd el a mesét, majd válaszolj a kérdésekre!</p>
+<div class="paper-actions"><a href="lapok/mezeskalacs/konnyu.pdf" data-sheet="mezeskalacs-konnyu" download="mezeskalacs-konnyu.pdf">Könnyű</a><a href="lapok/mezeskalacs/kozepes.pdf" data-sheet="mezeskalacs-kozepes" download="mezeskalacs-kozepes.pdf">Közepes</a><a href="lapok/mezeskalacs/nehez.pdf" data-sheet="mezeskalacs-nehez" download="mezeskalacs-nehez.pdf">Nehéz</a></div>
+<div class="paper-actions"><a href="lapok/mezeskalacs/tanuloi.pdf" data-sheet="mezeskalacs-tanuloi" download="mezeskalacs-tanuloi.pdf">Tanulói csomag</a><a href="lapok/mezeskalacs/megoldokulcs.pdf" data-sheet="mezeskalacs-megoldokulcs" download="mezeskalacs-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/mezeskalacs/teljes.pdf" data-sheet="mezeskalacs-teljes" download="mezeskalacs-teljes.pdf">Teljes csomag</a></div></div></div></details>
+<details class="story-choice" id="lap-csillag"><summary>Puszedli és az eltűnt karácsonyi csillag</summary>
+<div class="sheet story-sheet"><a href="lapok/csillag/mese.pdf" target="_blank" rel="noopener"><img src="lapok/csillag/mese.png" alt="Puszedli és az eltűnt karácsonyi csillag – a mese megnyitása PDF-ben"></a><div><p>Hová tűnt a csillag a fáról? Három meserész és három nehézségi szint vár rád.</p>
+<div class="paper-actions"><a href="lapok/csillag/konnyu.pdf" data-sheet="csillag-konnyu" download="csillag-konnyu.pdf">Könnyű</a><a href="lapok/csillag/kozepes.pdf" data-sheet="csillag-kozepes" download="csillag-kozepes.pdf">Közepes</a><a href="lapok/csillag/nehez.pdf" data-sheet="csillag-nehez" download="csillag-nehez.pdf">Nehéz</a></div>
+<div class="paper-actions"><a href="lapok/csillag/tanuloi.pdf" data-sheet="csillag-tanuloi" download="csillag-tanuloi.pdf">Tanulói csomag</a><a href="lapok/csillag/megoldokulcs.pdf" data-sheet="csillag-megoldokulcs" download="csillag-megoldokulcs.pdf">Megoldókulcs</a><a href="lapok/csillag/teljes.pdf" data-sheet="csillag-teljes" download="csillag-teljes.pdf">Teljes csomag</a></div></div></div></details></details>
 <details class="lapcsoport"><summary>🖍️ Színezős feladatlapok</summary>
 <div class="papers">
 <div class="sheet" id="foci-szinezo">

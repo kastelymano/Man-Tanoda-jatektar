@@ -1,0 +1,54 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zizi mondatválogatója · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui;text-align:center}main,nav{max-width:780px;width:94%;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#195447;font:bold 21px Georgia}#hangkapcsolo{margin:0!important}
+main{background:#fffcf3;border:2px solid #deb273;border-radius:28px;padding:clamp(14px,4vw,36px);box-shadow:0 6px #cc9757}h1{font: bold clamp(26px,5vw,42px)/1.15 Georgia;color:#194e43;margin:10px auto 16px}small{font-size:14px;font-weight:700;color:#925323}p{margin:10px auto}button{font:bold 18px system-ui;cursor:pointer;background:#15604f;color:white;border:2px solid transparent;padding:12px 19px;border-radius:20px;touch-action:manipulation}button:focus-visible{outline:4px solid #4285bf}button:enabled:hover{filter:brightness(.93)}.guide{display:flex;align-items:center;justify-content:center;max-width:530px;margin:auto}.guide img{width:32%;max-width:140px}.guide p{background:#fff0c8;border:1px solid #ebc479;text-align:left;border-radius:18px;padding:13px;font-size:clamp(16px,3vw,19px)}.levels,#choices{display:flex;gap:12px;justify-content:center;margin:15px auto;flex-wrap:wrap}.levels button,#choices button{color:#57311a;background:#fff2d6;border-color:#deb273;flex:1}.levels button[aria-pressed=true]{color:white;background:#15604f;border-color:#15604f}.levels span{display:block;font-size:15px;font-weight:500}#panel{display:grid;place-items:center;min-height:145px;background:#fff3d4;border:2px solid #e8c68b;border-radius:22px;margin:12px auto;font:bold clamp(28px,6.6vw,66px)/1.2 Arial;color:#143f36;overflow-wrap:anywhere}#choices button{font: bold clamp(21px,3.8vw,32px) Arial;padding:14px 10px}#choices .good{border-color:green;background:#daf2da}#choices .bad{border-color:#b54331;background:#ffe0dc}#status{font-weight:bold}#change{background:transparent;color:#76421b;text-decoration:underline;font-size:16px;margin-top:8px}footer{margin:22px auto;font-size:14px}progress{width:90%;height:13px;accent-color:#197054}[hidden]{display:none!important}
+@media(max-width:550px){.levels,#choices{flex-direction:column;gap:8px}.levels button{display:flex;justify-content:space-between;align-items:center}#panel{min-height:108px}#choices button{font-size:24px;padding:10px}h1{margin:6px auto 10px}}
+strong.ending{color:#741a93;background:#f5e1ff;font-weight:800;border-radius:.16em;text-decoration:underline;text-underline-offset:.09em;text-decoration-thickness:.07em}</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
+<nav><a style="color:inherit;font-size:18px" href="index.html#szoto">‹ Játéktár</a></nav>
+<main><small>NYELVTAN　✦　2. OSZTÁLY</small>
+<link rel="stylesheet" href="pille.css">
+<style>
+main{padding:10px 14px}nav{padding:2px 0}h1{margin:2px auto 6px}
+.levels{display:flex;flex-direction:row;gap:6px;margin:6px auto;max-width:530px}
+.levels button{display:block;padding:7px 0;font-size:clamp(16px,4vw,18px)}
+#intro{margin:4px auto;min-height:77px}
+#intro img{width:clamp(52px,13vw,68px);align-self:center}
+#say{padding:8px 11px;line-height:1.28}
+#zizi{width:clamp(64px,15vw,80px);aspect-ratio:3/4;flex:none}
+#progress,#msg{font-weight:bold;color:#155746;margin:6px auto}
+#play{position:relative}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#heads{position:sticky;top:0;z-index:4;background:#fffcf3;padding:4px 0}
+#heads button{font:bold clamp(22px,4vw,27px) Georgia;border-radius:14px;padding:8px}
+#heads button{padding-inline:3px;white-space:nowrap}#heads button span{font:400 clamp(14px,3.8vw,18px)/1.2 Arial}
+#heads button:last-child{background:#774389}
+.zone{min-height:77px;border:2px dashed #caa05a;border-radius:15px;padding:4px;background:#fff3d4;display:flex;flex-direction:column;gap:6px}
+.zone:last-child{background:#fbf0ff;border-color:#bc95c6}
+.zone:empty:after{content:'↓';margin:auto;color:#926539;font-size:27px}
+#tray{margin:8px auto;background:#ffeac4 url(szovirag-ret.png) center/cover;padding:9px;border-radius:18px;border:2px solid #d5ab61}
+#tray:empty,[hidden]{display:none!important}
+button.note{position:relative;width:100%;padding:9px 5px;background:#fffdf6;color:#42311c;border:1px solid #c99a50;box-shadow:0 2px #c89950;border-radius:11px;font:bold clamp(16px,2.4vw,20px)/1.22 Arial;min-height:48px;touch-action:none;user-select:none;overflow-wrap:anywhere;cursor:grab}
+button.note[aria-pressed=true],#play .over{outline:3px solid #e08b12;background:#ffecaa;color:#412913}
+.note.good{background:#e2f3ff;border-color:#30759c;opacity:1;color:#154669}
+.note.bad{background:#fff0eb;border-color:#ac4425}
+.note.bad b{color:#a73513}
+.note strong{color:#772783;text-decoration:underline}
+#actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px auto}
+#actions button{padding:10px 15px}
+#again{background:#fff0cf;color:#57311a;border-color:#deb273}
+#check{margin:8px auto}
+@media(max-width:500px){main{padding:7px}small{display:none}#zizi{width:46px}#say{font-size:16px;padding:6px}#intro{min-height:60px}#tray{padding:6px}.grid{gap:6px}button.note{padding:7px 3px}}
+</style>
+<h1>Zizi mondatválogatója</h1>
+<div id="intro"><div id="zizi" role="img" aria-label="Zizi"></div><div id="say">Húzd a mondatokat a megfelelő kérdés alá! Koppinthatsz is a mondatra, majd a kérdésre.</div></div>
+<div id="progress" aria-live="polite"></div>
+<div id="play">
+<div class="grid" id="heads"><button data-zone="0">Hol? <span>(-ban, -ben)</span></button><button data-zone="1">Hová? <span>(-ba, -be)</span></button></div>
+<div class="grid"><div class="zone" data-zone="0"></div><div class="zone" data-zone="1"></div></div>
+<div class="grid" id="tray"></div>
+</div>
+<div id="msg" role="status"></div>
+<button id="check" hidden>Ellenőrzés</button>
+<div id="actions" hidden><button id="reward">Megnézem a jutalmam</button><button id="more">Új kör</button><button id="again">Újrajátszom</button></div>
+</main><footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer>
+<script src="gyakorlas.js"></script><script src="manok.js"></script><script src="mondatvalogato.js"></script></html>

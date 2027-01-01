@@ -7,6 +7,17 @@ const tasks=[
 ['manonyomozo','Melyik manóra gondoltam?','Logika','Most pedig gondoltam valakire! Elárulok róla néhány dolgot. Vajon rájössz, kire gondoltam?'],
 ['vendegseg','Ki hol vendégeskedik?','Logika','Délután vendégségbe indultunk egymáshoz. Csiling nevetve rázta meg a sapkáján az apró ezüstcsengőt. Most aztán igazán kíváncsi vagyok, kitalálod-e, ki hol vendégeskedik!']]
 const journeys=[
+{id:'foci',name:'Lecke után irány a pálya!',art:10,award:'A legjobb csapat',memory:'Segítettél a barátaimnak a leckében, sőt még gólt is rúgtál Benivel! A legjobb csapat nyomdája most már a tiéd!',intro:'Hallod, hogy pattog a labda? Beni, Samu és Dió már a pályán vannak! Elmesélem, hogyan kezdődött ez a vidám délután.',tasks:[
+['fociposta','Beni meghívója és Samu válasza','Írás · 2 levél','Szombat reggel két levelet találtam a manópostán. Beni közös tanulásra hívta Samut. Vajon mit írt vissza Samu? Segíts eltüntetni a tintapacákat!'],
+['keppar','Samu képpárjai','Nyelvtan · Hol? Hová?','Samu betette a labdát a sarokba. Most már a sarokban pihen. Észrevetted, mi változott a két mondatban? Éppen ilyen képpárokat kaptak a barátaim házi feladatnak!'],
+['szef','Dió titkos kódja','Betűrend','Egyszer csak megcsörrent a telefon. Dió kért segítséget a barátaimtól. Egy titkos kódot keresett. Vajon kinyílik a széf, ha betűrendbe rakjuk a szavakat?'],
+['focimese','Házi feladat után irány a focipálya!','Szövegértés','Mielőtt letették a telefont, Samu focizni hívta Diót. Azt még nem árultam el, ki ért ki elsőnek a pályára. Olvasd el a mesét, és kiderül!'],
+['benifoci','Gólra fel Benivel!','Nyelvtan · Hol? Hová?','Már a pálya széléről szurkolok! Beni két kaput lát maga előtt. Segíts neki kiválasztani, melyikbe rúgja a labdát! Hajrá, Beni!']],pdf:[
+['lapok/focimese/konnyu.pdf','Házi feladat után irány a focipálya! · Könnyű','Ha papíron is szívesen olvasnál a barátaimról, válassz egyet a három feladatlap közül!'],
+['lapok/focimese/kozepes.pdf','Szövegértés · Közepes'],
+['lapok/focimese/nehez.pdf','Szövegértés · Nehéz'],
+['szinezok/foci.pdf','Gól vagy védés? · Színező','Nézd csak, Dió már kitárta a karját! Vajon elkapja a labdát? Vedd elő a színes ceruzáidat, és színezd ki a képet a történet alapján!']]},
+
 {id:'reggeli',name:'Puszedli reggelije',art:9,award:'A barátság reggelije',memory:'Mindenben segítettél, a meghívótól a közös reggeliig. A barátság reggelije nyomda most már a tiéd!',intro:'Vajon mitől mosolyog egy reggeli? Tarts velem, és megmutatom, milyen meglepetéssel készültem Csilingnek!',tasks:[
 ['reggeliposta','Meghívó és válaszlevél','Írás · 2 levél','Meghívtam Csilinget reggelire. Már válaszolt is! Csakhogy mindkét levélen tintafoltok éktelenkednek. Segítesz megfejteni őket?'],
 ['pillelista','Puszedli bevásárlólistája','Betűrend','Csiling hamarosan megérkezik! Előtte azonban még be kell ugranom a boltba. Segítesz betűrendbe rendezni a bevásárlólistámat?'],

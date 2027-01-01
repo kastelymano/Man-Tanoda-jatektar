@@ -1,4 +1,13 @@
 const meseHangok={
+ "Hallod, hogy pattog a labda? Beni, Samu és Dió már a pályán vannak! Elmesélem, hogyan kezdődött ez a vidám délután.": "3f71c19c1611aacb",
+ "Szombat reggel két levelet találtam a manópostán. Beni közös tanulásra hívta Samut. Vajon mit írt vissza Samu? Segíts eltüntetni a tintapacákat!": "099c4f801aab17a9",
+ "Samu betette a labdát a sarokba. Most már a sarokban pihen. Észrevetted, mi változott a két mondatban? Éppen ilyen képpárokat kaptak a barátaim házi feladatnak!": "c3f37fb2215f4b1e",
+ "Egyszer csak megcsörrent a telefon. Dió kért segítséget a barátaimtól. Egy titkos kódot keresett. Vajon kinyílik a széf, ha betűrendbe rakjuk a szavakat?": "a4c7591185b43afe",
+ "Mielőtt letették a telefont, Samu focizni hívta Diót. Azt még nem árultam el, ki ért ki elsőnek a pályára. Olvasd el a mesét, és kiderül!": "d5547286e474e23d",
+ "Már a pálya széléről szurkolok! Beni két kaput lát maga előtt. Segíts neki kiválasztani, melyikbe rúgja a labdát! Hajrá, Beni!": "aa4bcb0e42238a8e",
+ "Ha papíron is szívesen olvasnál a barátaimról, válassz egyet a három feladatlap közül!": "a0360fe9048ea1ed",
+ "Nézd csak, Dió már kitárta a karját! Vajon elkapja a labdát? Vedd elő a színes ceruzáidat, és színezd ki a képet a történet alapján!": "2423c182e31d7eb6",
+ "Gratulálok! Segítettél a barátaimnak a leckében, sőt még gólt is rúgtál Benivel! A legjobb csapat nyomdája most már a tiéd!": "5d51ef661913b5bd",
  "Vajon mitől mosolyog egy reggeli? Tarts velem, és megmutatom, milyen meglepetéssel készültem Csilingnek!": "4923abd66cd5fac4",
  "Meghívtam Csilinget reggelire. Már válaszolt is! Csakhogy mindkét levélen tintafoltok éktelenkednek. Segítesz megfejteni őket?": "e05b668f24cbea4e",
  "Csiling hamarosan megérkezik! Előtte azonban még be kell ugranom a boltba. Segítesz betűrendbe rendezni a bevásárlólistámat?": "c536b02c81a8c4c0",

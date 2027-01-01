@@ -2,9 +2,10 @@
  const id=new URLSearchParams(location.search).get('kaland')
  const breakfast=location.pathname.includes('/mosoly/')
  const recipe=/[/]muffin[/](index[.]html)?$/.test(location.pathname)
- const file=breakfast?'mosoly':recipe?'muffin':location.pathname.split('/').pop().split('.')[0]
+ const football=location.pathname.includes('/focimese/')
+ const file=football?'focimese':breakfast?'mosoly':recipe?'muffin':location.pathname.split('/').pop().split('.')[0]
  const task=file.startsWith('kosarak')?'kosarak':file
- const allowed={reggeli:['pillelista','rendeles','mosoly'],muffin:['pillelista','muffin','muffintalcak'],
+ const allowed={foci:['keppar','szef','focimese','benifoci'],reggeli:['pillelista','rendeles','mosoly'],muffin:['pillelista','muffin','muffintalcak'],
   erdo:['betuvonat','kesztyu','szonyomozo','kincs'],
   csillag:['karacsonyi_csillag','mano_karacsony','ajandekzsak'],
   mezes:['mezeskalacs','kosarak','hibavadaszat','sutirejtely'],
@@ -12,7 +13,7 @@
  }
  if(!Object.hasOwn(allowed,id)||!allowed[id].includes(task))return
  if(id==='ujev' && file==='toto')document.title=document.querySelector('h1').textContent='Puszedli szerencsetotója'
- const url=(breakfast||recipe?'../':'')+'manokaland/?kaland='+encodeURIComponent(id)
+ const url=(football||breakfast||recipe?'../':'')+'manokaland/?kaland='+encodeURIComponent(id)
  const original=window.tanodaBefejezes
  const key='kaland:'+id+':'+task
  let finished=false

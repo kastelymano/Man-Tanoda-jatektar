@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id)
 document.querySelector('nav').append($('hangkapcsolo'))
-manoKep($('zizi'),6)
+manoKep($('samu'),1)
 
 function mix(xs){
  const a=xs.slice()
@@ -12,7 +12,7 @@ function score(n){
  $('counter').textContent=(review?'Gyakorlás · ':'')+(pos+1)+'. képpár'
  $('stars').textContent='⭐'.repeat(n)+'☆'.repeat(round.length-n)
 }
-let group=0
+let firstEnding=0
 const pairs=[
  ['Az alma a kosár|ba pottyan.', 'Az alma a kosár|ban van.'],
  ['A labda a doboz|ba pattan.', 'A labda a doboz|ban lapul.'],
@@ -23,9 +23,28 @@ const pairs=[
  ['Puszedli besétál a ház|ba.', 'Puszedli a ház|ban olvas.'],
  ['A méhecske berepül a kaptár|ba.', 'A méhecske a kaptár|ban alszik.'],
  ['A mókus bemászik az odú|ba.', 'A mókus az odú|ban mogyorót rágcsál.'],
- ['A cinege berepül a fészek|be.', 'A cinege a fészek|ben üldögél.']
+ ['A cinege berepül a fészek|be.', 'A cinege a fészek|ben üldögél.'],
+ ['A ceruza a tolltartó belsejé|be csúszik.', 'A ceruza a tolltartó belsejé|ben lapul.'],
+ ['A kiskacsa a vödör|be pottyan.', 'A kiskacsa a vödör|ben úszik.'],
+ ['A cica beszalad a kert|be.', 'A cica a kert|ben játszik.'],
+ ['A kockacukor a csészé|be hullik.', 'A kockacukor a csészé|ben olvad.'],
+ ['A cseresznye az üveg|be pottyan.', 'A cseresznye az üveg|ben van.'],
+ ['A kutyus a medencé|be ugrik.', 'A kutyus a medencé|ben pancsol.']
 ]
+const groups=['ba','be'].map(end=>pairs.flatMap(([where],i)=>where.includes('|'+end)?[i]:[]))
+const pools=[[],[]]
+function nextPair(group,used){
+ const pool=pools[group]
+ if(!pool.length)pool.push(...mix(groups[group]))
+ const i=pool.splice(pool.findIndex(id=>!used.has(id)),1)[0]
+ used.add(i)
+ return {i,first:Math.random()<.5}
+}
 function picture(d){
+ if(q.i>=10){
+ const row=(q.i-10)%3
+ return `<span class="art" style="background-image:url(keppar-${q.i<13?'kert':'nyar'}.webp);background-size:202% 304%;background-position:${d?0:100}% ${row*50}%"></span>`
+ }
  if(q.i<5){
  const [y,h]=[[6,248],[266,229],[506,248],[766,224],[1001,246]][q.i]
  return `<span class="art" style="background-image:url(keppar-hetkoznap.webp);background-size:230% ${125400/h}%;background-position:${d?6:94}% ${y*100/(1254-h)}%"></span>`
@@ -39,8 +58,9 @@ function line(d){
 function start(items=null,practice=false){
  if(items)round=items
  else{
- round=mix(Array.from({length:5},(_,k)=>({i:group*5+k,first:Math.random()<.5})))
- group=1-group
+ const used=new Set()
+ round=Array.from({length:5},(_,k)=>nextPair((firstEnding+k)%2,used))
+ firstEnding=1-firstEnding
  }
  pos=0;missed=new Set();review=practice
  $('collection').replaceChildren();document.querySelector('details').open=false
@@ -135,7 +155,7 @@ function check(){
  if(++pos<round.length){draw();return}
  $('next').hidden=true;$('more').hidden=$('repeat').hidden=false
  $('retry').hidden=!missed.size;$('retry').textContent='Gyakorlom még ('+missed.size+')'
- unnep('A képpárok mestere','Zizi örül, hogy segítettél!',round.length+' képpárt megfejtettél.')
+ window.tanodaBefejezes?.();unnep('A képpárok mestere','Samu örül, hogy segítettél!',round.length+' képpárt megfejtettél.')
  }
 }
 $('retry').onclick=()=>start([...missed],true)

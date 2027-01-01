@@ -94,7 +94,7 @@ goals.forEach((g,i)=>g.onclick=()=>shoot(i))
 $('next').onclick=()=>{
  if(++pos<5)return draw()
  $('next').hidden=true;$('end').hidden=false
- unnep('A góllövés mestere','Szép játék volt!','Öt gólt rúgtál Benivel!')
+ window.tanodaBefejezes?.();unnep('A góllövés mestere','Szép játék volt!','Öt gólt rúgtál Benivel!')
 }
 $('more').onclick=()=>start(true)
 $('again').onclick=()=>start(false)

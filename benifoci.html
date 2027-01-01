@@ -1,0 +1,47 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beni focikalandja · Manó Tanoda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#51331e;background:radial-gradient(#e9cfa7 1px,transparent 1px) 0 0/19px 19px,#faf0dd;font:18px/1.45 system-ui;text-align:center}main,nav{max-width:780px;width:94%;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#195447;font:bold 21px Georgia}#hangkapcsolo{margin:0!important}
+main{background:#fffcf3;border:2px solid #deb273;border-radius:28px;padding:clamp(14px,4vw,36px);box-shadow:0 6px #cc9757}h1{font: bold clamp(26px,5vw,42px)/1.15 Georgia;color:#194e43;margin:10px auto 16px}small{font-size:14px;font-weight:700;color:#925323}p{margin:10px auto}button{font:bold 18px system-ui;cursor:pointer;background:#15604f;color:white;border:2px solid transparent;padding:12px 19px;border-radius:20px;touch-action:manipulation}button:focus-visible{outline:4px solid #4285bf}button:enabled:hover{filter:brightness(.93)}.guide{display:flex;align-items:center;justify-content:center;max-width:530px;margin:auto}.guide img{width:32%;max-width:140px}.guide p{background:#fff0c8;border:1px solid #ebc479;text-align:left;border-radius:18px;padding:13px;font-size:clamp(16px,3vw,19px)}.levels,#choices{display:flex;gap:12px;justify-content:center;margin:15px auto;flex-wrap:wrap}.levels button,#choices button{color:#57311a;background:#fff2d6;border-color:#deb273;flex:1}.levels button[aria-pressed=true]{color:white;background:#15604f;border-color:#15604f}.levels span{display:block;font-size:15px;font-weight:500}#panel{display:grid;place-items:center;min-height:145px;background:#fff3d4;border:2px solid #e8c68b;border-radius:22px;margin:12px auto;font:bold clamp(28px,6.6vw,66px)/1.2 Arial;color:#143f36;overflow-wrap:anywhere}#choices button{font: bold clamp(21px,3.8vw,32px) Arial;padding:14px 10px}#choices .good{border-color:green;background:#daf2da}#choices .bad{border-color:#b54331;background:#ffe0dc}#status{font-weight:bold}#change{background:transparent;color:#76421b;text-decoration:underline;font-size:16px;margin-top:8px}footer{margin:22px auto;font-size:14px}progress{width:90%;height:13px;accent-color:#197054}[hidden]{display:none!important}
+@media(max-width:550px){.levels,#choices{flex-direction:column;gap:8px}.levels button{display:flex;justify-content:space-between;align-items:center}#panel{min-height:108px}#choices button{font-size:24px;padding:10px}h1{margin:6px auto 10px}}
+strong.ending{color:#741a93;background:#f5e1ff;font-weight:800;border-radius:.16em;text-decoration:underline;text-underline-offset:.09em;text-decoration-thickness:.07em}</style><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
+<nav><a style="color:inherit;font-size:18px" href="index.html#szoto">‹ Játéktár</a></nav>
+<main><small>NYELVTAN　✦　2. OSZTÁLY</small>
+<h1>Beni focikalandja</h1>
+<div id="tip">Koppints arra a kapura, amelyiknek a mondata válaszol a labda kérdésére!</div>
+<div id="score"></div>
+<div id="field">
+<div id="goals"><button><span></span></button><button><span></span></button></div>
+<div id="beni" role="img" aria-label="Beni"></div>
+<div id="ball"><svg viewBox="0 0 100 100" aria-hidden="true">
+<defs><radialGradient id="shade" cx=".35" cy=".26" r=".75"><stop stop-color="white"/><stop offset=".68" stop-color="#fffdf4"/><stop offset="1" stop-color="#a7b3b0"/></radialGradient></defs>
+<circle cx="50" cy="50" r="49" fill="url(#shade)" stroke="#223943" stroke-width="2"/>
+<path stroke="#647578" fill="none" d="M5 33L26 21L50 32L74 21L95 33M26 21L24 6M74 21L76 6M4 66L28 79L50 68L72 79L96 66M28 79L24 94M72 79L76 94M50 32V68"/>
+<path fill="#183341" d="M35 5Q50 0 65 5L61 19L50 25L39 19ZM35 95Q50 100 65 95L61 81L50 75L39 81ZM2 40L14 34L22 50L14 66L2 60ZM98 40L86 34L78 50L86 66L98 60Z"/></svg><strong></strong></div>
+<div id="goal" hidden>GÓÓÓL!</div></div>
+<div id="msg" role="status"></div>
+<button id="next" hidden></button>
+<div id="end" hidden><button id="more">Új kör</button> <button id="again">Újrajátszom</button></div>
+</main><footer>© Manó Tanoda · Csúcs Adrienn – Adri néni</footer>
+<style>
+main{padding:10px}nav{padding:3px 0}h1{margin:2px auto 6px}
+#tip{background:#fff0c8;border:1px solid #deb273;padding:6px;border-radius:15px;line-height:1.24}
+#score,#msg{font-weight:bold;color:#175746;margin:6px auto;line-height:1.25}
+#field{height:clamp(355px,55dvh,530px);background:url(benifoci-palya.webp) center/100% 100%;position:relative;overflow:hidden;border:2px solid #ca924b;border-radius:18px}
+#goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;position:absolute;inset:20% 3% 45%}
+#goals button{min-width:0;padding:4px;position:relative;border:5px solid white;border-bottom:1px solid #ffffff99;border-radius:9px 9px 0 0;box-shadow:0 3px 5px #18351788,0 0 0 1px #5b6547,inset 0 4px 12px #163a2999;background:repeating-linear-gradient(45deg,#fffc 0 1px,transparent 1px 10px),repeating-linear-gradient(-45deg,#fffc 0 1px,transparent 1px 10px),#3960389c;color:#173c33;opacity:1;font:bold clamp(16px,3.8vw,23px)/1.18 Arial}
+#goals span{display:block;background:#fff9e9;border:1px solid #bd8444;border-radius:8px;padding:7px 2px;box-shadow:0 2px 3px #55320e44;text-wrap:balance;overflow-wrap:anywhere}
+#goals .win span{background:#def1ff;border-color:#1f7499}
+#goals b,#msg b{color:#762882;text-decoration:underline}
+#beni{position:absolute;height:40%;aspect-ratio:1;bottom:4%;right:50%;translate:18% 0;filter:drop-shadow(0 3px 2px #44361455);pointer-events:none;background:url(benifoci-beni.webp) 24.7% 0/400% 200% no-repeat}
+#beni.wind{background-position:77.3% 0}
+#beni.hit{background-position:26.6% 100%}
+#beni.lift{background-position:78.3% 100%}
+#ball{position:absolute;bottom:3%;left:50%;height:23%;aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 4px 2px #24351866)}
+#ball svg{width:100%;position:absolute}
+#ball strong{position:relative;background:#fffdf7;border-radius:18px;padding:2px 3px;color:#16483e;font:bold clamp(17px,2.7dvh,25px) Arial}
+#goal{position:absolute;top:3%;left:50%;transform:translateX(-50%);font:bold clamp(27px,6vw,43px) Georgia;letter-spacing:2px;color:#ffdd49;text-shadow:0 3px 0 #673309,0 0 6px #542900;-webkit-text-stroke:1px #763515}
+#again{background:#fff0cf;color:#57311a;border-color:#deb273}
+[hidden]{display:none!important}
+@media(max-width:500px),(max-height:730px){main{padding:6px}small{display:none}#tip,#msg{font-size:16px}#goals{inset-inline:2%;gap:3%}#goals button{padding:2px;border-width:4px 4px 1px}#score{font-size:16px}#field{height:clamp(330px,52dvh,460px)}}
+</style>
+<script src="gyakorlas.js"></script><script src="manok.js"></script><script src="benifoci.js"></script></html>

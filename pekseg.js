@@ -174,7 +174,7 @@ check.onclick=()=>{
  }
  msg.textContent='Ügyes vagy! Mindenki a helyén áll.'
  const last=order
- if(index===2)setTimeout(()=>{if(order===last)unnep('Kinyílt a pékség!','Remekül figyeltél a történetekre!','Három történet, három csillag!')},850)
+ if(index===2)setTimeout(()=>{if(order===last)window.tanodaBefejezes?.();if(order===last)unnep('Kinyílt a pékség!','Remekül figyeltél a történetekre!','Három történet, három csillag!')},850)
 }
 levels.forEach((b,l)=>b.onclick=()=>{if(l!==level)start(l)})
 $('#reset').onclick=()=>start(level)

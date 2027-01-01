@@ -3,9 +3,10 @@
  const breakfast=location.pathname.includes('/mosoly/')
  const recipe=/[/]muffin[/](index[.]html)?$/.test(location.pathname)
  const football=location.pathname.includes('/focimese/')
- const file=football?'focimese':breakfast?'mosoly':recipe?'muffin':location.pathname.split('/').pop().split('.')[0]
+ const nested=location.pathname.match(/[/](plakat|megnyito)[/](index[.]html)?$/)
+ const file=nested?nested[1]:football?'focimese':breakfast?'mosoly':recipe?'muffin':location.pathname.split('/').pop().split('.')[0]
  const task=file.startsWith('kosarak')?'kosarak':file
- const allowed={foci:['keppar','szef','focimese','benifoci'],reggeli:['pillelista','rendeles','mosoly'],muffin:['pillelista','muffin','muffintalcak'],
+ const allowed={pekseg:['plakat','megnyito','pekseg','rendeles'],foci:['keppar','szef','focimese','benifoci'],reggeli:['pillelista','rendeles','mosoly'],muffin:['pillelista','muffin','muffintalcak'],
   erdo:['betuvonat','kesztyu','szonyomozo','kincs'],
   csillag:['karacsonyi_csillag','mano_karacsony','ajandekzsak'],
   mezes:['mezeskalacs','kosarak','hibavadaszat','sutirejtely'],
@@ -13,7 +14,7 @@
  }
  if(!Object.hasOwn(allowed,id)||!allowed[id].includes(task))return
  if(id==='ujev' && file==='toto')document.title=document.querySelector('h1').textContent='Puszedli szerencsetotója'
- const url=(football||breakfast||recipe?'../':'')+'manokaland/?kaland='+encodeURIComponent(id)
+ const url=(nested||football||breakfast||recipe?'../':'')+'manokaland/?kaland='+encodeURIComponent(id)
  const original=window.tanodaBefejezes
  const key='kaland:'+id+':'+task
  let finished=false

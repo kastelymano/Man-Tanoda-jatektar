@@ -7,6 +7,16 @@ const tasks=[
 ['manonyomozo','Melyik manóra gondoltam?','Logika','Most pedig gondoltam valakire! Elárulok róla néhány dolgot. Vajon rájössz, kire gondoltam?'],
 ['vendegseg','Ki hol vendégeskedik?','Logika','Délután vendégségbe indultunk egymáshoz. Csiling nevetve rázta meg a sapkáján az apró ezüstcsengőt. Most aztán igazán kíváncsi vagyok, kitalálod-e, ki hol vendégeskedik!']]
 const journeys=[
+{id:'pekseg',name:'Megnyílik a pékség!',art:0,award:'Az aranykifli',memory:'Segítettél a péknek, és mindenki megkapta a reggelijét! Nézd, milyen szép aranyszínű ez a kifli! Máris belenyomom az albumodba!',intro:'Képzeld, ma reggel a főtéren egy plakátot pillantottam meg. Egy mosolygós pék nézett rám róla. Gyere, megmutatom!',tasks:[
+['plakat','A főtéri plakát','Szövegértés · Plakát','Beni izgatottan kérdezte tőlem, mikor nyit a pékség. Ezt bizony én sem tudtam! Segítesz megkeresni a választ a plakáton?'],
+['pekseg','Sorban a pékségnél','Logika · Sorrend','Vasárnap reggel a manók sorba álltak a pékség előtt. Alig várták, hogy kinyíljon a zöld ajtó! Amíg várakoztak, kitaláltam egy játékot. Hányféleképpen tudnának sorba állni?'],
+['megnyito','A pékség ünnepélyes megnyitása','Szövegértés · Mese','Most elmesélem, ki állt aznap a sor elején, és mit látott Beni meg Zizi a kirakatban. Fülelj csak! Hallod, ahogy megcsörren a kulcs a zárban?'],
+['rendeles','A pék összekeveredett rendelései','Logika · Következtetés','Ahogy beléptem, a pék tanácstalanul vakarta a fejét. Összekeveredtek a rendelések! Segítesz kitalálni, kinek mit tegyünk a zacskójába?']],pdf:[
+['lapok/megnyito/konnyu.pdf','A pékség ünnepélyes megnyitása · Könnyű','Ha papíron is szívesen olvasnál a megnyitóról, válassz egyet a három feladatlap közül!'],
+['lapok/megnyito/kozepes.pdf','Szövegértés · Közepes'],
+['lapok/megnyito/nehez.pdf','Szövegértés · Nehéz'],
+['szinezok/pekseg.pdf','Sorban a pékségnél · Színező','Emlékszel még a hat barátra a pékség előtt? Vedd elő a színes ceruzáidat, és színezd ki a képet a történet alapján!']]},
+
 {id:'foci',name:'Lecke után irány a pálya!',art:10,award:'A legjobb csapat',memory:'Segítettél a barátaimnak a leckében, sőt még gólt is rúgtál Benivel! A legjobb csapat nyomdája most már a tiéd!',intro:'Hallod, hogy pattog a labda? Beni, Samu és Dió már a pályán vannak! Elmesélem, hogyan kezdődött ez a vidám délután.',tasks:[
 ['fociposta','Beni meghívója és Samu válasza','Írás · 2 levél','Szombat reggel két levelet találtam a manópostán. Beni közös tanulásra hívta Samut. Vajon mit írt vissza Samu? Segíts eltüntetni a tintapacákat!'],
 ['keppar','Samu képpárjai','Nyelvtan · Hol? Hová?','Samu betette a labdát a sarokba. Most már a sarokban pihen. Észrevetted, mi változott a két mondatban? Éppen ilyen képpárokat kaptak a barátaim házi feladatnak!'],

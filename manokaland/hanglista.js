@@ -1,4 +1,12 @@
 const meseHangok={
+ "Képzeld, ma reggel a főtéren egy plakátot pillantottam meg. Egy mosolygós pék nézett rám róla. Gyere, megmutatom!": "a219bb832b266c16",
+ "Beni izgatottan kérdezte tőlem, mikor nyit a pékség. Ezt bizony én sem tudtam! Segítesz megkeresni a választ a plakáton?": "321df0f1c0bfc7c9",
+ "Vasárnap reggel a manók sorba álltak a pékség előtt. Alig várták, hogy kinyíljon a zöld ajtó! Amíg várakoztak, kitaláltam egy játékot. Hányféleképpen tudnának sorba állni?": "28fbe18529440c48",
+ "Most elmesélem, ki állt aznap a sor elején, és mit látott Beni meg Zizi a kirakatban. Fülelj csak! Hallod, ahogy megcsörren a kulcs a zárban?": "9bca1d393aceafea",
+ "Ahogy beléptem, a pék tanácstalanul vakarta a fejét. Összekeveredtek a rendelések! Segítesz kitalálni, kinek mit tegyünk a zacskójába?": "96c3c21c85b481ee",
+ "Ha papíron is szívesen olvasnál a megnyitóról, válassz egyet a három feladatlap közül!": "5ae0bc47ed50ccd7",
+ "Emlékszel még a hat barátra a pékség előtt? Vedd elő a színes ceruzáidat, és színezd ki a képet a történet alapján!": "a0e91592a7259c18",
+ "Gratulálok! Segítettél a péknek, és mindenki megkapta a reggelijét! Nézd, milyen szép aranyszínű ez a kifli! Máris belenyomom az albumodba!": "fabb6de971c5302a",
  "Hallod, hogy pattog a labda? Beni, Samu és Dió már a pályán vannak! Elmesélem, hogyan kezdődött ez a vidám délután.": "3f71c19c1611aacb",
  "Szombat reggel két levelet találtam a manópostán. Beni közös tanulásra hívta Samut. Vajon mit írt vissza Samu? Segíts eltüntetni a tintapacákat!": "099c4f801aab17a9",
  "Samu betette a labdát a sarokba. Most már a sarokban pihen. Észrevetted, mi változott a két mondatban? Éppen ilyen képpárokat kaptak a barátaim házi feladatnak!": "c3f37fb2215f4b1e",

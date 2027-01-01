@@ -11,7 +11,7 @@ if(current){
 }
 for(const j of current?[current]:journeys){
  const {done,earned}=progress(j),n=done.filter(Boolean).length,total=done.length,next=done.indexOf(false)
- const game=id=>id==='focimese'?'../focimese/?kaland=foci':id==='mosoly'?'../mosoly/?kaland=reggeli':id==='muffin'?'../muffin/?kaland=muffin':j.id==='manofalu'?id+'.html':'../'+id+'.html?kaland='+j.id
+ const game=id=>['plakat','megnyito'].includes(id)?'../'+id+'/?kaland=pekseg':id==='focimese'?'../focimese/?kaland=foci':id==='mosoly'?'../mosoly/?kaland=reggeli':id==='muffin'?'../muffin/?kaland=muffin':j.id==='manofalu'?id+'.html':'../'+id+'.html?kaland='+j.id
  const start=earned&&next<0?'album.html':j.tasks[next][0]==='kosarak'?(current?'#kosarak':'#'+j.id+'-kosarak'):game(j.tasks[next][0])
  const intro=current?(earned&&next<0?'Gratulálok! '+j.memory:j.tasks[next][3]):j.intro
  const row=document.createElement('div')

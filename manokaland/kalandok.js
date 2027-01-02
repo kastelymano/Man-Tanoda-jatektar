@@ -7,6 +7,18 @@ const tasks=[
 ['manonyomozo','Melyik manóra gondoltam?','Logika','Most pedig gondoltam valakire! Elárulok róla néhány dolgot. Vajon rájössz, kire gondoltam?'],
 ['vendegseg','Ki hol vendégeskedik?','Logika','Délután vendégségbe indultunk egymáshoz. Csiling nevetve rázta meg a sapkáján az apró ezüstcsengőt. Most aztán igazán kíváncsi vagyok, kitalálod-e, ki hol vendégeskedik!']]
 const journeys=[
+{id:'szulinap',name:'Puszedli születésnapja',art:12,award:'A barátság tortája',memory:'Még egy morzsa sem maradt a tortámból! Neked mégis jut belőle egy egész torta az albumodba. Köszönöm, hogy velem ünnepeltél!',intro:'A születésnapomon ritka madarat láttam az erdőben. Azt hittem, ennél nagyobb meglepetés már nem érhet. Ha tudtam volna, mi készül otthon!',tasks:[
+['szulinapposta','Két titkos levél','Írás · 2 levél','Csiling és Pille csak a születésnapom után mutatták meg ezt a két levelet. Nézd, még a tintapacák is megvannak! Vajon mit főztek ki a hátam mögött?'],
+['madarles','Puszedli madárlesen','Helyesírás · j és ly','Reggel a nyakamba akasztottam a távcsövemet, és irány az erdő! Nézd csak, ki kukucskál az ágak közül? Gyűjtsük össze a madarakat a madárhatározómba!'],
+['pillelista','Pille bevásárlólistája','Nyelvtan · Betűrend','Amíg én a madarakat lestem, Pille a boltba sietett. A liszt és a cukor már megvolt otthon. Vajon mi maradt le a listájáról?'],
+['szulinap','Puszedli születésnapja','Szövegértés · Mese','Mire hazaértem, nagy csend volt a házban. Lenyomtam a kilincset, és akkorát ugrottam, hogy majdnem leesett a sapkám! Olvasd el, mivel leptek meg a barátaim!'],
+['lufik','Puszedli lufipukkasztója','Nyelvtan · Mássalhangzók','A torta után én találtam ki az első játékot. Dió három szép lufiját a széken hagytuk. A játékhoz egy egész csokor betűs lufit hoztam. Pukkaszd ki azokat, amelyeken mássalhangzó van!'],
+['buborek','Zizi titokzatos szóbuborékjai','Olvasás · Gyorsolvasás','Zizi szappanbuborékokat fújt. Az egyik éppen Dió orra hegyén pukkant szét! Én meg észrevettem, hogy a többiben szavak bújnak meg. El tudod olvasni őket?'],
+['szodomino','Szódominó','Nyelvtan · Betűk és szótagok','Mire az utolsó buborék is elpattant, Dió már az asztalnál ült. Olyan hosszú dominósort szeretett volna kirakni, hogy egészen az asztal túlsó végéig érjen. Segítesz nekünk?']],pdf:[
+['lapok/szulinap/konnyu.pdf','Puszedli születésnapja · Könnyű','Ha papíron is elolvasnád a mesémet, válassz egyet a három feladatlap közül!'],
+['lapok/szulinap/kozepes.pdf','Szövegértés · Közepes'],
+['lapok/szulinap/nehez.pdf','Szövegértés · Nehéz'],
+['lapok/rajz/puszedli-szuletesnapja.pdf','Puszedli születésnapja · Rajzkiegészítés','Bárcsak újra láthatnám azt a gyönyörű tortát! Előveszed a ceruzáidat, és megrajzolod nekem?']]},
 {id:'piknik',name:'Puszedli és az erdei piknik',art:11,award:'A barátság piknikkosara',memory:'A kosaram kiürült, de a szívem tele van örömmel! Ezt a piknikkosarat most az albumodba pecsételem. Köszönöm, hogy velünk tartottál!',intro:'Hallod, hogy füttyent a kisvonat? Ma az öreg tölgyfa alatt piknikezünk. A kosaramba még éppen belefér egy szendvics. Neked készítettem!',tasks:[
 ['piknikposta','Meghívó és válaszlevél','Írás · 2 levél','Tegnap meghívtam Csilinget piknikezni. Már a válasza is megérkezett! Hoppá, mindkét levélre tinta csöppent. Segítesz elolvasni őket?'],
 ['betuvonat','Puszedli betűvonata','Nyelvtan · Betűrend','Csiling a kockás takaróval integet a peronon. Én meg a kosarammal szaladok felé. Már csak a vagonokat kell betűrendbe kapcsolnunk, és indulhatunk is!'],

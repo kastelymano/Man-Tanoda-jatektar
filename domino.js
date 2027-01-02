@@ -164,6 +164,7 @@ function put(b,w){
  setTimeout(()=>{
  if(id!==attempt)return
  $('#next').disabled=false
+ if(new URLSearchParams(location.search).get('kaland')==='szulinap')window.tanodaBefejezes?.()
  unnep('A szódominó mestere','Mind az öt szódominót kiraktad!','Öt szódominó, öt csillag!')
  },850)
  }

@@ -22,7 +22,7 @@ manoKep($('pille'),4)
 let intro=$('say').textContent
 // A sor első szava kerül a kosárra.
 const birthdayList='tojás tejcsokoládé tejszín tortadísz trombita'
-const birthday=new URLSearchParams(location.search).get('kaland')==='szuletesnap'
+const birthday=new URLSearchParams(location.search).get('kaland')==='szuletesnap'||new URLSearchParams(location.search).get('kaland')==='szulinap'
 const banks=[
  [
   "banán körte eper alma",

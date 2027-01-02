@@ -3,10 +3,10 @@
  const breakfast=location.pathname.includes('/mosoly/')
  const recipe=/[/]muffin[/](index[.]html)?$/.test(location.pathname)
  const football=location.pathname.includes('/focimese/')
- const nested=location.pathname.match(/[/](plakat|megnyito|piknik)[/](index[.]html)?$/)
+ const nested=location.pathname.match(/[/](plakat|megnyito|piknik|szulinap)[/](index[.]html)?$/)
  const file=nested?nested[1]:football?'focimese':breakfast?'mosoly':recipe?'muffin':location.pathname.split('/').pop().split('.')[0]
  const task=file.startsWith('kosarak')?'kosarak':file
- const allowed={piknik:['betuvonat','piknik','madarles','szofa','szovirag','buborek'],pekseg:['plakat','megnyito','pekseg','rendeles'],foci:['keppar','szef','focimese','benifoci'],reggeli:['pillelista','rendeles','mosoly'],muffin:['pillelista','muffin','muffintalcak'],
+ const allowed={szulinap:['madarles','pillelista','szulinap','lufik','buborek','szodomino'],piknik:['betuvonat','piknik','madarles','szofa','szovirag','buborek'],pekseg:['plakat','megnyito','pekseg','rendeles'],foci:['keppar','szef','focimese','benifoci'],reggeli:['pillelista','rendeles','mosoly'],muffin:['pillelista','muffin','muffintalcak'],
   erdo:['betuvonat','ho','kesztyu','szonyomozo','kincs'],
   csillag:['karacsonyi_csillag','mano_karacsony','ajandekzsak'],
   mezes:['mezeskalacs','kosarak','hibavadaszat','sutirejtely'],

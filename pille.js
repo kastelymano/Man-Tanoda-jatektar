@@ -21,6 +21,8 @@ function shuffle(a){
 manoKep($('pille'),4)
 let intro=$('say').textContent
 // A sor első szava kerül a kosárra.
+const birthdayList='tojás tejcsokoládé tejszín tortadísz trombita'
+const birthday=new URLSearchParams(location.search).get('kaland')==='szuletesnap'
 const banks=[
  [
   "banán körte eper alma",
@@ -34,6 +36,7 @@ const banks=[
   "karalábé tök borsó retek"
  ],
  [
+  birthdayList,
   "bab babérlevél bazsalikom bors burgonya",
   "köles kenyérliszt kakaópor keksz kalács",
   "szörp saláta só sóska szalámi",
@@ -76,7 +79,7 @@ if(new URLSearchParams(location.search).get('kaland')==='reggeli'){
 const pools=[[],[],[]]
 let level,round,stage,order,pos
 function select(i){level=i;levels.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
-levels.forEach((b,i)=>b.onclick=()=>select(i));select({'#szint=2':1,'#szint=3':2}[location.hash]||0)
+levels.forEach((b,i)=>b.onclick=()=>select(i));select(birthday?1:{'#szint=2':1,'#szint=3':2}[location.hash]||0)
 function screen(name){
  for(const id of ['home','game','end'])$(id).hidden=id!==name
  $('back').hidden=name==='home'
@@ -84,7 +87,12 @@ function screen(name){
 const sorted=s=>s.split(' ').sort((a,b)=>difference(a,b)[0])
 function start(replay=false){
  if(!replay){
-  if(!pools[level].length)pools[level]=shuffle([...banks[level]])
+  const pool=pools[level]
+  if(pool.length<3){
+   const fresh=shuffle(banks[level].filter(list=>!pool.includes(list)))
+   if(birthday && level===1 && !pool.length)fresh.unshift(...fresh.splice(fresh.indexOf(birthdayList),1))
+   pool.push(...fresh)
+  }
   round=pools[level].splice(0,3)
  }
  screen('game');stage=0;show()

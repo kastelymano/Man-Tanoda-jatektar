@@ -70,6 +70,7 @@ const journeys=[
  intro:'Éjjel friss hó hullott Manófaluban. Csilinggel és Dióval elhatároztuk, hogy vonattal megyünk a szánkódombra. Akkor még egyikünk sem sejtette, hogy estére igazi nyomozók leszünk!',
  tasks:[
  ['betuvonat','Puszedli betűvonata','Betűrend','A kis mozdony már vidáman pöfögött az állomáson. A vagonok még összevissza álltak. Kapcsold őket a mozdonyhoz betűrendben, hogy végre indulhassunk!'],
+ ['ho','Puszedli és a behavazott szavak','Olvasástechnika','Amikor leszálltunk a kisvonatról, tanácstalanul néztünk körül. Vajon merre lehet a szánkódomb? Az erdei útjelző táblákat vastagon belepte a hó. Csiling még lábujjhegyre is állt, de így sem tudta elolvasni a feliratokat. Segítesz megfejteni a behavazott szavakat?'],
  ['kesztyu','Az elveszett kesztyű','Szövegértés','A vonat az erdő szélén állt meg. A fahídnál megálltunk egy kis hógolyózásra. Hanem amikor továbbindultunk volna, Csilingnek feltűnt, hogy hiányzik valami…'],
  ['szonyomozo','Téli szónyomozó','Helyesírás','A kesztyű végre megkerült. A tölgyfa mögött újabb nyomokat vettem észre a hóban. Vajon hová vezetnek? Segíts nekünk a j és az ly nyomába eredni!'],
  ['kincs','Dió és a titkos kincsesláda','Logika','A ládában egy aranykulcsos jelvény csillogott. – Erről jut eszembe! – kiáltott fel Dió. – Nagypapa padlásán öt láda várja, hogy valaki kinyissa őket! Hazasiettünk, és a padláson öt számzár fogadott minket. Vajon mi lehet a ládákban?']

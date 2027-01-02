@@ -7,7 +7,7 @@
  const file=nested?nested[1]:football?'focimese':breakfast?'mosoly':recipe?'muffin':location.pathname.split('/').pop().split('.')[0]
  const task=file.startsWith('kosarak')?'kosarak':file
  const allowed={piknik:['betuvonat','piknik','madarles','szofa','szovirag','buborek'],pekseg:['plakat','megnyito','pekseg','rendeles'],foci:['keppar','szef','focimese','benifoci'],reggeli:['pillelista','rendeles','mosoly'],muffin:['pillelista','muffin','muffintalcak'],
-  erdo:['betuvonat','kesztyu','szonyomozo','kincs'],
+  erdo:['betuvonat','ho','kesztyu','szonyomozo','kincs'],
   csillag:['karacsonyi_csillag','mano_karacsony','ajandekzsak'],
   mezes:['mezeskalacs','kosarak','hibavadaszat','sutirejtely'],
   ujev:['ujev','lufik','nepszokasok','toto']

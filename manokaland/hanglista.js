@@ -56,6 +56,7 @@ const meseHangok={
  "Gratulálok! Fénybe öltöztetted Csiling varázsfáját, és az ajándékokat is szétválogattad!": "ce13f7354fc354e6",
  "Éjjel friss hó hullott Manófaluban. Csilinggel és Dióval elhatároztuk, hogy vonattal megyünk a szánkódombra. Akkor még egyikünk sem sejtette, hogy estére igazi nyomozók leszünk!": "ed31e1440cd882aa",
  "A kis mozdony már vidáman pöfögött az állomáson. A vagonok még összevissza álltak. Kapcsold őket a mozdonyhoz betűrendben, hogy végre indulhassunk!": "b3e354a4ba6b0679",
+ "Amikor leszálltunk a kisvonatról, tanácstalanul néztünk körül. Vajon merre lehet a szánkódomb? Az erdei útjelző táblákat vastagon belepte a hó. Csiling még lábujjhegyre is állt, de így sem tudta elolvasni a feliratokat. Segítesz megfejteni a behavazott szavakat?": "7c28e17beaeae8aa",
  "A vonat az erdő szélén állt meg. A fahídnál megálltunk egy kis hógolyózásra. Hanem amikor továbbindultunk volna, Csilingnek feltűnt, hogy hiányzik valami…": "2bd160e070b6c4f9",
  "A kesztyű végre megkerült. A tölgyfa mögött újabb nyomokat vettem észre a hóban. Vajon hová vezetnek? Segíts nekünk a j és az ly nyomába eredni!": "b194ad352ede4632",
  "A ládában egy aranykulcsos jelvény csillogott. – Erről jut eszembe! – kiáltott fel Dió. – Nagypapa padlásán öt láda várja, hogy valaki kinyissa őket! Hazasiettünk, és a padláson öt számzár fogadott minket. Vajon mi lehet a ládákban?": "a515a0d95e0f5b1c",

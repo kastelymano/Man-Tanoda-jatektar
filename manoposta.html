@@ -25,12 +25,12 @@ button:focus-visible,a:focus-visible{outline:4px solid #e98117;outline-offset:2p
 @media(max-width:520px){body{font-size:14px}nav{gap:5px}nav button{padding:7px 2px}.intro{gap:3px}.intro div{font-size:14px}header #hangkapcsolo{font-size:14px;padding:5px 10px}}
 </style><link rel="stylesheet" href="lili.css"><link rel="stylesheet" href="jatekkeret.css"><script defer src="jatekkeret.js"></script><link rel="stylesheet" href="unnep.css"><script src="ajandek.js"></script><script src="unnep.js"></script>
 <main>
-<header><a href="index.html#irottszavak">‹ Játéktár</a></header>
+<header><a href="index.html#irottszavak">‹ Játéktár</a><button id="return">‹ Borítékok</button></header>
 <div class="intro"><span id="lili" role="img" aria-label="Feladó"></span><div><h1>Manóposta</h1><span id="prompt"></span></div></div>
 <nav><button>Könnyű</button><button>Közepes</button><button>Nehéz</button></nav>
 <div id="progress"></div><link rel="stylesheet" href="envelopes.css">
 <div id="inbox"><h2 id="question"></h2><div id="tray"></div><div id="arrows"><button aria-label="Előző" onclick="center((focusSlot[level]+2)%3)">‹</button><span id="position"></span><button aria-label="Következő" onclick="center((focusSlot[level]+1)%3)">›</button></div><button hidden id="new">Új kört kérek</button></div>
-<div id="work" hidden><button id="return">‹ Borítékok</button><section>
+<div id="work" hidden><section>
 <div class="stats"><span id="route"></span><span id="score"></span></div>
 <div id="paper"><canvas width="1480" height="1510"></canvas></div>
 </section>
@@ -58,6 +58,44 @@ dialog{max-height:96dvh;overflow:auto;width:min(97vw,590px,76dvh);padding:8px;bo
 dialog::backdrop{background:#39200c99}
 h2{font:bold 20px Georgia;margin:5px}
 #progress{font-weight:bold;margin:5px}#done{margin:8px}#done button{margin:4px}main.finished footer{position:static}main.finished section{max-width:min(510px,calc(78dvh * var(--ratio)))}
+main:has(#work:not([hidden])){padding-bottom:0}
+main section,main.finished section{max-width:min(510px,calc(14px + var(--ratio) * var(--available,65dvh)))}
+footer{position:static;margin:6px auto 0;padding:3px}
+#bank{margin:3px auto}
+#progress{margin:2px auto}
+main.finished .intro,main.finished footer{display:none}
+#done{margin:6px 0 0}
+#done button{margin:2px;padding:7px 10px}
+dialog img{max-height:calc(96dvh - 116px);object-fit:contain}
+@media(max-height:820px){
+ #lili{width:48px}
+ h1{margin-bottom:1px}
+ .stats{padding:0 0 3px}
+}
+@media(max-height:640px){
+ .intro h1{display:none}
+ #lili{width:35px}
+ #msg{font-size:14px}
+}
+
+main:has(#inbox:not([hidden])) #return{display:none}
+#return{margin:2px 0;padding:5px 10px}
+main:has(#work:not([hidden])) nav{margin:3px auto}
+main:has(#work:not([hidden])) nav button{padding-block:5px}
+#done:not([hidden]){display:flex;justify-content:center;align-items:stretch}
+#done button{flex:1;max-width:235px}
+@media(max-height:820px){
+ main:has(#work:not([hidden])) nav{display:none}
+ main:has(#work:not([hidden])) h1{display:none}
+ main:has(#work:not([hidden])) #lili{width:36px}
+}
+@media(max-width:440px){
+ #bank button{padding-inline:7px}
+}
+main:has(#work:not([hidden])) #msg{min-height:1.35em}
+
+@media(max-height:820px){#lili{width:48px}}
+@media(max-height:640px){#lili{width:35px}}
 </style>
 <script src="manok.js"></script><script>
 const mail=[
@@ -93,19 +131,33 @@ const mail=[
 [4,8,'Kedves Csiling!|Va[sár]nap délután|tár[sas]játékozni|hívlak. Új játékot|kaptam a|na[gy]mamámtól.|Puszedli és Zizi|is ve[lün]k játszik|majd.|Ugye te is eljössz?|Ölellek:|Pille'],
 [2,6,'Szia, Zizi!|Puszedlitől|ha[ll]ottam, hogy|megbetegedtél.|Nagyon hiányzol!|Pi[he]nj sokat, és|igyál finom, mézes|teát! Remélem,|ha[ma]rosan újra|együtt játszhatunk.|Gyógyulj meg|mielőbb!|Ölellek:|Lili'],
 [1,3,'Szia, Misi!|Van kedved|szombat délután|mo[zi]zni nálam?|Egy nagyon vicces|me[se]filmet|szeretnék|megmutatni neked.|Készítek|pattogatott|ku[ko]ricát is.|Hozd magaddal|a kedvenc|párnádat!|Barátod:|Samu'],
-[8,4,'Kedves Pille!|Ma délután|ko[rc]solyázni|megyünk Benivel.|Van kedved velünk|tartani?|A jég[pá]lya|bejáratánál|találkozunk három|órakor. Öltözz|me[le]gen, és a|kesztyűdet se|felejtsd otthon!|Szeretettel:|Csiling'],
+[8,4,'Kedves Pille!|Ma délután|ko[rc]solyázni|megyünk Benivel.|Van kedved velünk|tartani? A jég[pá]lya|bejáratánál|találkozunk három|órakor. Öltözz|me[le]gen, és a|kesztyűdet se|felejtsd otthon!|Szeretettel:|Csiling'],
 [3,1,'Szia, [S]amu!|[H]allottam, hogy|fáj a lábad.|[Sz]ívesen segítek|bevásárolni.|[Cs]ak szólj, ha|szükséged van|valamire!|Barátod:|Misi'],
 [6,8,'Kedves [Cs]iling!|[H]allottad, hogy|holnap milyen|meleg lesz?|[E]lmehetnénk|a strandra.|[M]it szólsz hozzá?|Ölellek:|Zizi'],
 [5,0,'Kedves [P]uszedli!|[H]a a napokban|erre jársz,|szeretettel várlak|egy csésze teára.|[J]ó lenne egy|kicsit beszélgetni!|Szeretettel:|[D]ió'],
 [2,4,'Kedves Pille!|Köszö[nö]m a|meghívást!|Öröm[me]l sütök|veled almás|muffint. Délután|három ó[rá]ra ott|leszek. Viszek egy|kis fa[hé]jat is!|Ölellek:|Lili'],
 [0,8,'Kedves Csiling!|Holnap reggel|gyere át ho[zz]ám|reggelizni! Tudom,|hogy a ka[ka]ós|csigát szereted|a legjobban, ezért|azzal vá[rl]ak.|Már alig várom,|hogy e[gy]ütt|reggelizzünk!|Szeretettel:|Puszedli'],
 [8,0,'Kedves Puszedli!|Köszö[nö]m a|meghívást!|Örömmel megyek|ho[zz]ád reggelizni.|A kakaós csigát|mindig kí[vü]lről|kezdem enni.|A közepét hagyom|u[tol]jára!|Ölellek:|Csiling'],
-[1,7,'Kedves Beni!|Örö[mm]el átmegyek|ho[zz]ád délután.|Viszem a|füzeteimet és a|to[ll]tartómat.|A focilabdámat|sem hagyom|otthon!|Alig várom, hogy|e[gyü]tt focizzunk!|Barátod:|Samu'],
+[1,7,'Kedves Beni!|Örö[mm]el átmegyek|ho[zz]ád délután.|Viszem a füzeteimet|és a to[ll]tartómat.|A focilabdámat|sem hagyom|otthon!|Alig várom, hogy|e[gyü]tt focizzunk!|Barátod:|Samu'],
 [0,8,'Kedves Csiling!|Holnap menjünk|vo[na]ttal|piknikezni!|Én hozom a|szen[dvi]cseket.|Te hozd a ko[ck]ás|takarót! Zizit is|meg[hí]vhatnád!|Ölellek:|Puszedli'],
-[8,0,'Kedves Puszedli!|Örö[mm]el megyek!|Mál[na]szörpöt is|viszek. Zizinek|szó[lt]am. Később|érkezik, és|megle[pe]tést hoz|nekünk.|Ölellek:|Csiling']]
+[8,0,'Kedves Puszedli!|Örö[mm]el megyek!|Mál[na]szörpöt is|viszek. Zizinek|szó[lt]am. Később|érkezik, és|megle[pe]tést hoz|nekünk.|Ölellek:|Csiling'],
+[8,4,'Kedves Pille!|Holnap sütöm|Puszedli|születésnapi|tor[tá]ját.|Eljönnél se[gí]teni?|Díszítsük együtt|apró szí[vecs]kékkel!|De pszt!|Megle[pe]tés lesz!|Ölellek:|Csiling'],
+[4,8,'Kedves Csiling!|Örö[mm]el segítek!|Viszek cukor[má]zat|és színes díszeket|is. Már alig|várom, hogy|lá[ss]am|Puszedli arcát!|A titkunkat|meg[őr]zöm!|Ölellek:|Pille']]
 const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),paper=$('#paper'),bank=$('#bank'),msg=$('#msg')
 let full,blank;let level=0,round=[0,0,0],holes,pick,target,total
-const pools=[[0,1,6,9,10,11,12,13,14,33,34,35],[2,3,7,15,36,17,18,19,20,30,31,32,37,16,38,39,40,41],[4,5,8,21,22,23,24,25,26,27,28,29]]
+function fitLetter(){
+ if($('#work').hidden)return
+ const bottom=$('main').classList.contains('finished')?$('#done'):$('footer')
+ const height=window.visualViewport?.height||innerHeight
+ const available=height-(bottom.getBoundingClientRect().bottom-c.getBoundingClientRect().height+scrollY)-9
+ $('section').style.setProperty('--available',Math.max(245,Math.floor(available))+'px')
+}
+const sizing=new ResizeObserver(fitLetter)
+for(const el of document.querySelectorAll('header,#return,nav,.intro,#progress,.stats,footer,#done'))sizing.observe(el)
+window.addEventListener('resize',fitLetter)
+window.visualViewport?.addEventListener('resize',fitLetter)
+
+const pools=[[0,1,6,9,10,11,12,13,14,33,34,35],[2,3,7,15,36,17,18,19,20,30,31,32,37,16,38,39,40,41,42,43],[4,5,8,21,22,23,24,25,26,27,28,29]]
 const completed=[new Set(),new Set(),new Set()],tray=$('#tray'),focusSlot=[1,1,1]
 let slot=0,timer
 function center(i){
@@ -150,6 +202,7 @@ function inbox(l){
  timer=setTimeout(()=>{
  timer=null;$('#inbox').hidden=true;$('#work').hidden=false;start(l)
  if(done.has(i)){
+ $('main').classList.add('finished')
  ctx.putImageData(full,0,0);paper.replaceChildren(c);bank.replaceChildren();holes=[]
  $('#score').textContent='⭐ Kész';$('#done').hidden=false;msg.textContent='Ezt a levelet már megoldottad.'
  $('#again').textContent='Vissza a levelekhez';$('#again').onclick=()=>inbox(level)
@@ -233,7 +286,7 @@ function check(){
  completed[level].add(slot);const last=completed[level].size===3;$('#return').hidden=last
  $('#again').textContent=last?'Elolvastam a levelet':'Vissza a levelekhez'
  $('#again').onclick=last?reward:()=>inbox(level)
- $('section').scrollIntoView({block:'center'})
+ scrollTo(0,0)
  }
  }else msg.textContent='Olvasd el újra a sort, és próbáld meg még egyszer!'
  pick=target=null

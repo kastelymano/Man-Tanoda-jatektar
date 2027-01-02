@@ -3,10 +3,10 @@
  const breakfast=location.pathname.includes('/mosoly/')
  const recipe=/[/]muffin[/](index[.]html)?$/.test(location.pathname)
  const football=location.pathname.includes('/focimese/')
- const nested=location.pathname.match(/[/](plakat|megnyito)[/](index[.]html)?$/)
+ const nested=location.pathname.match(/[/](plakat|megnyito|piknik)[/](index[.]html)?$/)
  const file=nested?nested[1]:football?'focimese':breakfast?'mosoly':recipe?'muffin':location.pathname.split('/').pop().split('.')[0]
  const task=file.startsWith('kosarak')?'kosarak':file
- const allowed={pekseg:['plakat','megnyito','pekseg','rendeles'],foci:['keppar','szef','focimese','benifoci'],reggeli:['pillelista','rendeles','mosoly'],muffin:['pillelista','muffin','muffintalcak'],
+ const allowed={piknik:['betuvonat','piknik','madarles','szofa','szovirag','buborek'],pekseg:['plakat','megnyito','pekseg','rendeles'],foci:['keppar','szef','focimese','benifoci'],reggeli:['pillelista','rendeles','mosoly'],muffin:['pillelista','muffin','muffintalcak'],
   erdo:['betuvonat','kesztyu','szonyomozo','kincs'],
   csillag:['karacsonyi_csillag','mano_karacsony','ajandekzsak'],
   mezes:['mezeskalacs','kosarak','hibavadaszat','sutirejtely'],
@@ -28,10 +28,10 @@
   }
   if(!finished)return
   const host=document.querySelector('dialog[open]:last-of-type')||document.body
-  const existing=host.querySelector('.toAdventure')
+  const existing=document.querySelector('.toAdventure')
   const reward=host.querySelector('.gift')?.parentElement||host.querySelector('#end:not([hidden])')
   if(existing){
-   if(reward&&!reward.contains(existing))reward.append(existing)
+   if(!(reward||host).contains(existing))(reward||host).append(existing)
    return
   }
   const a=document.createElement('a')

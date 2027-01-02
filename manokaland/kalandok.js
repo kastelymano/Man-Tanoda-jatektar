@@ -7,6 +7,19 @@ const tasks=[
 ['manonyomozo','Melyik manóra gondoltam?','Logika','Most pedig gondoltam valakire! Elárulok róla néhány dolgot. Vajon rájössz, kire gondoltam?'],
 ['vendegseg','Ki hol vendégeskedik?','Logika','Délután vendégségbe indultunk egymáshoz. Csiling nevetve rázta meg a sapkáján az apró ezüstcsengőt. Most aztán igazán kíváncsi vagyok, kitalálod-e, ki hol vendégeskedik!']]
 const journeys=[
+{id:'piknik',name:'Puszedli és az erdei piknik',art:11,award:'A barátság piknikkosara',memory:'A kosaram kiürült, de a szívem tele van örömmel! Ezt a piknikkosarat most az albumodba pecsételem. Köszönöm, hogy velünk tartottál!',intro:'Hallod, hogy füttyent a kisvonat? Ma az öreg tölgyfa alatt piknikezünk. A kosaramba még éppen belefér egy szendvics. Neked készítettem!',tasks:[
+['piknikposta','Meghívó és válaszlevél','Írás · 2 levél','Tegnap meghívtam Csilinget piknikezni. Már a válasza is megérkezett! Hoppá, mindkét levélre tinta csöppent. Segítesz elolvasni őket?'],
+['betuvonat','Puszedli betűvonata','Nyelvtan · Betűrend','Csiling a kockás takaróval integet a peronon. Én meg a kosarammal szaladok felé. Már csak a vagonokat kell betűrendbe kapcsolnunk, és indulhatunk is!'],
+['piknik','Piknik a tölgyfa alatt','Szövegértés · Mese','A vonat ablakából már látom a tisztást! Vajon mit hoz nekünk Zizi? Olvasd el, mi történt velünk az öreg tölgyfa alatt!'],
+['madarles','Puszedli madármegfigyelője','Nyelvtan · j és ly','Emlékszel a két csivitelő kismadárra? Amíg Zizire vártunk, elővettem a madárhatározómat. Segítesz a madarak nevét a megfelelő helyre tenni?'],
+['szofa','Csiling szófája','Nyelvtan · Szótő és toldalék','Ahogy a kismadarakat figyeltem, Csiling megbökte a vállamat. Nézd csak, mi bújik meg a levelek között! Csupa apró toldalék! Keresd meg, melyik illik a szótőhöz, és figyeld, hogyan borul virágba a fa!'],
+['szovirag','Csiling szóvirágai','Nyelvtan · Szóalkotás','Egy pillangó szállt le mellettem a réten. Csiling odahajolt a virághoz, és képzeld, minden szirmán egy betűt talált! Hány szót tudsz kirakni belőlük?'],
+['buborek','Zizi titokzatos szóbuborékjai','Olvasás · Gyorsolvasás','Nini, egy buborék épp Csiling ezüstcsengőjén billeg! Zizi most szavakat is rejtett a buborékokba. Figyeld meg őket, mielőtt elpattannak!']],pdf:[
+['lapok/piknik/konnyu.pdf','Piknik a tölgyfa alatt · Könnyű','Ha újra velünk tartanál a tölgyfához, válassz egyet a három feladatlap közül!'],
+['lapok/piknik/kozepes.pdf','Szövegértés · Közepes'],
+['lapok/piknik/nehez.pdf','Szövegértés · Nehéz'],
+['lapok/rajz/erdei-piknik.pdf','Puszedli és az erdei piknik · Rajzkiegészítés','Amíg kettesben vártuk Zizit, elkezdtem lerajzolni a piknikünket. Fejezd be a rajzomat a történet alapján!']]},
+
 {id:'pekseg',name:'Megnyílik a pékség!',art:0,award:'Az aranykifli',memory:'Segítettél a péknek, és mindenki megkapta a reggelijét! Nézd, milyen szép aranyszínű ez a kifli! Máris belenyomom az albumodba!',intro:'Képzeld, ma reggel a főtéren egy plakátot pillantottam meg. Egy mosolygós pék nézett rám róla. Gyere, megmutatom!',tasks:[
 ['plakat','A főtéri plakát','Szövegértés · Plakát','Beni izgatottan kérdezte tőlem, mikor nyit a pékség. Ezt bizony én sem tudtam! Segítesz megkeresni a választ a plakáton?'],
 ['pekseg','Sorban a pékségnél','Logika · Sorrend','Vasárnap reggel a manók sorba álltak a pékség előtt. Alig várták, hogy kinyíljon a zöld ajtó! Amíg várakoztak, kitaláltam egy játékot. Hányféleképpen tudnának sorba állni?'],

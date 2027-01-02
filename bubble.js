@@ -87,6 +87,7 @@ function choose(word){
  phase='done';count++;points();$('#answers').replaceChildren();$('#replay').hidden=true
  $('#status').textContent='Ügyes vagy! Minden szó a helyén van.'
  $('#forward').hidden=false;$('#forward').textContent=count===5?'Új kör más szavakkal':'Következő feladvány'
+ if(count===5)window.tanodaBefejezes?.()
  if(count===5)unnep('A buborékok mestere','Zizi örül, hogy minden szót megtaláltál!','Öt csillagot gyűjtöttél!')
 }
 $('#go').onclick=round
